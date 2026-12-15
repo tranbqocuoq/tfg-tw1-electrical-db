@@ -1,3 +1,3 @@
 ﻿log_id,device_tag,feeder_code,start_time,end_time,duration_min,fault_category,root_cause,action_taken,technician,status
-1,T1-BMX-FDR-012,BS1034,2026-12-06 08:15:00,2026-12-06 08:40:00,25,Overload,Material bridging in screw feeder inlet causing GV2P16 trip,"Cleared screw housing, checked phase currents (10.4A balanced), reset GV2P16",TVC Electrical Team,Closed
-2,T1-GRD-FAN-005,GD1513,2026-12-10 14:00:00,2026-12-10 14:30:00,30,Planned PM,Scheduled filter bag differential pressure & motor bearing inspection,"Cleaned pulse valves, verified motor insulation > 500 MOhm",TVC Electrical Team,Closed
+1,,BS1034,2026-12-06 08:15:00,2026-12-06 08:40:00,25,Overload,Material bridging in screw feeder inlet causing GV2P16 trip,"Cleared screw housing, checked phase currents (10.4A balanced), reset GV2P16",TVC Electrical Team,Closed
+2,,GD1513,2026-12-10 14:00:00,2026-12-10 14:30:00,30,Planned PM,Scheduled filter bag differential pressure & motor bearing inspection,"Cleaned pulse valves, verified motor insulation > 500 MOhm",TVC Electrical Team,Closed

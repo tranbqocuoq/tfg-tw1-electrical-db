@@ -1,7 +1,7 @@
 [
   {
     "log_id": 1,
-    "device_tag": "T1-BMX-FDR-012",
+    "device_tag": null,
     "feeder_code": "BS1034",
     "start_time": "2026-12-06 08:15:00",
     "end_time": "2026-12-06 08:40:00",
@@ -14,7 +14,7 @@
   },
   {
     "log_id": 2,
-    "device_tag": "T1-GRD-FAN-005",
+    "device_tag": null,
     "feeder_code": "GD1513",
     "start_time": "2026-12-10 14:00:00",
     "end_time": "2026-12-10 14:30:00",
