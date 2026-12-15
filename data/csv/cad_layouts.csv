@@ -1,0 +1,7 @@
+﻿sheet_code,title,category,source_pdf,image_path,elevation_m,revision,notes
+MDB1-AB,MDB1 Panel As-Built Electrical Schematic,Electrical Panel,AVT68794 ( TFG Vietnam ) - 01.MDB1 PANEL - As Built_Modify_27-08-69.pdf,assets/layouts/page_01.jpg,0,Mod 27-08-69,Main Distribution Board 1
+MDB2-AB,MDB2 Panel As-Built Electrical Schematic,Electrical Panel,AVT68794 ( TFG Vietnam ) - 02.MDB2 PANEL - As Built_Modify_ 22-06-69.pdf,assets/layouts/page_02.jpg,0,Mod 22-06-69,Main Distribution Board 2
+MDB3-AB,"MDB3 Panel As-Built Electrical Schematic (Sheets A-06, A-19..A-21)",Electrical Panel,AVT68794 ( TFG Vietnam ) - 03.MDB3 PANEL - As Built_Modify_27-08-69.pdf,assets/layouts/page_03.jpg,0,Mod 27-08-69,Includes BS1034 and Pelleting/Packing feeders
+FLOW-R1,Approved Process Flowchart — Thai-Viet Feedmill TW1,Flowchart,FLOW APPROVE_THAI-VIET_20260512_R1.pdf,assets/layouts/page_04.jpg,,R1 (2026-05-12),"Master process flow across Intake, Grinding, Batching, Pelleting, Extruder, Packing"
+NET-R2,Control & Automation Network Topology TW1,Network,Network_ThaiViet_Feedmill_TW1_R2.pdf,assets/layouts/page_05.jpg,,R2,PLC / SCADA network architecture
+PLANT-LAYOUT,Master Plant 2D/3D Equipment Layout,Layout,Layout.pdf,assets/layouts/page_06.jpg,0,Current,"Reference coordinate grid and structural columns COL(x,y)"

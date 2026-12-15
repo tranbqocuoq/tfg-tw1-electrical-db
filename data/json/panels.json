@@ -1,0 +1,38 @@
+[
+  {
+    "panel_code": "MDB1",
+    "panel_name": "Main Distribution Board 1 (MDB1 PANEL)",
+    "drawing_no": "AVT68794",
+    "voltage_system": "3P 4W 400/230VAC",
+    "frequency_hz": 50,
+    "location": "Electrical Room — Feedmill TW1",
+    "elevation_m": 0,
+    "source_pdf": "AVT68794 ( TFG Vietnam ) - 01.MDB1 PANEL - As Built_Modify_27-08-69.pdf",
+    "notes": "Main power distribution board 1 — Intake & Grinding feeders",
+    "updated_at": "2026-12-15 05:35:13"
+  },
+  {
+    "panel_code": "MDB2",
+    "panel_name": "Main Distribution Board 2 (MDB2 PANEL)",
+    "drawing_no": "AVT68794",
+    "voltage_system": "3P 4W 400/230VAC",
+    "frequency_hz": 50,
+    "location": "Electrical Room — Feedmill TW1",
+    "elevation_m": 0,
+    "source_pdf": "AVT68794 ( TFG Vietnam ) - 02.MDB2 PANEL - As Built_Modify_ 22-06-69.pdf",
+    "notes": "Main power distribution board 2 — Batching, Mixing & Extruder feeders",
+    "updated_at": "2026-12-15 05:35:13"
+  },
+  {
+    "panel_code": "MDB3",
+    "panel_name": "Main Distribution Board 3 (MDB3 PANEL)",
+    "drawing_no": "AVT68794",
+    "voltage_system": "3P 4W 400/230VAC",
+    "frequency_hz": 50,
+    "location": "Electrical Room — Feedmill TW1",
+    "elevation_m": 0,
+    "source_pdf": "AVT68794 ( TFG Vietnam ) - 03.MDB3 PANEL - As Built_Modify_27-08-69.pdf",
+    "notes": "Main power distribution board 3 — Batching Screw, Pelleting & Packing feeders",
+    "updated_at": "2026-12-15 05:35:13"
+  }
+]

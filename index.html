@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFG Vietnam TW1 — TVC Electrical Database</title>
+  <style>
+    :root {
+      --bg: #0b111b;
+      --surface: #121b2b;
+      --surface-2: #19253b;
+      --border: #263550;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f1b2e 0%, #152540 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.3px;
+    }
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.12); }
+    .badge.warn { color: var(--warn); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+    .badge.danger { color: var(--danger); border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.12); }
+    .badge.info { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi .val { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #06101c; border-color: var(--accent); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .toolbar input {
+      flex: 1;
+      min-width: 240px;
+      max-width: 480px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .toolbar input:focus { outline: none; border-color: var(--accent); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 68vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: var(--accent);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(38, 53, 80, 0.6);
+      vertical-align: top;
+      max-width: 340px;
+      word-break: break-word;
+    }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+    .empty { padding: 32px; text-align: center; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>TFG Vietnam TW1 — TVC Electrical Project Database</h1>
+      <p>SQLite + JSON + CSV Engineering Database cho hệ thống 3D SCADA Digital Twin (MDB1–MDB3, Feeders, Devices, Spare Parts, Downtime, CAD &amp; Clash Audits)</p>
+    </div>
+    <div>
+      <span id="meta-badge" class="badge info">Loading database...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <nav class="tabs" id="tabs"></nav>
+
+    <div class="toolbar">
+      <input id="search-input" type="search" placeholder="Tìm kiếm nhanh theo mã thiết bị, feeder, tủ điện, khu vực, bản vẽ..." />
+      <div class="actions">
+        <a id="dl-json" class="btn" href="#" download>Tải JSON bảng này</a>
+        <a id="dl-csv" class="btn" href="#" download>Tải CSV bảng này</a>
+        <a class="btn" href="db/tfg_tw1_electrical.sqlite" download>Tải SQLite DB (.sqlite)</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="data-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+      <div id="empty-msg" class="empty" style="display:none;">Không tìm thấy dữ liệu phù hợp.</div>
+    </div>
+  </main>
+
+  <footer>
+    TFG Vietnam TW1 — TVC Electrical Database • Đồng bộ tự động từ <code>db/tfg_tw1_electrical.sqlite</code> sang <code>data/json/*.json</code> &amp; <code>data/csv/*.csv</code>
+  </footer>
+
+  <script>
+    const TABLE_META = [
+      { key: 'panels', label: 'Tủ điện (Panels)' },
+      { key: 'feeders', label: 'Ngăn lộ (Feeders)' },
+      { key: 'devices', label: 'Thiết bị 3D (Devices)' },
+      { key: 'spare_parts', label: 'Kho phụ tùng (Spare Parts)' },
+      { key: 'downtime_logs', label: 'Nhật ký Downtime' },
+      { key: 'cad_layouts', label: 'Bản vẽ CAD Layouts' },
+      { key: 'clash_audits', label: 'Kiểm toán va chạm 3D' }
+    ];
+
+    const cache = {};
+    let activeTable = 'feeders';
+
+    function formatCell(col, val) {
+      if (val === null || val === undefined || val === '') return '<span style="color:#64748b">—</span>';
+      const str = String(val);
+      if (col === 'status') {
+        const cls = /active|closed|resolved/i.test(str) ? 'ok' : /open/i.test(str) ? 'danger' : 'warn';
+        return `<span class="badge ${cls}">${escapeHtml(str)}</span>`;
+      }
+      if (col === 'severity') {
+        const cls = /rất nặng/i.test(str) ? 'danger' : /nặng|trung bình/i.test(str) ? 'warn' : 'ok';
+        return `<span class="badge ${cls}">${escapeHtml(str)}</span>`;
+      }
+      return escapeHtml(str);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function loadTable(key) {
+      if (!cache[key]) {
+        const res = await fetch(`data/json/${key}.json`);
+        cache[key] = await res.json();
+      }
+      return cache[key];
+    }
+
+    function renderTable(rows, query = '') {
+      const thead = document.querySelector('#data-table thead');
+      const tbody = document.querySelector('#data-table tbody');
+      const empty = document.getElementById('empty-msg');
+
+      const q = query.trim().toLowerCase();
+      const filtered = q
+        ? rows.filter((r) => Object.values(r).some((v) => String(v ?? '').toLowerCase().includes(q)))
+        : rows;
+
+      if (!filtered.length) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      const cols = Object.keys(filtered[0]);
+      thead.innerHTML = '<tr>' + cols.map((c) => `<th>${escapeHtml(c)}</th>`).join('') + '</tr>';
+      tbody.innerHTML = filtered
+        .map((r) => '<tr>' + cols.map((c) => `<td>${formatCell(c, r[c])}</td>`).join('') + '</tr>')
+        .join('');
+    }
+
+    async function switchTab(key) {
+      activeTable = key;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.key === key);
+      });
+      document.getElementById('dl-json').href = `data/json/${key}.json`;
+      document.getElementById('dl-csv').href = `data/csv/${key}.csv`;
+      const rows = await loadTable(key);
+      renderTable(rows, document.getElementById('search-input').value);
+    }
+
+    async function init() {
+      try {
+        const summaryRes = await fetch('data/json/summary.json');
+        const summary = await summaryRes.json();
+        document.getElementById('meta-badge').textContent =
+          `Cập nhật: ${new Date(summary.generated_at).toLocaleString('vi-VN')}`;
+
+        const kpiGrid = document.getElementById('kpi-grid');
+        kpiGrid.innerHTML = TABLE_META.map(
+          (t) => `
+            <div class="kpi">
+              <div class="label">${t.label}</div>
+              <div class="val">${summary.counts[t.key] ?? 0}</div>
+            </div>`
+        ).join('');
+
+        const tabs = document.getElementById('tabs');
+        tabs.innerHTML = TABLE_META.map(
+          (t) => `<button class="tab-btn" data-key="${t.key}">${t.label}</button>`
+        ).join('');
+        tabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.tab-btn');
+          if (btn) switchTab(btn.dataset.key);
+        });
+
+        document.getElementById('search-input').addEventListener('input', async (e) => {
+          const rows = await loadTable(activeTable);
+          renderTable(rows, e.target.value);
+        });
+
+        await switchTab(activeTable);
+      } catch (err) {
+        document.getElementById('meta-badge').textContent = 'Lỗi tải dữ liệu';
+        document.getElementById('empty-msg').style.display = 'block';
+        document.getElementById('empty-msg').textContent =
+          'Không thể nạp JSON. Hãy mở qua GitHub Pages hoặc local web server (không mở trực tiếp bằng file://).';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

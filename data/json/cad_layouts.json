@@ -1,0 +1,62 @@
+[
+  {
+    "sheet_code": "MDB1-AB",
+    "title": "MDB1 Panel As-Built Electrical Schematic",
+    "category": "Electrical Panel",
+    "source_pdf": "AVT68794 ( TFG Vietnam ) - 01.MDB1 PANEL - As Built_Modify_27-08-69.pdf",
+    "image_path": "assets/layouts/page_01.jpg",
+    "elevation_m": 0,
+    "revision": "Mod 27-08-69",
+    "notes": "Main Distribution Board 1"
+  },
+  {
+    "sheet_code": "MDB2-AB",
+    "title": "MDB2 Panel As-Built Electrical Schematic",
+    "category": "Electrical Panel",
+    "source_pdf": "AVT68794 ( TFG Vietnam ) - 02.MDB2 PANEL - As Built_Modify_ 22-06-69.pdf",
+    "image_path": "assets/layouts/page_02.jpg",
+    "elevation_m": 0,
+    "revision": "Mod 22-06-69",
+    "notes": "Main Distribution Board 2"
+  },
+  {
+    "sheet_code": "MDB3-AB",
+    "title": "MDB3 Panel As-Built Electrical Schematic (Sheets A-06, A-19..A-21)",
+    "category": "Electrical Panel",
+    "source_pdf": "AVT68794 ( TFG Vietnam ) - 03.MDB3 PANEL - As Built_Modify_27-08-69.pdf",
+    "image_path": "assets/layouts/page_03.jpg",
+    "elevation_m": 0,
+    "revision": "Mod 27-08-69",
+    "notes": "Includes BS1034 and Pelleting/Packing feeders"
+  },
+  {
+    "sheet_code": "FLOW-R1",
+    "title": "Approved Process Flowchart — Thai-Viet Feedmill TW1",
+    "category": "Flowchart",
+    "source_pdf": "FLOW APPROVE_THAI-VIET_20260512_R1.pdf",
+    "image_path": "assets/layouts/page_04.jpg",
+    "elevation_m": null,
+    "revision": "R1 (2026-05-12)",
+    "notes": "Master process flow across Intake, Grinding, Batching, Pelleting, Extruder, Packing"
+  },
+  {
+    "sheet_code": "NET-R2",
+    "title": "Control & Automation Network Topology TW1",
+    "category": "Network",
+    "source_pdf": "Network_ThaiViet_Feedmill_TW1_R2.pdf",
+    "image_path": "assets/layouts/page_05.jpg",
+    "elevation_m": null,
+    "revision": "R2",
+    "notes": "PLC / SCADA network architecture"
+  },
+  {
+    "sheet_code": "PLANT-LAYOUT",
+    "title": "Master Plant 2D/3D Equipment Layout",
+    "category": "Layout",
+    "source_pdf": "Layout.pdf",
+    "image_path": "assets/layouts/page_06.jpg",
+    "elevation_m": 0,
+    "revision": "Current",
+    "notes": "Reference coordinate grid and structural columns COL(x,y)"
+  }
+]

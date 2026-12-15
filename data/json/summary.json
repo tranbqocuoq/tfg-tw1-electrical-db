@@ -1,0 +1,18 @@
+{
+  "project": "TFG Vietnam TW1 — TVC Electrical Database",
+  "generated_at": "2026-12-15T05:35:21.420Z",
+  "database_file": "db/tfg_tw1_electrical.sqlite",
+  "counts": {
+    "panels": 3,
+    "feeders": 6,
+    "devices": 6,
+    "spare_parts": 6,
+    "downtime_logs": 2,
+    "cad_layouts": 6,
+    "clash_audits": 5
+  },
+  "metrics": {
+    "open_clash_groups": 4,
+    "low_stock_skus": 0
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "log_id": 1,
+    "device_tag": "T1-BMX-FDR-012",
+    "feeder_code": "BS1034",
+    "start_time": "2026-12-06 08:15:00",
+    "end_time": "2026-12-06 08:40:00",
+    "duration_min": 25,
+    "fault_category": "Overload",
+    "root_cause": "Material bridging in screw feeder inlet causing GV2P16 trip",
+    "action_taken": "Cleared screw housing, checked phase currents (10.4A balanced), reset GV2P16",
+    "technician": "TVC Electrical Team",
+    "status": "Closed"
+  },
+  {
+    "log_id": 2,
+    "device_tag": "T1-GRD-FAN-005",
+    "feeder_code": "GD1513",
+    "start_time": "2026-12-10 14:00:00",
+    "end_time": "2026-12-10 14:30:00",
+    "duration_min": 30,
+    "fault_category": "Planned PM",
+    "root_cause": "Scheduled filter bag differential pressure & motor bearing inspection",
+    "action_taken": "Cleaned pulse valves, verified motor insulation > 500 MOhm",
+    "technician": "TVC Electrical Team",
+    "status": "Closed"
+  }
+]

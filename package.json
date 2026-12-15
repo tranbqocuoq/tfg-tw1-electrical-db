@@ -1,0 +1,16 @@
+{
+  "name": "tfg-tw1-electrical-db",
+  "version": "1.0.0",
+  "description": "Structured SQLite, JSON, and CSV engineering database for TFG Vietnam TW1 (TVC Electrical) 3D SCADA Digital Twin",
+  "type": "module",
+  "scripts": {
+    "db:build": "node scripts/build_db.mjs",
+    "db:export": "node scripts/export_db.mjs",
+    "db:import-pro": "node scripts/import_pro_html.mjs",
+    "db:import-csv": "node scripts/import_csv.mjs",
+    "db:stats": "node scripts/stats.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
