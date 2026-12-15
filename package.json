@@ -8,6 +8,7 @@
     "db:export": "node scripts/export_db.mjs",
     "db:import-pro": "node scripts/import_pro_html.mjs",
     "db:import-csv": "node scripts/import_csv.mjs",
+    "db:sync-sheets": "node scripts/sync_sheets.mjs",
     "db:stats": "node scripts/stats.mjs"
   },
   "engines": {

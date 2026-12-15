@@ -1,7 +1,7 @@
 ﻿sku,part_name,brand,category,spec,stock_qty,min_stock,unit,location_bin,compatible_feeders,updated_at
-SCH-GV2P16,"Motor Circuit Breaker GV2P16 (9–14A, 100kA)",Schneider Electric,Protection,"Thermal-magnetic motor starter 9-14A, rotary knob",6,3,pcs,WH-EL-A01,"BS1034, GS1113 (5.5 kW DOL)",2026-12-15 05:35:13
-SCH-LC1D18M7,"TeSys D Contactor LC1D18M7 (18A, 220/230VAC)",Schneider Electric,Switching,"3P AC-3 18A, coil 220VAC 50/60Hz, 1NO+1NC",8,4,pcs,WH-EL-A04,"BS1034, GS1113 (5.5 kW DOL)",2026-12-15 05:35:13
-SCH-RXM4AB2P7,"Miniature Plug-in Relay RXM4 (230VAC, 4C/O)",Schneider Electric,Control Relay,"4PDT 6A, coil 230VAC with LED indicator",20,10,pcs,WH-EL-B02,All MDB1 / MDB2 / MDB3 PLC control circuits,2026-12-15 05:35:13
-SCH-XA2EVM3LC,"Pilot Lamp LED XA2EVM3LC (Green, 230VAC)",Schneider Electric,Indicator,"22mm monolithic LED pilot light, Green, 230VAC",15,5,pcs,WH-EL-C01,RUN status indicator across MDB1–MDB3,2026-12-15 05:35:13
-SCH-XA2EVM4LC,"Pilot Lamp LED XA2EVM4LC (Red, 230VAC)",Schneider Electric,Indicator,"22mm monolithic LED pilot light, Red, 230VAC",12,5,pcs,WH-EL-C02,STOP status indicator across MDB1–MDB3,2026-12-15 05:35:13
-SCH-XA2EVM8LC,"Pilot Lamp LED XA2EVM8LC (Yellow, 230VAC)",Schneider Electric,Indicator,"22mm monolithic LED pilot light, Yellow, 230VAC",10,5,pcs,WH-EL-C03,OVERLOAD / FAULT indicator across MDB1–MDB3,2026-12-15 05:35:13
+SCH-GV2P16,"Motor Circuit Breaker GV2P16 (9–14A, 100kA)",Schneider Electric,Protection,"Thermal-magnetic motor starter 9-14A, rotary knob",6,3,pcs,WH-EL-A01,"BS1034, GS1113 (5.5 kW DOL)",2026-12-15 07:49:45
+SCH-LC1D18M7,"TeSys D Contactor LC1D18M7 (18A, 220/230VAC)",Schneider Electric,Switching,"3P AC-3 18A, coil 220VAC 50/60Hz, 1NO+1NC",8,4,pcs,WH-EL-A04,"BS1034, GS1113 (5.5 kW DOL)",2026-12-15 07:49:45
+SCH-RXM4AB2P7,"Miniature Plug-in Relay RXM4 (230VAC, 4C/O)",Schneider Electric,Control Relay,"4PDT 6A, coil 230VAC with LED indicator",20,10,pcs,WH-EL-B02,All MDB1 / MDB2 / MDB3 PLC control circuits,2026-12-15 07:49:45
+SCH-XA2EVM3LC,"Pilot Lamp LED XA2EVM3LC (Green, 230VAC)",Schneider Electric,Indicator,"22mm monolithic LED pilot light, Green, 230VAC",15,5,pcs,WH-EL-C01,RUN status indicator across MDB1–MDB3,2026-12-15 07:49:45
+SCH-XA2EVM4LC,"Pilot Lamp LED XA2EVM4LC (Red, 230VAC)",Schneider Electric,Indicator,"22mm monolithic LED pilot light, Red, 230VAC",12,5,pcs,WH-EL-C02,STOP status indicator across MDB1–MDB3,2026-12-15 07:49:45
+SCH-XA2EVM8LC,"Pilot Lamp LED XA2EVM8LC (Yellow, 230VAC)",Schneider Electric,Indicator,"22mm monolithic LED pilot light, Yellow, 230VAC",10,5,pcs,WH-EL-C03,OVERLOAD / FAULT indicator across MDB1–MDB3,2026-12-15 07:49:45

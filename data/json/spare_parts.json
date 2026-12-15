@@ -10,7 +10,7 @@
     "unit": "pcs",
     "location_bin": "WH-EL-A01",
     "compatible_feeders": "BS1034, GS1113 (5.5 kW DOL)",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-15 07:49:45"
   },
   {
     "sku": "SCH-LC1D18M7",
@@ -23,7 +23,7 @@
     "unit": "pcs",
     "location_bin": "WH-EL-A04",
     "compatible_feeders": "BS1034, GS1113 (5.5 kW DOL)",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-15 07:49:45"
   },
   {
     "sku": "SCH-RXM4AB2P7",
@@ -36,7 +36,7 @@
     "unit": "pcs",
     "location_bin": "WH-EL-B02",
     "compatible_feeders": "All MDB1 / MDB2 / MDB3 PLC control circuits",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-15 07:49:45"
   },
   {
     "sku": "SCH-XA2EVM3LC",
@@ -49,7 +49,7 @@
     "unit": "pcs",
     "location_bin": "WH-EL-C01",
     "compatible_feeders": "RUN status indicator across MDB1–MDB3",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-15 07:49:45"
   },
   {
     "sku": "SCH-XA2EVM4LC",
@@ -62,7 +62,7 @@
     "unit": "pcs",
     "location_bin": "WH-EL-C02",
     "compatible_feeders": "STOP status indicator across MDB1–MDB3",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-15 07:49:45"
   },
   {
     "sku": "SCH-XA2EVM8LC",
@@ -75,6 +75,6 @@
     "unit": "pcs",
     "location_bin": "WH-EL-C03",
     "compatible_feeders": "OVERLOAD / FAULT indicator across MDB1–MDB3",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-15 07:49:45"
   }
 ]
