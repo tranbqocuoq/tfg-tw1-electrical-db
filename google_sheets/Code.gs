@@ -1,13 +1,19 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC (v3 — TVC 17-COLUMN SHIFT INCIDENT LOG)
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC (v4 — EXECUTIVE TVC SHIFT INCIDENT LOG)
  * ======================================================================================================
- * Tab "Downtime" theo chuẩn 100% 17 cột song ngữ của TVC_Engineering_Shift_Incident_Log.xlsx
- * (+ cột 18 Sync ID để đồng bộ 2 chiều mượt với PRO 130 / PRO 136 & App Android "Thai Viet Equipment").
+ * Thiết kế chuẩn 100% theo mẫu TVC_Engineering_Shift_Incident_Log.xlsx:
+ *   - Hàng 1: Tiêu đề song ngữ + Mốc tạm tính (As of =NOW())
+ *   - Hàng 2–3: Hướng dẫn nhập liệu song ngữ (EN / VI)
+ *   - Hàng 4: 5 nhóm tiêu đề phân màu (Shift details | Incident & impact | Stop & restart | Calculated fields | Response & handover)
+ *   - Hàng 5: 17 cột tiêu đề song ngữ nền Navy đậm (#1B365D) + Cột 18 Sync ID
+ *   - Hàng 6+: Dữ liệu sự cố (đóng băng 5 hàng đầu + 2 cột A–B, Dropdown chọn nhanh, tô màu trạng thái)
+ *   - Tương thích song song 100% với App Android "Thai Viet Equipment", Web SCADA PRO 130/136 và CLI sync_sheets.mjs.
  */
 
 const SECRET_KEY = 'TFG_TW1_SYNC_2026';
+const DT_HEADER_ROW = 5;
+const DT_DATA_START_ROW = 6;
 
-// Exact 17 bilingual columns from TVC_Engineering_Shift_Incident_Log.xlsx + Col 18 Sync ID
 const DT_HEADERS = [
   'Report date\nNgày báo cáo',
   'Shift\nCa',
@@ -46,85 +52,159 @@ function isAuthorized(keyVal) {
   return String(keyVal || '') === SECRET_KEY;
 }
 
-function styleHeaderRow(sheet, numCols, rowHeight) {
-  const headerRange = sheet.getRange(1, 1, 1, numCols);
-  headerRange
-    .setBackground('#0B2347')
-    .setFontColor('#FFFFFF')
-    .setFontWeight('bold')
-    .setFontFamily('Arial')
-    .setFontSize(9.5)
-    .setHorizontalAlignment('center')
-    .setVerticalAlignment('middle')
-    .setWrap(true)
-    .setBorder(true, true, true, true, true, true, '#1E3A5F', SpreadsheetApp.BorderStyle.SOLID);
-  sheet.setRowHeight(1, rowHeight || 42);
-  sheet.setFrozenRows(1);
-}
-
-function styleDowntimeSheet(sheet) {
+function buildDowntimeChrome(sheet) {
   const numCols = DT_HEADERS.length;
-  styleHeaderRow(sheet, numCols, 44);
-  const lastRow = sheet.getLastRow();
-  if (lastRow > 1) {
-    const range = sheet.getRange(2, 1, lastRow - 1, numCols);
-    range
-      .setFontFamily('Arial')
-      .setFontSize(9.5)
-      .setVerticalAlignment('middle')
-      .setWrap(true)
-      .setBorder(true, true, true, true, true, true, '#CBD5E1', SpreadsheetApp.BorderStyle.SOLID);
+  // Clear merges in top 5 rows cleanly before rebuilding
+  sheet.getRange(1, 1, 5, numCols).breakApart().clearFormat().clearContent();
 
-    for (let r = 2; r <= lastRow; r++) {
-      sheet.getRange(r, 1, 1, numCols).setBackground(r % 2 === 0 ? '#FFFFFF' : '#F8FAFC');
-      // Col 9 (I): Line stopped?
-      const stopCell = sheet.getRange(r, 9);
-      const stopVal = String(stopCell.getValue() || '');
-      if (/^yes|có/i.test(stopVal)) {
-        stopCell.setBackground('#FEE2E2').setFontColor('#B91C1C').setFontWeight('bold').setHorizontalAlignment('center');
-      } else if (/^no|không/i.test(stopVal)) {
-        stopCell.setBackground('#DCFCE7').setFontColor('#15803D').setHorizontalAlignment('center');
-      }
-      // Col 13 (M): Status
-      const stCell = sheet.getRange(r, 13);
-      const stVal = String(stCell.getValue() || '');
-      if (/open|đang xử lý|chưa xong|escalat/i.test(stVal)) {
-        stCell.setBackground('#FEE2E2').setFontColor('#B91C1C').setFontWeight('bold').setHorizontalAlignment('center');
-      } else if (/closed|hoàn tất|done|resolved/i.test(stVal)) {
-        stCell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold').setHorizontalAlignment('center');
-      } else if (/monitor|theo dõi|handover|chờ/i.test(stVal)) {
-        stCell.setBackground('#FEF3C7').setFontColor('#B45309').setFontWeight('bold').setHorizontalAlignment('center');
-      }
-      // Col 14 (N): Downtime (min) center bold
-      sheet.getRange(r, 14).setHorizontalAlignment('center').setFontWeight('bold');
-    }
-  }
-  const widths = [105, 115, 130, 135, 175, 165, 280, 95, 95, 95, 95, 95, 105, 95, 250, 220, 140, 135];
+  // Row 1: Title + As of timestamp
+  sheet.getRange('A1:I1').merge()
+    .setValue('TVC Engineering Shift Incident Log / Nhật ký sự cố kỹ thuật theo ca')
+    .setFontFamily('Arial').setFontSize(14).setFontWeight('bold').setFontColor('#0F2942')
+    .setVerticalAlignment('middle').setHorizontalAlignment('left');
+
+  sheet.getRange('J1').setValue('As of / Mốc tạm tính')
+    .setFontFamily('Arial').setFontSize(9.5).setFontWeight('bold').setFontColor('#334155')
+    .setVerticalAlignment('middle').setHorizontalAlignment('right');
+
+  sheet.getRange('K1:L1').merge()
+    .setFormula('=NOW()')
+    .setNumberFormat('dd/MM/yyyy HH:mm')
+    .setBackground('#E0F2FE').setFontFamily('Arial').setFontSize(10).setFontWeight('bold').setFontColor('#0369A1')
+    .setVerticalAlignment('middle').setHorizontalAlignment('center')
+    .setBorder(true, true, true, true, false, false, '#7DD3FC', SpreadsheetApp.BorderStyle.SOLID);
+
+  sheet.getRange('M1:R1').merge()
+    .setValue('THAI VIET CORPORATION • TFG VIETNAM TW1 & TW2')
+    .setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setFontColor('#B91C1C')
+    .setVerticalAlignment('middle').setHorizontalAlignment('right');
+
+  // Row 2: English instructions
+  sheet.getRange('A2:I2').merge()
+    .setValue('For each incident, use one row per affected line. Update the same row at handover. If there is no new incident, complete columns A–D only.')
+    .setFontFamily('Arial').setFontSize(8.5).setFontColor('#475569').setVerticalAlignment('middle');
+  sheet.getRange('J2:R2').merge()
+    .setValue('Enter dates and times (HH:MM). While the line is down, enter estimated restart. Downtime calculates automatically when actual restart is entered.')
+    .setFontFamily('Arial').setFontSize(8.5).setFontColor('#475569').setVerticalAlignment('middle');
+
+  // Row 3: Vietnamese instructions
+  sheet.getRange('A3:I3').merge()
+    .setValue('Mỗi sự cố ghi một dòng cho từng dây chuyền bị ảnh hưởng. Ca sau cập nhật trên dòng đó. Ca không có sự cố mới chỉ nhập các cột A–D.')
+    .setFontFamily('Arial').setFontSize(8.5).setFontColor('#64748B').setFontStyle('italic').setVerticalAlignment('middle');
+  sheet.getRange('J3:R3').merge()
+    .setValue('Nhập ngày và giờ (vd: 08:40). Khi đang dừng, ghi dự kiến chạy lại. Số phút dừng và trạng thái sẽ tự cập nhật gọn gàng khi chốt giờ chạy lại thực tế.')
+    .setFontFamily('Arial').setFontSize(8.5).setFontColor('#64748B').setFontStyle('italic').setVerticalAlignment('middle');
+
+  // Row 4: 5 Color-Coded Section Group Super-Headers (exact match to template!)
+  const groups = [
+    { range: 'A4:D4', text: 'Shift details\nThông tin ca', bg: '#FCE8D5', fg: '#7C2D12' },
+    { range: 'E4:H4', text: 'Incident and impact\nSự cố và ảnh hưởng', bg: '#FDE6D0', fg: '#7C2D12' },
+    { range: 'I4:L4', text: 'Stop and restart\nDừng và chạy lại', bg: '#FBE3C6', fg: '#7C2D12' },
+    { range: 'M4:N4', text: 'Calculated fields\nTự động tính', bg: '#DBEAFE', fg: '#1E40AF' },
+    { range: 'O4:Q4', text: 'Response and handover\nXử lý và bàn giao', bg: '#FCE8D5', fg: '#7C2D12' },
+    { range: 'R4:R4', text: 'Sync\nĐồng bộ', bg: '#E2E8F0', fg: '#334155' }
+  ];
+  groups.forEach(g => {
+    sheet.getRange(g.range).merge()
+      .setValue(g.text)
+      .setBackground(g.bg).setFontColor(g.fg)
+      .setFontFamily('Arial').setFontSize(9).setFontWeight('bold')
+      .setHorizontalAlignment('left').setVerticalAlignment('middle').setWrap(true)
+      .setBorder(true, true, true, true, false, false, '#CBD5E1', SpreadsheetApp.BorderStyle.SOLID);
+  });
+
+  // Row 5: Deep Navy Column Headers (#1B365D)
+  sheet.getRange(DT_HEADER_ROW, 1, 1, numCols)
+    .setValues([DT_HEADERS])
+    .setBackground('#1B365D').setFontColor('#FFFFFF')
+    .setFontFamily('Arial').setFontSize(9).setFontWeight('bold')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true)
+    .setBorder(true, true, true, true, true, true, '#334E7B', SpreadsheetApp.BorderStyle.SOLID);
+
+  sheet.setRowHeight(1, 30);
+  sheet.setRowHeight(2, 19);
+  sheet.setRowHeight(3, 19);
+  sheet.setRowHeight(4, 30);
+  sheet.setRowHeight(5, 42);
+  sheet.setFrozenRows(DT_HEADER_ROW);
+  sheet.setFrozenColumns(2);
+
+  // Set crisp column widths matching the screenshot proportions
+  const widths = [100, 115, 110, 155, 155, 155, 290, 95, 105, 95, 100, 100, 145, 100, 260, 220, 140, 130];
   widths.forEach((w, idx) => sheet.setColumnWidth(idx + 1, w));
 }
 
-function styleGenericSheet(sheet, numCols, statusColIdx) {
-  styleHeaderRow(sheet, numCols, 34);
-  const lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return;
-  sheet.getRange(2, 1, lastRow - 1, numCols)
-    .setFontFamily('Arial')
-    .setFontSize(9.5)
-    .setVerticalAlignment('middle')
-    .setBorder(true, true, true, true, true, true, '#CBD5E1', SpreadsheetApp.BorderStyle.SOLID);
-  for (let r = 2; r <= lastRow; r++) {
-    sheet.getRange(r, 1, 1, numCols).setBackground(r % 2 === 0 ? '#FFFFFF' : '#F8FAFC');
-    if (statusColIdx > 0) {
-      const cell = sheet.getRange(r, statusColIdx);
-      const val = String(cell.getValue() || '');
-      if (/cần đặt|hết hàng|tồn thấp|open/i.test(val)) {
-        cell.setBackground('#FEE2E2').setFontColor('#B91C1C').setFontWeight('bold');
-      } else if (/đủ tồn|ổn định|closed|hoàn tất/i.test(val)) {
-        cell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold');
-      }
+function applyDowntimeDropdownsAndStyles(sheet) {
+  const numCols = DT_HEADERS.length;
+  const lastRow = Math.max(sheet.getLastRow(), DT_DATA_START_ROW + 29);
+
+  // Data validation dropdowns for Shift, Record Type, Line Stopped?
+  const shiftRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Shift 1 / Ca 1', 'Shift 2 / Ca 2', 'Shift 3 / Ca 3'], true)
+    .setAllowInvalid(true).build();
+  const typeRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList([
+      'Machinery / Máy móc',
+      'Electrical / Hệ thống điện',
+      'Utilities / Hệ thống phụ trợ',
+      'RMU',
+      'PLC / Sensor',
+      'Planned PM / Bảo trì kế hoạch',
+      'No incident / Không có sự cố'
+    ], true).setAllowInvalid(true).build();
+  const stopRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Yes / Có', 'No / Không'], true)
+    .setAllowInvalid(true).build();
+
+  const rowCount = lastRow - DT_DATA_START_ROW + 1;
+  sheet.getRange(DT_DATA_START_ROW, 2, rowCount, 1).setDataValidation(shiftRule);
+  sheet.getRange(DT_DATA_START_ROW, 4, rowCount, 1).setDataValidation(typeRule);
+  sheet.getRange(DT_DATA_START_ROW, 9, rowCount, 1).setDataValidation(stopRule);
+
+  // Clean grid styling for populated data rows
+  const actualLast = sheet.getLastRow();
+  if (actualLast < DT_DATA_START_ROW) return;
+
+  const dataRowCount = actualLast - DT_DATA_START_ROW + 1;
+  const fullDataRange = sheet.getRange(DT_DATA_START_ROW, 1, dataRowCount, numCols);
+  fullDataRange
+    .setFontFamily('Arial').setFontSize(9.5).setFontColor('#0F172A')
+    .setVerticalAlignment('middle').setWrap(true)
+    .setBorder(true, true, true, true, true, true, '#E2E8F0', SpreadsheetApp.BorderStyle.SOLID);
+
+  for (let r = DT_DATA_START_ROW; r <= actualLast; r++) {
+    const baseBg = (r % 2 === 0) ? '#FFFFFF' : '#F8FAFC';
+    sheet.getRange(r, 1, 1, numCols).setBackground(baseBg);
+
+    // Center compact columns (A, B, H, I, J, K, L, M, N)
+    sheet.getRange(r, 1, 1, 2).setHorizontalAlignment('center');
+    sheet.getRange(r, 8, 1, 7).setHorizontalAlignment('center');
+
+    // Soft ice-blue tint for Calculated columns M & N
+    sheet.getRange(r, 13, 1, 2).setBackground('#EFF6FF');
+    sheet.getRange(r, 14).setFontWeight('bold').setFontColor('#0F2942');
+
+    // Line stopped? (Col I) highlight
+    const stopVal = String(sheet.getRange(r, 9).getValue() || '');
+    if (/yes|có/i.test(stopVal)) {
+      sheet.getRange(r, 9).setFontColor('#B91C1C').setFontWeight('bold');
+    } else if (/no|không/i.test(stopVal)) {
+      sheet.getRange(r, 9).setFontColor('#15803D');
     }
+
+    // Status (Col M) executive color badge
+    const stCell = sheet.getRange(r, 13);
+    const stVal = String(stCell.getValue() || '');
+    if (/open|đang dừng|đang xử lý|check|kiểm tra|down/i.test(stVal)) {
+      stCell.setBackground('#FEE2E2').setFontColor('#B91C1C').setFontWeight('bold');
+    } else if (/closed|resolved|hoàn tất|đã chạy lại|done/i.test(stVal)) {
+      stCell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold');
+    } else if (/monitor|theo dõi|handover|chờ/i.test(stVal)) {
+      stCell.setBackground('#FEF3C7').setFontColor('#B45309').setFontWeight('bold');
+    }
+
+    sheet.setRowHeight(r, 34);
   }
-  sheet.autoResizeColumns(1, numCols);
 }
 
 function ensureDowntimeSheet() {
@@ -132,13 +212,30 @@ function ensureDowntimeSheet() {
   let sh = ss.getSheetByName('Downtime');
   if (!sh) {
     sh = ss.insertSheet('Downtime');
+    buildDowntimeChrome(sh);
+    return sh;
   }
-  // Always ensure the exact 17+1 TVC_Engineering_Shift_Incident_Log bilingual headers are on Row 1
-  const currentCols = sh.getLastColumn();
-  const firstHeader = sh.getLastRow() >= 1 ? String(sh.getRange(1, 1).getValue() || '') : '';
-  if (sh.getLastRow() === 0 || currentCols < DT_HEADERS.length || firstHeader.indexOf('Report date') === -1) {
-    sh.getRange(1, 1, 1, DT_HEADERS.length).setValues([DT_HEADERS]);
-    styleDowntimeSheet(sh);
+
+  // Migrate legacy v3 sheet (headers on row 1) cleanly to v4 (headers on row 5) without losing existing data!
+  const row5A = sh.getLastRow() >= DT_HEADER_ROW ? String(sh.getRange(DT_HEADER_ROW, 1).getValue() || '') : '';
+  if (row5A.indexOf('Report date') === -1) {
+    let existingRows = [];
+    const row1A = sh.getLastRow() >= 1 ? String(sh.getRange(1, 1).getValue() || '') : '';
+    if (row1A.indexOf('Report date') !== -1 && sh.getLastRow() > 1) {
+      existingRows = sh.getRange(2, 1, sh.getLastRow() - 1, Math.min(sh.getLastColumn(), DT_HEADERS.length)).getValues()
+        .filter(r => r.some(c => c !== ''));
+    }
+    sh.clear();
+    buildDowntimeChrome(sh);
+    if (existingRows.length > 0) {
+      const padded = existingRows.map(r => {
+        const out = new Array(DT_HEADERS.length).fill('');
+        for (let i = 0; i < Math.min(r.length, DT_HEADERS.length); i++) out[i] = r[i];
+        return out;
+      });
+      sh.getRange(DT_DATA_START_ROW, 1, padded.length, DT_HEADERS.length).setValues(padded);
+    }
+    applyDowntimeDropdownsAndStyles(sh);
   }
   return sh;
 }
@@ -155,9 +252,38 @@ function getOrCreateSheet(name, headers) {
   return sh;
 }
 
+function styleGenericSheet(sheet, numCols, statusColIdx) {
+  sheet.getRange(1, 1, 1, numCols)
+    .setBackground('#1B365D').setFontColor('#FFFFFF').setFontWeight('bold')
+    .setFontFamily('Arial').setFontSize(9.5).setHorizontalAlignment('center')
+    .setVerticalAlignment('middle').setWrap(true);
+  sheet.setRowHeight(1, 34);
+  sheet.setFrozenRows(1);
+
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return;
+  sheet.getRange(2, 1, lastRow - 1, numCols)
+    .setFontFamily('Arial').setFontSize(9.5).setVerticalAlignment('middle')
+    .setBorder(true, true, true, true, true, true, '#E2E8F0', SpreadsheetApp.BorderStyle.SOLID);
+  for (let r = 2; r <= lastRow; r++) {
+    sheet.getRange(r, 1, 1, numCols).setBackground(r % 2 === 0 ? '#FFFFFF' : '#F8FAFC');
+    if (statusColIdx > 0) {
+      const cell = sheet.getRange(r, statusColIdx);
+      const val = String(cell.getValue() || '');
+      if (/cần đặt|hết hàng|tồn thấp|open/i.test(val)) {
+        cell.setBackground('#FEE2E2').setFontColor('#B91C1C').setFontWeight('bold');
+      } else if (/đủ tồn|ổn định|closed|hoàn tất/i.test(val)) {
+        cell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold');
+      }
+    }
+  }
+  sheet.autoResizeColumns(1, numCols);
+}
+
 function formatAllSheets() {
   const dtSh = ensureDowntimeSheet();
-  styleDowntimeSheet(dtSh);
+  buildDowntimeChrome(dtSh);
+  applyDowntimeDropdownsAndStyles(dtSh);
 
   const spSh = getOrCreateSheet('Spare_Stock', SP_HEADERS);
   spSh.getRange(1, 1, 1, SP_HEADERS.length).setValues([SP_HEADERS]);
@@ -168,10 +294,32 @@ function formatAllSheets() {
   if (cliSp) styleGenericSheet(cliSp, Math.max(cliSp.getLastColumn(), CLI_SPARE_HEADERS.length), 0);
 }
 
+function normalizeShift(v) {
+  const s = String(v || '').trim();
+  if (/1/.test(s)) return 'Shift 1 / Ca 1';
+  if (/2/.test(s)) return 'Shift 2 / Ca 2';
+  if (/3/.test(s)) return 'Shift 3 / Ca 3';
+  return s || 'Shift 1 / Ca 1';
+}
+
+function normalizeStop(v, mins) {
+  const s = String(v || '').trim();
+  if (/^yes|có/i.test(s)) return 'Yes / Có';
+  if (/^no|không/i.test(s)) return 'No / Không';
+  return mins > 0 ? 'Yes / Có' : 'No / Không';
+}
+
+function normalizeStatus(v) {
+  const s = String(v || '').trim();
+  if (/^closed|resolved|hoàn tất|done/i.test(s)) return 'Resolved / Đã chạy lại';
+  if (/^open|đang xử lý|down/i.test(s)) return 'Down / Đang dừng';
+  if (/^monitor|theo dõi|handover/i.test(s)) return 'Handover / Theo dõi';
+  return s || 'Resolved / Đã chạy lại';
+}
+
 function rowToDowntimeObj(r) {
   const id = String(r[17] || ('DT-' + String(r[0] || '') + '-' + String(r[4] || '')));
   return {
-    // Exact PRO 130 / PRO 136 fields
     id: id,
     date: String(r[0] || ''),
     shift: String(r[1] || ''),
@@ -182,10 +330,9 @@ function rowToDowntimeObj(r) {
     desc: String(r[6] || ''),
     start: String(r[9] || r[7] || ''),
     end: String(r[11] || r[10] || ''),
-    status: String(r[12] || 'Open'),
+    status: String(r[12] || 'Down / Đang dừng'),
     mins: Number(r[13]) || 0,
     sku: '',
-    // Full 17 TVC_Engineering_Shift_Incident_Log fields
     record_id: id,
     report_date: String(r[0] || ''),
     reported_by: String(r[2] || ''),
@@ -194,7 +341,7 @@ function rowToDowntimeObj(r) {
     affected_line: String(r[5] || ''),
     incident_description: String(r[6] || ''),
     time_detected: String(r[7] || ''),
-    line_stopped: String(r[8] || 'Yes'),
+    line_stopped: String(r[8] || 'Yes / Có'),
     downtime_start: String(r[9] || ''),
     estimated_restart: String(r[10] || ''),
     actual_restart: String(r[11] || ''),
@@ -207,25 +354,24 @@ function rowToDowntimeObj(r) {
 
 function objToDowntimeRow(x) {
   const mins = Number(x.downtime_min !== undefined ? x.downtime_min : x.mins) || 0;
-  const lineStopped = x.line_stopped || (mins > 0 ? 'Yes' : 'No');
   const startVal = x.downtime_start || x.start || '';
   const detectedVal = x.time_detected || startVal;
   const actualVal = x.actual_restart || x.end || '';
   const id = String(x.record_id || x.id || ('DT-' + new Date().getTime()));
   return [
     String(x.report_date || x.date || ''),
-    String(x.shift || ''),
+    normalizeShift(x.shift),
     String(x.reported_by || x.by || ''),
-    String(x.record_type || x.cat || ''),
+    String(x.record_type || x.cat || 'Machinery / Máy móc'),
     String(x.equipment_id || x.tag || ''),
     String(x.affected_line || x.area || ''),
     String(x.incident_description || x.desc || ''),
     String(detectedVal),
-    String(lineStopped),
+    normalizeStop(x.line_stopped, mins),
     String(startVal),
     String(x.estimated_restart || ''),
     String(actualVal),
-    String(x.status || 'Open'),
+    normalizeStatus(x.status),
     mins,
     String(x.action_taken || ''),
     String(x.handover_actions || ''),
@@ -255,8 +401,8 @@ function doGet(e) {
   const dtSh = ensureDowntimeSheet();
   const spSh = getOrCreateSheet('Spare_Stock', SP_HEADERS);
 
-  const dtRows = dtSh.getLastRow() > 1
-    ? dtSh.getRange(2, 1, dtSh.getLastRow() - 1, DT_HEADERS.length).getValues()
+  const dtRows = dtSh.getLastRow() >= DT_DATA_START_ROW
+    ? dtSh.getRange(DT_DATA_START_ROW, 1, dtSh.getLastRow() - DT_DATA_START_ROW + 1, DT_HEADERS.length).getValues()
     : [];
   const downtime = dtRows.filter(r => r[0] || r[4] || r[17]).map(rowToDowntimeObj);
 
@@ -295,7 +441,6 @@ function doPost(e) {
     let pushedDt = 0;
     let pushedSp = 0;
 
-    // A) Downtime sync (both PRO 130/136 `downtime` and CLI `downtime_logs` write to the same 17-col `Downtime` tab!)
     const incomingDt = [].concat(
       Array.isArray(body.downtime) ? body.downtime : [],
       Array.isArray(body.downtime_logs) ? body.downtime_logs : []
@@ -303,11 +448,12 @@ function doPost(e) {
     if (incomingDt.length > 0 || Array.isArray(body.deletedIds)) {
       const sh = ensureDowntimeSheet();
       const map = {};
-      if (sh.getLastRow() > 1) {
-        sh.getRange(2, 1, sh.getLastRow() - 1, DT_HEADERS.length).getValues().forEach(r => {
-          const rid = String(r[17] || '');
-          if (rid) map[rid] = r;
-        });
+      if (sh.getLastRow() >= DT_DATA_START_ROW) {
+        sh.getRange(DT_DATA_START_ROW, 1, sh.getLastRow() - DT_DATA_START_ROW + 1, DT_HEADERS.length)
+          .getValues().forEach(r => {
+            const rid = String(r[17] || '');
+            if (rid) map[rid] = r;
+          });
       }
       (body.deletedIds || []).forEach(id => { delete map[String(id)]; });
       incomingDt.forEach(x => {
@@ -317,14 +463,15 @@ function doPost(e) {
         pushedDt++;
       });
       const outRows = Object.values(map);
-      if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, DT_HEADERS.length).clearContent();
-      if (outRows.length > 0) {
-        sh.getRange(2, 1, outRows.length, DT_HEADERS.length).setValues(outRows);
+      if (sh.getLastRow() >= DT_DATA_START_ROW) {
+        sh.getRange(DT_DATA_START_ROW, 1, sh.getLastRow() - DT_DATA_START_ROW + 1, DT_HEADERS.length).clearContent();
       }
-      styleDowntimeSheet(sh);
+      if (outRows.length > 0) {
+        sh.getRange(DT_DATA_START_ROW, 1, outRows.length, DT_HEADERS.length).setValues(outRows);
+      }
+      applyDowntimeDropdownsAndStyles(sh);
     }
 
-    // B) PRO 130 / PRO 136 Spare_Stock sync
     if (body.spare && typeof body.spare === 'object' && !Array.isArray(body.spare)) {
       const sh = getOrCreateSheet('Spare_Stock', SP_HEADERS);
       const map = {};
@@ -344,7 +491,6 @@ function doPost(e) {
       styleGenericSheet(sh, SP_HEADERS.length, 3);
     }
 
-    // C) CLI full spare_parts catalog sync
     if (Array.isArray(body.spare_parts) && body.spare_parts.length > 0) {
       const sh = getOrCreateSheet('spare_parts', CLI_SPARE_HEADERS);
       const data = sh.getDataRange().getValues();
