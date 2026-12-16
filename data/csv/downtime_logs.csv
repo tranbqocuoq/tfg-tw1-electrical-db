@@ -1,3 +1,20 @@
-﻿log_id,device_tag,feeder_code,start_time,end_time,duration_min,fault_category,root_cause,action_taken,technician,status
-1,,BS1034,2026-12-06 08:15:00,2026-12-06 08:40:00,25,Overload,Material bridging in screw feeder inlet causing GV2P16 trip,"Cleared screw housing, checked phase currents (10.4A balanced), reset GV2P16",TVC Electrical Team,Closed
-2,,GD1513,2026-12-10 14:00:00,2026-12-10 14:30:00,30,Planned PM,Scheduled filter bag differential pressure & motor bearing inspection,"Cleaned pulse valves, verified motor insulation > 500 MOhm",TVC Electrical Team,Closed
+﻿"Report date
+Ngày báo cáo","Shift
+Ca","Reported by
+Người báo cáo","Record type
+Loại ghi nhận","Equipment name / ID
+Thiết bị / mã thiết bị","Affected line
+Dây chuyền bị ảnh hưởng","Incident description and impact
+Mô tả sự cố và ảnh hưởng","Time detected
+Thời điểm phát hiện","Line stopped?
+Dừng dây chuyền?","Downtime start
+Bắt đầu dừng","Estimated restart
+Dự kiến chạy lại","Actual restart
+Thực tế chạy lại","Status
+Trạng thái","Downtime (min)
+Thời gian dừng (phút)","Action taken
+Xử lý đã thực hiện","Handover actions
+Việc cần bàn giao","Follow-up owner
+Người xử lý tiếp"
+2026-12-06,Shift 1 (06:00-14:00),TVC Electrical Team,Breakdown / Overload,T1-BMX-FDR-012 (BS1034),Batching Line — MDB3,"Material bridging in Screw Feeder Dia. 400mm inlet caused Motor-CB GV2P16 trip, halting batching discharge.",08:15,Yes,08:15,08:45,08:40,Closed,25,"Cleared screw housing, verified balanced 3-phase current (10.4A), reset GV2P16 and tested running.",Monitor inlet level sensor and amp draw during Shift 2.,Shift 2 Electrical Lead
+2026-12-10,Shift 2 (14:00-22:00),TVC Electrical Team,Planned PM,T1-GRD-FAN-005 (GD1513),Grinding Line GPV1510 — MDB1,Scheduled bag filter differential pressure check and fan motor bearing / insulation inspection.,14:00,Yes,14:00,14:30,14:30,Closed,30,"Cleaned pulse valves, verified motor insulation > 500 MOhm and vibration within normal range.",No pending action — normal operation resumed.,None

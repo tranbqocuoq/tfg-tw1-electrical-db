@@ -28,8 +28,36 @@ function csvEscape(value) {
   return str;
 }
 
-function toCsv(rows) {
+const DOWNTIME_CSV_MAP = [
+  ['report_date', 'Report date\nNgày báo cáo'],
+  ['shift', 'Shift\nCa'],
+  ['reported_by', 'Reported by\nNgười báo cáo'],
+  ['record_type', 'Record type\nLoại ghi nhận'],
+  ['equipment_id', 'Equipment name / ID\nThiết bị / mã thiết bị'],
+  ['affected_line', 'Affected line\nDây chuyền bị ảnh hưởng'],
+  ['incident_description', 'Incident description and impact\nMô tả sự cố và ảnh hưởng'],
+  ['time_detected', 'Time detected\nThời điểm phát hiện'],
+  ['line_stopped', 'Line stopped?\nDừng dây chuyền?'],
+  ['downtime_start', 'Downtime start\nBắt đầu dừng'],
+  ['estimated_restart', 'Estimated restart\nDự kiến chạy lại'],
+  ['actual_restart', 'Actual restart\nThực tế chạy lại'],
+  ['status', 'Status\nTrạng thái'],
+  ['downtime_min', 'Downtime (min)\nThời gian dừng (phút)'],
+  ['action_taken', 'Action taken\nXử lý đã thực hiện'],
+  ['handover_actions', 'Handover actions\nViệc cần bàn giao'],
+  ['follow_up_owner', 'Follow-up owner\nNgười xử lý tiếp']
+];
+
+function toCsv(rows, table) {
   if (!rows.length) return '';
+  if (table === 'downtime_logs') {
+    const headerLine = DOWNTIME_CSV_MAP.map(([, label]) => csvEscape(label)).join(',');
+    const lines = [headerLine];
+    for (const row of rows) {
+      lines.push(DOWNTIME_CSV_MAP.map(([key]) => csvEscape(row[key])).join(','));
+    }
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
   const headers = Object.keys(rows[0]);
   const lines = [headers.map(csvEscape).join(',')];
   for (const row of rows) {
@@ -53,7 +81,7 @@ export function exportAll(dbPath = DB_PATH) {
       JSON.stringify(rows, null, 2) + '\n',
       'utf8'
     );
-    fs.writeFileSync(path.join(CSV_DIR, `${table}.csv`), toCsv(rows), 'utf8');
+    fs.writeFileSync(path.join(CSV_DIR, `${table}.csv`), toCsv(rows, table), 'utf8');
   }
 
   const openClashes = db

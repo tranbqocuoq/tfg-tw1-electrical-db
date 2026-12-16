@@ -70,17 +70,25 @@ CREATE TABLE IF NOT EXISTS spare_parts (
 );
 
 CREATE TABLE IF NOT EXISTS downtime_logs (
-    log_id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    device_tag      TEXT REFERENCES devices(device_tag) ON UPDATE CASCADE ON DELETE SET NULL,
-    feeder_code     TEXT,
-    start_time      TEXT NOT NULL,
-    end_time        TEXT,
-    duration_min    INTEGER,
-    fault_category  TEXT NOT NULL,
-    root_cause      TEXT,
-    action_taken    TEXT,
-    technician      TEXT,
-    status          TEXT DEFAULT 'Closed'
+    log_id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    record_id             TEXT UNIQUE,
+    report_date           TEXT NOT NULL,
+    shift                 TEXT NOT NULL,
+    reported_by           TEXT,
+    record_type           TEXT NOT NULL,
+    equipment_id          TEXT NOT NULL,
+    affected_line         TEXT,
+    incident_description  TEXT NOT NULL,
+    time_detected         TEXT,
+    line_stopped          TEXT DEFAULT 'Yes',
+    downtime_start        TEXT,
+    estimated_restart     TEXT,
+    actual_restart        TEXT,
+    status                TEXT DEFAULT 'Open',
+    downtime_min          INTEGER DEFAULT 0,
+    action_taken          TEXT,
+    handover_actions      TEXT,
+    follow_up_owner       TEXT
 );
 
 CREATE TABLE IF NOT EXISTS cad_layouts (
@@ -112,5 +120,5 @@ CREATE TABLE IF NOT EXISTS clash_audits (
 CREATE INDEX IF NOT EXISTS idx_feeders_panel ON feeders(panel_code);
 CREATE INDEX IF NOT EXISTS idx_devices_area ON devices(area);
 CREATE INDEX IF NOT EXISTS idx_devices_feeder ON devices(feeder_code);
-CREATE INDEX IF NOT EXISTS idx_downtime_device ON downtime_logs(device_tag);
+CREATE INDEX IF NOT EXISTS idx_downtime_equipment ON downtime_logs(equipment_id);
 CREATE INDEX IF NOT EXISTS idx_clash_status ON clash_audits(status, group_no);

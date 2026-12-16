@@ -9,7 +9,7 @@
     "elevation_m": 0,
     "source_pdf": "AVT68794 ( TFG Vietnam ) - 01.MDB1 PANEL - As Built_Modify_27-08-69.pdf",
     "notes": "Main power distribution board 1 — Intake & Grinding feeders",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   },
   {
     "panel_code": "MDB2",
@@ -21,7 +21,7 @@
     "elevation_m": 0,
     "source_pdf": "AVT68794 ( TFG Vietnam ) - 02.MDB2 PANEL - As Built_Modify_ 22-06-69.pdf",
     "notes": "Main power distribution board 2 — Batching, Mixing & Extruder feeders",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   },
   {
     "panel_code": "MDB3",
@@ -33,6 +33,6 @@
     "elevation_m": 0,
     "source_pdf": "AVT68794 ( TFG Vietnam ) - 03.MDB3 PANEL - As Built_Modify_27-08-69.pdf",
     "notes": "Main power distribution board 3 — Batching Screw, Pelleting & Packing feeders",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   }
 ]

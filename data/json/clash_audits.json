@@ -11,7 +11,7 @@
     "clearance_m": 0.262,
     "fix_action": "Relocated BB1110, PB1102 and verified 32/32 BE zero clash",
     "status": "Resolved",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   },
   {
     "audit_id": 2,
@@ -25,7 +25,7 @@
     "clearance_m": -0.85,
     "fix_action": "Raise PD1124–1524 to Y=44.65m; shift HOP-008..012 & PC1133–1529 to X=23.15m; sync PD1127–1527 & p2Duct",
     "status": "Open",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   },
   {
     "audit_id": 3,
@@ -39,7 +39,7 @@
     "clearance_m": -0.9,
     "fix_action": "Separate concentric dust collectors from 2-way valves and offset Intake fans from bag filters",
     "status": "Open",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   },
   {
     "audit_id": 4,
@@ -53,7 +53,7 @@
     "clearance_m": -0.75,
     "fix_action": "Offset GD1513 from BF-005 and adjust hopper-to-screw vertical flange clearances",
     "status": "Open",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   },
   {
     "audit_id": 5,
@@ -67,6 +67,6 @@
     "clearance_m": -0.6,
     "fix_action": "Adjust magnet chute offsets above packing hoppers and clear SC224 trajectory past T1-SIB-HOP-003",
     "status": "Open",
-    "updated_at": "2026-12-15 05:35:13"
+    "updated_at": "2026-12-16 01:23:47"
   }
 ]

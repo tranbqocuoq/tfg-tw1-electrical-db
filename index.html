@@ -441,7 +441,7 @@
       { key: 'feeders', label: 'Ngăn lộ (Feeders)', filterCol: 'panel_code' },
       { key: 'devices', label: 'Thiết bị 3D (Devices)', filterCol: 'area' },
       { key: 'spare_parts', label: 'Kho phụ tùng (Spare)', filterCol: 'category' },
-      { key: 'downtime_logs', label: 'Nhật ký Downtime', filterCol: 'fault_category' },
+      { key: 'downtime_logs', label: 'Nhật ký Downtime (17 cột)', filterCol: 'record_type' },
       { key: 'cad_layouts', label: 'Bản vẽ CAD', filterCol: 'category' },
       { key: 'clash_audits', label: 'Kiểm toán va chạm 3D', filterCol: 'status' }
     ];
@@ -461,8 +461,15 @@
       sku: 'Mã SKU', part_name: 'Tên vật tư / Phụ tùng', brand: 'Hãng SX', category: 'Nhóm thiết bị',
       spec: 'Mã hàng (Part No.)', stock_qty: 'Tồn kho', min_stock: 'Định mức tối thiểu', unit: 'ĐVT',
       location_bin: 'Vị trí kho / Tủ', compatible_feeders: 'Phạm vi / Ghi chú kỹ thuật',
-      log_id: 'ID', start_time: 'Bắt đầu', end_time: 'Kết thúc', duration_min: 'Thời gian dừng (phút)',
-      fault_category: 'Phân loại sự cố', root_cause: 'Nguyên nhân gốc', action_taken: 'Biện pháp xử lý', technician: 'Kỹ thuật viên',
+      log_id: 'ID', record_id: 'Mã đồng bộ',
+      report_date: 'Report date / Ngày báo cáo', shift: 'Shift / Ca', reported_by: 'Reported by / Người báo cáo',
+      record_type: 'Record type / Loại ghi nhận', equipment_id: 'Equipment name / ID / Thiết bị',
+      affected_line: 'Affected line / Dây chuyền ảnh hưởng', incident_description: 'Incident description & impact / Mô tả sự cố',
+      time_detected: 'Time detected / Thời điểm phát hiện', line_stopped: 'Line stopped? / Dừng dây chuyền?',
+      downtime_start: 'Downtime start / Bắt đầu dừng', estimated_restart: 'Estimated restart / Dự kiến chạy lại',
+      actual_restart: 'Actual restart / Thực tế chạy lại', downtime_min: 'Downtime (min) / Phút dừng',
+      action_taken: 'Action taken / Xử lý đã thực hiện', handover_actions: 'Handover actions / Việc cần bàn giao',
+      follow_up_owner: 'Follow-up owner / Người xử lý tiếp',
       sheet_code: 'Mã bản vẽ', title: 'Tên bản vẽ', image_path: 'Đường dẫn ảnh', revision: 'Phiên bản',
       audit_id: 'ID', group_no: 'Nhóm', severity: 'Mức độ', device_a: 'Thiết bị A', device_b: 'Thiết bị B',
       overlap_xyz: 'Độ chồng lấn', clearance_m: 'Khe hở (m)', fix_action: 'Phương án xử lý'
@@ -697,46 +704,67 @@
         noteEl.addEventListener('input', renderEqPreview);
         populateSelect();
       } else if (activeForm === 'dt') {
+        const todayIso = new Date().toISOString().slice(0, 10);
         sidebar.innerHTML = `
-          <h3>BM-TV-DT-01 • Báo Cáo Sự Cố &amp; Downtime</h3>
+          <h3>BM-TV-DT-01 • TVC Engineering Shift Incident Log (17 cột)</h3>
           <div class="row-2">
-            <div><label class="field-label">Mã thiết bị (Tag)</label><input id="dt-tag" class="form-input" value="T1-BMX-FDR-012" /></div>
-            <div><label class="field-label">Mã Feeder</label><input id="dt-fdr" class="form-input" value="BS1034" /></div>
+            <div><label class="field-label">1. Report date / Ngày báo cáo</label><input id="dt-date" class="form-input" type="date" value="${todayIso}" /></div>
+            <div><label class="field-label">2. Shift / Ca</label><select id="dt-shift" class="form-select"><option>Shift 1 (06:00-14:00)</option><option>Shift 2 (14:00-22:00)</option><option>Shift 3 (22:00-06:00)</option></select></div>
           </div>
           <div class="row-2">
-            <div><label class="field-label">Khu vực</label><input id="dt-area" class="form-input" value="Batching / MDB3" /></div>
-            <div><label class="field-label">Ca làm việc</label><select id="dt-shift" class="form-select"><option>Ca 1 (06:00-14:00)</option><option>Ca 2 (14:00-22:00)</option><option>Ca 3 (22:00-06:00)</option></select></div>
+            <div><label class="field-label">3. Reported by / Người báo cáo</label><input id="dt-by" class="form-input" value="TVC Electrical Team" /></div>
+            <div><label class="field-label">4. Record type / Loại ghi nhận</label><select id="dt-type" class="form-select"><option>Breakdown / Overload</option><option>Sensor / PLC Fault</option><option>VFD / Soft-Starter</option><option>Mechanical Impact</option><option>Planned PM</option><option>Shift Handover</option></select></div>
           </div>
           <div class="row-2">
-            <div><label class="field-label">Giờ dừng → chạy lại</label><input id="dt-time" class="form-input" value="08:15 → 08:40" /></div>
-            <div><label class="field-label">Tổng dừng (phút)</label><input id="dt-mins" class="form-input" type="number" value="25" /></div>
+            <div><label class="field-label">5. Equipment name / ID</label><input id="dt-eq" class="form-input" value="T1-BMX-FDR-012 (BS1034)" /></div>
+            <div><label class="field-label">6. Affected line / Dây chuyền</label><input id="dt-line" class="form-input" value="Batching Line — MDB3" /></div>
+          </div>
+          <div><label class="field-label">7. Incident description and impact / Mô tả sự cố và ảnh hưởng</label><textarea id="dt-desc" class="form-textarea">Kẹt liệu đầu vào vít tải BS1034 gây quá dòng nhảy Motor-CB GV2P16, dừng cấp liệu dây chuyền trộn.</textarea></div>
+          <div class="row-2">
+            <div><label class="field-label">8. Time detected / Phát hiện</label><input id="dt-det" class="form-input" value="08:15" /></div>
+            <div><label class="field-label">9. Line stopped? / Dừng chuyền?</label><select id="dt-stop" class="form-select"><option>Yes</option><option>No</option></select></div>
           </div>
           <div class="row-2">
-            <div><label class="field-label">Loại sự cố</label><select id="dt-cat" class="form-select"><option>Quá tải (Overload)</option><option>Cảm biến / PLC</option><option>Đóng cắt / Contactor</option><option>Biến tần (VFD)</option><option>Cơ khí liên đới</option><option>Bảo trì kế hoạch (PM)</option></select></div>
-            <div><label class="field-label">Phụ tùng thay thế (SKU)</label><input id="dt-sku" class="form-input" placeholder="vd: SP-01 / Không" value="Không" /></div>
+            <div><label class="field-label">10. Downtime start / Bắt đầu dừng</label><input id="dt-start" class="form-input" value="08:15" /></div>
+            <div><label class="field-label">11. Estimated restart / Dự kiến chạy lại</label><input id="dt-est" class="form-input" value="08:45" /></div>
           </div>
-          <div><label class="field-label">Nguyên nhân gốc (Root Cause)</label><textarea id="dt-cause" class="form-textarea">Kẹt liệu đầu vào vít tải gây quá dòng nhảy Motor-CB GV2P16.</textarea></div>
-          <div><label class="field-label">Biện pháp khắc phục &amp; phòng ngừa</label><textarea id="dt-act" class="form-textarea">Thông liệu trong máng vít, đo dòng 3 pha cân bằng 10.4A, reset GV2P16 và chạy thử ổn định.</textarea></div>
-          <div><label class="field-label">Kỹ thuật viên xử lý</label><input id="dt-tech" class="form-input" value="Tổ Điện — TVC Electrical" /></div>
-          <button class="btn primary" onclick="window.print()">🖨 In / Lưu PDF Báo Cáo (A4)</button>
+          <div class="row-2">
+            <div><label class="field-label">12. Actual restart / Thực tế chạy lại</label><input id="dt-act-t" class="form-input" value="08:40" /></div>
+            <div><label class="field-label">13. Status / Trạng thái</label><select id="dt-status" class="form-select"><option>Closed</option><option>Open</option><option>In Progress</option><option>Monitoring</option></select></div>
+          </div>
+          <div class="row-2">
+            <div><label class="field-label">14. Downtime (min) / Phút dừng</label><input id="dt-mins" class="form-input" type="number" value="25" /></div>
+            <div><label class="field-label">17. Follow-up owner / Xử lý tiếp</label><input id="dt-owner" class="form-input" value="Shift 2 Electrical Lead" /></div>
+          </div>
+          <div><label class="field-label">15. Action taken / Xử lý đã thực hiện</label><textarea id="dt-action" class="form-textarea">Thông liệu máng vít, kiểm tra dòng 3 pha cân bằng 10.4A, reset GV2P16 và chạy thử ổn định.</textarea></div>
+          <div><label class="field-label">16. Handover actions / Việc cần bàn giao</label><textarea id="dt-handover" class="form-textarea">Theo dõi dòng chạy và cảm biến báo đầy phễu trong Ca 2.</textarea></div>
+          <button class="btn primary" onclick="window.print()">🖨 In / Lưu PDF Biểu Mẫu Chuẩn TVC (A4)</button>
         `;
 
         const renderDt = () => {
           const val = (id) => document.getElementById(id).value;
+          const stopBadge = val('dt-stop') === 'Yes'
+            ? '<span style="background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:4px;font-weight:700;">Yes (Dừng dây chuyền)</span>'
+            : '<span style="background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:4px;font-weight:700;">No (Không dừng)</span>';
           document.getElementById('form-preview').innerHTML = `
-            ${isoHeaderHtml('BM-TV-DT-01', 'PHIẾU BÁO CÁO SỰ CỐ & DỪNG MÁY (DOWNTIME)', 'ELECTRICAL BREAKDOWN & DOWNTIME MAINTENANCE REPORT')}
+            ${isoHeaderHtml('BM-TV-DT-01', 'NHẬT KÝ SỰ CỐ & BÀN GIAO CA KỸ THUẬT', 'TVC ENGINEERING SHIFT INCIDENT & DOWNTIME LOG (17 STANDARD FIELDS)', '02')}
             <table class="iso-table">
-              <tr class="sec-head"><td colspan="4">I. THÔNG TIN SỰ CỐ &amp; THIẾT BỊ</td></tr>
-              <tr><th>Mã thiết bị (Tag)</th><td><strong>${escapeHtml(val('dt-tag'))}</strong></td><th>Mã ngăn lộ (Feeder)</th><td><strong>${escapeHtml(val('dt-fdr'))}</strong></td></tr>
-              <tr><th>Khu vực / Tủ điện</th><td>${escapeHtml(val('dt-area'))}</td><th>Ca vận hành</th><td>${escapeHtml(val('dt-shift'))}</td></tr>
-              <tr><th>Thời gian dừng máy</th><td>${escapeHtml(val('dt-time'))}</td><th>Tổng thời gian dừng</th><td><strong>${escapeHtml(val('dt-mins'))} phút</strong></td></tr>
-              <tr><th>Phân loại sự cố</th><td>${escapeHtml(val('dt-cat'))}</td><th>Phụ tùng xuất kho</th><td>${escapeHtml(val('dt-sku'))}</td></tr>
-              <tr class="sec-head"><td colspan="4">II. PHÂN TÍCH NGUYÊN NHÂN GỐC &amp; KHẮC PHỤC</td></tr>
-              <tr><th>Nguyên nhân gốc (Root Cause)</th><td colspan="3" style="height:70px;">${escapeHtml(val('dt-cause'))}</td></tr>
-              <tr><th>Hành động khắc phục &amp; kết quả đo kiểm</th><td colspan="3" style="height:75px;">${escapeHtml(val('dt-act'))}</td></tr>
-              <tr><th>Kỹ thuật viên thực hiện</th><td colspan="3">${escapeHtml(val('dt-tech'))}</td></tr>
+              <tr class="sec-head"><td colspan="4">I. THÔNG TIN CA TRỰC &amp; THIẾT BỊ (SHIFT &amp; EQUIPMENT IDENTIFICATION)</td></tr>
+              <tr><th>1. Report date<br><small>Ngày báo cáo</small></th><td><strong>${escapeHtml(val('dt-date'))}</strong></td><th>2. Shift<br><small>Ca</small></th><td>${escapeHtml(val('dt-shift'))}</td></tr>
+              <tr><th>3. Reported by<br><small>Người báo cáo</small></th><td>${escapeHtml(val('dt-by'))}</td><th>4. Record type<br><small>Loại ghi nhận</small></th><td><strong>${escapeHtml(val('dt-type'))}</strong></td></tr>
+              <tr><th>5. Equipment name / ID<br><small>Thiết bị / mã thiết bị</small></th><td><strong>${escapeHtml(val('dt-eq'))}</strong></td><th>6. Affected line<br><small>Dây chuyền bị ảnh hưởng</small></th><td>${escapeHtml(val('dt-line'))}</td></tr>
+              <tr class="sec-head"><td colspan="4">II. THỜI GIAN DỪNG MÁY &amp; TRẠNG THÁI (TIMELINE &amp; DOWNTIME METRICS)</td></tr>
+              <tr><th>8. Time detected<br><small>Thời điểm phát hiện</small></th><td>${escapeHtml(val('dt-det'))}</td><th>9. Line stopped?<br><small>Dừng dây chuyền?</small></th><td>${stopBadge}</td></tr>
+              <tr><th>10. Downtime start<br><small>Bắt đầu dừng</small></th><td>${escapeHtml(val('dt-start'))}</td><th>11. Estimated restart<br><small>Dự kiến chạy lại</small></th><td>${escapeHtml(val('dt-est'))}</td></tr>
+              <tr><th>12. Actual restart<br><small>Thực tế chạy lại</small></th><td><strong>${escapeHtml(val('dt-act-t'))}</strong></td><th>13. Status<br><small>Trạng thái</small></th><td><strong>${escapeHtml(val('dt-status'))}</strong></td></tr>
+              <tr><th>14. Downtime (min)<br><small>Thời gian dừng (phút)</small></th><td colspan="3"><strong style="font-size:1rem;color:#b91c1c;">${escapeHtml(val('dt-mins'))} phút</strong></td></tr>
+              <tr class="sec-head"><td colspan="4">III. MÔ TẢ SỰ CỐ, XỬ LÝ &amp; BÀN GIAO CA (INCIDENT, ACTION &amp; HANDOVER)</td></tr>
+              <tr><th>7. Incident description &amp; impact<br><small>Mô tả sự cố và ảnh hưởng</small></th><td colspan="3" style="height:64px;">${escapeHtml(val('dt-desc'))}</td></tr>
+              <tr><th>15. Action taken<br><small>Xử lý đã thực hiện</small></th><td colspan="3" style="height:64px;">${escapeHtml(val('dt-action'))}</td></tr>
+              <tr><th>16. Handover actions<br><small>Việc cần bàn giao</small></th><td colspan="3" style="height:56px;">${escapeHtml(val('dt-handover'))}</td></tr>
+              <tr><th>17. Follow-up owner<br><small>Người xử lý tiếp</small></th><td colspan="3"><strong>${escapeHtml(val('dt-owner'))}</strong></td></tr>
             </table>
-            ${signatureBlockHtml(['Kỹ thuật viên xử lý', 'Tổ trưởng Bảo trì Điện', 'Quản đốc Sản xuất xác nhận'])}
+            ${signatureBlockHtml(['Người báo cáo (Reported by)', 'Tổ trưởng Điện xác nhận', 'Người xử lý tiếp (Follow-up owner)'])}
           `;
         };
         sidebar.querySelectorAll('input,select,textarea').forEach((el) => el.addEventListener('input', renderDt));
