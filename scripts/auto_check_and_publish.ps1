@@ -66,6 +66,7 @@ node "$dbRoot\scripts\patch_tvc17_downtime.mjs" $targetHtml
 node "$dbRoot\scripts\patch_tvc_ai_copilot.mjs" $targetHtml
 node "$dbRoot\scripts\patch_tvc_rbac_admin.mjs" $targetHtml
 node "$dbRoot\scripts\patch_tvc_mobile_bi_theme.mjs" $targetHtml
+node "$dbRoot\scripts\patch_tvc_mobile_gfx.mjs" $targetHtml
 
 Write-Host "2/4 Importing PRO $newVer into SQLite + JSON + CSV..."
 node "$dbRoot\scripts\import_pro_html.mjs" $targetHtml

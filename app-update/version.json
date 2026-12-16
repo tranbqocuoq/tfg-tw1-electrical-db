@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 14,
-  "apkVersionName": "1.48.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.48.0/ThaiVietEquipment-v1.48.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.48.0 (Giao diện Sáng Chuẩn BI Executive + Tối ưu Thao tác 1 tay trên Điện thoại) — Đồng bộ tông màu Trắng / Xám nhạt #F4F6F9 + Xanh Navy #1B3A6B / Xanh BI #2F66B0 / Xanh Sky #5A9BD5 + KPI Xanh lá/Vàng/Đỏ, thanh điều hướng đáy có đủ icon lớn chuẩn ngón cái, nút bấm/ô nhập ≥44px, thanh trạng thái Android sáng liền mạch, kèm nút chuyển nhanh ☀️ Sáng BI / 🌙 Tối.",
-  "htmlVersion": 148,
-  "htmlLabel": "PRO 148 (Executive BI Light Theme + Mobile UX)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.48.0/TFG_TW1_TW2_PRO148_MOBILE_BI_THEME.html",
-  "htmlNotes": "Giao diện Sáng Chuẩn BI Executive (Trắng / Navy #1B3A6B / Royal Blue #2F66B0 / Sky #5A9BD5) + Tối ưu toàn diện thao tác cảm ứng trên điện thoại + Kho User ẩn v10 + Lò hơi 20T/h + AI v2 + VI/EN."
+  "apkVersionCode": 15,
+  "apkVersionName": "1.49.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.49.0/ThaiVietEquipment-v1.49.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.49.0 (Đồ họa Sắc nét + Tần số quét cao 90/120Hz) — App tự yêu cầu Android bật chế độ tần số quét cao nhất của màn hình; độ phân giải 3D trên điện thoại nâng từ ~1.0x lên tới 2.0x–2.5x (sắc nét hơn rõ rệt); 3 mức đồ họa đổi nhanh trong menu Thêm: Sắc nét + Mượt (mặc định, bám theo Hz của máy), Siêu nét 60 FPS, Tiết kiệm pin; hiển thị Hz đo thực tế.",
+  "htmlVersion": 149,
+  "htmlLabel": "PRO 149 (Mobile Sharp + High-Refresh Graphics)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.49.0/TFG_TW1_TW2_PRO149_MOBILE_GFX.html",
+  "htmlNotes": "Nâng độ nét 3D trên điện thoại (DPR tới 2.0–2.5), tự bám tần số quét 90/120Hz, 3 mức đồ họa, đo Hz thực tế + Giao diện BI Sáng + Kho User ẩn + Lò hơi 20T/h + AI v2 + VI/EN."
 }
