@@ -61,10 +61,11 @@ if ($srcFile.Extension -eq '.zip') {
   Copy-Item $srcFile.FullName $targetHtml -Force
 }
 
-Write-Host "1/4 Applying 17-column TVC Downtime + AI Copilot + Multi-User RBAC modules..."
+Write-Host "1/4 Applying 17-column TVC Downtime + AI Copilot + Multi-User RBAC + Mobile BI Theme..."
 node "$dbRoot\scripts\patch_tvc17_downtime.mjs" $targetHtml
 node "$dbRoot\scripts\patch_tvc_ai_copilot.mjs" $targetHtml
 node "$dbRoot\scripts\patch_tvc_rbac_admin.mjs" $targetHtml
+node "$dbRoot\scripts\patch_tvc_mobile_bi_theme.mjs" $targetHtml
 
 Write-Host "2/4 Importing PRO $newVer into SQLite + JSON + CSV..."
 node "$dbRoot\scripts\import_pro_html.mjs" $targetHtml

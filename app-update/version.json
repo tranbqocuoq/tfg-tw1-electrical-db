@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 13,
-  "apkVersionName": "1.47.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.47.0/ThaiVietEquipment-v1.47.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.47.0 (Kho User Ẩn Bảo Mật + Phân quyền 12 trang & 10 thao tác cho từng User trên điện thoại) — Đã xóa hẳn tab Users khỏi Google Sheets, chuyển sang Kho ẩn ScriptProperties có xác thực Admin phía Server; Admin toàn quyền thêm/bớt/khóa User và bật/tắt chi tiết từng trang (3D, Tra cứu, Downtime, Lò hơi 20T/h, Tủ điện, Spare, AI...) ngay trên app điện thoại.",
-  "htmlVersion": 147,
-  "htmlLabel": "PRO 147 (Hidden User Vault + 12-Page & 10-Action Per-User RBAC)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.47.0/TFG_TW1_TW2_PRO147_HIDDEN_VAULT_RBAC.html",
-  "htmlNotes": "Kho User tàng hình khỏi Google Sheets & GitHub (ScriptProperties v10 + xác thực Admin phía Server) + Admin cài riêng 12 trang hiển thị & 10 quyền thao tác cho từng User ngay trên điện thoại + Lò hơi Apolytech 20T/h + AI v2 + VI/EN."
+  "apkVersionCode": 14,
+  "apkVersionName": "1.48.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.48.0/ThaiVietEquipment-v1.48.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.48.0 (Giao diện Sáng Chuẩn BI Executive + Tối ưu Thao tác 1 tay trên Điện thoại) — Đồng bộ tông màu Trắng / Xám nhạt #F4F6F9 + Xanh Navy #1B3A6B / Xanh BI #2F66B0 / Xanh Sky #5A9BD5 + KPI Xanh lá/Vàng/Đỏ, thanh điều hướng đáy có đủ icon lớn chuẩn ngón cái, nút bấm/ô nhập ≥44px, thanh trạng thái Android sáng liền mạch, kèm nút chuyển nhanh ☀️ Sáng BI / 🌙 Tối.",
+  "htmlVersion": 148,
+  "htmlLabel": "PRO 148 (Executive BI Light Theme + Mobile UX)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.48.0/TFG_TW1_TW2_PRO148_MOBILE_BI_THEME.html",
+  "htmlNotes": "Giao diện Sáng Chuẩn BI Executive (Trắng / Navy #1B3A6B / Royal Blue #2F66B0 / Sky #5A9BD5) + Tối ưu toàn diện thao tác cảm ứng trên điện thoại + Kho User ẩn v10 + Lò hơi 20T/h + AI v2 + VI/EN."
 }
