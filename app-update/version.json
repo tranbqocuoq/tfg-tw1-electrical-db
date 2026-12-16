@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 5,
-  "apkVersionName": "1.30.3",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.30.3/ThaiVietEquipment-v1.30.3.apk",
-  "apkNotes": "Thai Viet Equipment v1.30.3 — Logo Thai Viet Corporation, giao diện toàn màn hình 100% giống file HTML PRO 130, tích hợp tự động báo & tải cập nhật (OTA HTML + GitHub Releases APK).",
+  "apkVersionCode": 6,
+  "apkVersionName": "1.30.4",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.30.4/ThaiVietEquipment-v1.30.4.apk",
+  "apkNotes": "Thai Viet Equipment v1.30.4 — Nâng cấp tab Downtime trong App chuẩn 17 cột song ngữ TVC Engineering Shift Incident Log (5 nhóm màu), tự động đồng bộ 2 chiều với Google Sheets v5 ngay khi mở app và khi lưu sự cố.",
   "htmlVersion": 130,
-  "htmlLabel": "PRO 130",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.30.3/pro130.html",
-  "htmlNotes": "PRO 130 — 32/32 gầu tải 0 va chạm, 533 ngăn lộ, 1.623 thiết bị, 76 phụ tùng & Google Sheets Auto-Sync."
+  "htmlLabel": "PRO 130 (TVC 17-Col Downtime)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.30.4/pro130_tvc17.html",
+  "htmlNotes": "PRO 130 tích hợp bảng Nhật ký sự cố kỹ thuật theo ca 17 cột song ngữ đồng bộ Google Sheets v5."
 }
