@@ -1,13 +1,11 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC (v4 — EXECUTIVE TVC SHIFT INCIDENT LOG)
- * ======================================================================================================
- * Thiết kế chuẩn 100% theo mẫu TVC_Engineering_Shift_Incident_Log.xlsx:
- *   - Hàng 1: Tiêu đề song ngữ + Mốc tạm tính (As of =NOW())
- *   - Hàng 2–3: Hướng dẫn nhập liệu song ngữ (EN / VI)
- *   - Hàng 4: 5 nhóm tiêu đề phân màu (Shift details | Incident & impact | Stop & restart | Calculated fields | Response & handover)
- *   - Hàng 5: 17 cột tiêu đề song ngữ nền Navy đậm (#1B365D) + Cột 18 Sync ID
- *   - Hàng 6+: Dữ liệu sự cố (đóng băng 5 hàng đầu + 2 cột A–B, Dropdown chọn nhanh, tô màu trạng thái)
- *   - Tương thích song song 100% với App Android "Thai Viet Equipment", Web SCADA PRO 130/136 và CLI sync_sheets.mjs.
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY (v7)
+ * =====================================================================================
+ * 1. Đồng bộ 2 chiều Downtime (17 cột song ngữ chuẩn TVC, ngày dd/MM/yyyy không GMT) & Spare Stock.
+ * 2. AI Proxy bảo mật (action: 'ai_ask' | 'ai_parse_downtime'):
+ *    - Đọc GEMINI_API_KEY từ Project Settings -> Script Properties (không lộ key trong APK/GitHub)
+ *      hoặc nhận key trực tiếp tùy chọn từ thiết bị.
+ *    - Gọi Gemini Interactions API v1 (model: gemini-4-hydrogen).
  */
 
 const SECRET_KEY = 'TFG_TW1_SYNC_2026';
@@ -476,7 +474,98 @@ function doGet(e) {
   });
 }
 
+function callGeminiInteractions(apiKey, systemInstruction, userPrompt) {
+  const endpoint = 'https://generativelanguage.googleapis.com/v1/interactions';
+  const payload = {
+    model: 'gemini-4-hydrogen',
+    system_instruction: systemInstruction,
+    input: userPrompt,
+    store: false
+  };
+  const resp = UrlFetchApp.fetch(endpoint, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-goog-api-key': apiKey },
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  });
+  const code = resp.getResponseCode();
+  const txt = resp.getContentText();
+  if (code < 200 || code >= 300) {
+    throw new Error('Gemini API HTTP ' + code + ': ' + txt.slice(0, 260));
+  }
+  const data = JSON.parse(txt);
+  const parts = [];
+  if (Array.isArray(data.steps)) {
+    data.steps.forEach(st => {
+      if (st && st.type === 'model_output' && Array.isArray(st.content)) {
+        st.content.forEach(c => { if (c && c.type === 'text' && c.text) parts.push(c.text); });
+      }
+    });
+  }
+  if (!parts.length && Array.isArray(data.outputs)) {
+    data.outputs.forEach(o => { if (o && o.text) parts.push(o.text); });
+  }
+  return parts.join('\n').trim();
+}
+
+function handleAiRequest(body) {
+  const scriptKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '';
+  const apiKey = String(body.geminiApiKey || scriptKey || '').trim();
+  if (!apiKey) {
+    return jsonOut({
+      ok: false,
+      needApiKey: true,
+      error: 'Chưa cấu hình GEMINI_API_KEY trong Apps Script (Project Settings -> Script Properties) hoặc trong mục Cài đặt AI của App.'
+    });
+  }
+
+  const question = String(body.question || '').trim();
+  const contextText = String(body.context || '').slice(0, 14000);
+  if (!question) {
+    return jsonOut({ ok: false, error: 'Vui lòng nhập câu hỏi hoặc mô tả sự cố.' });
+  }
+
+  if (body.action === 'ai_parse_downtime') {
+    const todayStr = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
+    const sys = [
+      'Bạn là trợ lý nhập liệu Nhật ký sự cố kỹ thuật điện (TVC Engineering Shift Incident Log — 17 cột) cho nhà máy Thai Viet Corporation (TFG Vietnam TW1/TW2).',
+      'Hãy trích xuất thông tin từ mô tả tự nhiên của kỹ sư thành ĐÚNG 1 JSON object hợp lệ (KHÔNG kèm markdown ```json), gồm các khóa:',
+      'report_date (dd/MM/yyyy, mặc định ' + todayStr + '), shift ("Shift 1 / Ca 1" | "Shift 2 / Ca 2" | "Shift 3 / Ca 3"), reported_by, record_type ("Machinery / Máy móc" | "Electrical / Hệ thống điện" | "Utilities / Hệ thống phụ trợ" | "RMU" | "PLC / Sensor" | "Planned PM / Bảo trì kế hoạch" | "No incident / Không có sự cố"), equipment_id, affected_line, incident_description, time_detected (HH:mm), line_stopped ("Yes / Có" | "No / Không"), downtime_start (HH:mm hoặc "n/a"), estimated_restart (HH:mm hoặc ""), actual_restart (HH:mm hoặc ""), status ("Resolved / Đã chạy lại" | "Down / Đang dừng" | "Handover / Theo dõi" | "Running / Không dừng"), action_taken, handover_actions, follow_up_owner.'
+    ].join(' ');
+    const prompt = 'Ngữ cảnh thiết bị liên quan:\n' + contextText + '\n\nMô tả của kỹ sư:\n' + question;
+    const raw = callGeminiInteractions(apiKey, sys, prompt);
+    const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const parsed = JSON.parse(cleaned);
+    return jsonOut({ ok: true, mode: 'ai_parse_downtime', parsed: parsed, model: 'gemini-4-hydrogen' });
+  }
+
+  // Default: ai_ask (Plant Electrical Engineering Copilot)
+  const sys = [
+    'Bạn là Trợ lý Kỹ sư Trưởng Điện (TVC Electrical AI Copilot) của nhà máy thức ăn chăn nuôi Thai Viet Corporation (TFG Vietnam TW1 & TW2).',
+    'Trả lời ngắn gọn, chính xác, thực chiến bằng tiếng Việt dựa trên dữ liệu thiết bị MDB1–MDB3, 3D SCADA, kho phụ tùng Spare và lịch sử Downtime được cung cấp.',
+    'Khi nhắc tới mã thiết bị hoặc ngăn lộ cụ thể (vd: BS1034, HM1117, SF221, GD1513...), hãy viết đúng mã đó để app tự tạo nút bay camera 3D.',
+    'Nếu thiếu dữ liệu thực tế cho chi tiết nào, nói rõ và gợi ý bước đo kiểm an toàn điện (LOTO, đo dòng 3 pha, cách điện, kiểm tra CB/Contactor/VFD).'
+  ].join(' ');
+  const prompt = 'Dữ liệu nhà máy liên quan:\n' + contextText + '\n\nCâu hỏi của kỹ sư:\n' + question;
+  const answer = callGeminiInteractions(apiKey, sys, prompt);
+  return jsonOut({ ok: true, mode: 'ai_ask', answer: answer, model: 'gemini-4-hydrogen' });
+}
+
 function doPost(e) {
+  try {
+    const rawBody = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const preKey = rawBody.key || rawBody.secretKey || '';
+    if (rawBody.action === 'ai_ask' || rawBody.action === 'ai_parse_downtime') {
+      if (!isAuthorized(preKey)) {
+        return jsonOut({ ok: false, error: 'Sai SECRET_KEY' });
+      }
+      return handleAiRequest(rawBody);
+    }
+  } catch (aiErr) {
+    return jsonOut({ ok: false, error: String(aiErr) });
+  }
+
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
