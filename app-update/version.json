@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 9,
-  "apkVersionName": "1.43.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.43.0/ThaiVietEquipment-v1.43.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.43.0 — Tích hợp Trợ lý AI Kỹ thuật Điện (Gemini 4 Hydrogen qua Apps Script Proxy bảo mật + tra cứu cục bộ Offline): hỏi đáp dữ liệu 537 ngăn lộ / 1.623 thiết bị / 76 phụ tùng / lịch sử Downtime, tự bay camera 3D, và AI tự điền phiếu Downtime 17 cột từ 1 câu mô tả.",
-  "htmlVersion": 143,
-  "htmlLabel": "PRO 142 + AI Copilot (v1.43.0)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.43.0/TFG_TW1_TW2_PRO142_AI_COPILOT.html",
-  "htmlNotes": "Tích hợp Trợ lý AI Kỹ thuật Điện Thái Việt (Gemini 4 Hydrogen + nút bay 3D + AI tự điền Downtime 17 cột)."
+  "apkVersionCode": 10,
+  "apkVersionName": "1.44.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.44.0/ThaiVietEquipment-v1.44.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.44.0 (PRO 144 + Smart AI v2 + Song ngữ VI/EN) — Đồng bộ bản PRO 144 mới nhất từ Gemini, nâng cấp AI RAG 6 nguồn dữ liệu thật + nhớ hội thoại + chọn model Hydrogen/Neon + gọi thẳng Gemini API Key siêu nhanh, và nút chuyển 2 ngôn ngữ 🇻🇳 Tiếng Việt / 🇬🇧 English.",
+  "htmlVersion": 144,
+  "htmlLabel": "PRO 144 (Smart AI v2 + VI/EN)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.44.0/TFG_TW1_TW2_PRO144_AI_BILINGUAL.html",
+  "htmlNotes": "PRO 144 + Smart AI Copilot v2 (RAG 6 nguồn, đa lượt, Hydrogen/Neon) + Chuyển đổi 2 ngôn ngữ VI/EN + Downtime 17 cột dd/MM/yyyy."
 }

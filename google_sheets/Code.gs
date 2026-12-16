@@ -474,10 +474,16 @@ function doGet(e) {
   });
 }
 
-function callGeminiInteractions(apiKey, systemInstruction, userPrompt) {
+function callGeminiInteractions(apiKey, systemInstruction, userPrompt, requestedModel) {
+  const allowedModels = {
+    'gemini-4-hydrogen': true,
+    'gemini-4-neon': true,
+    'gemini-3.5-flash-lite': true
+  };
+  const model = allowedModels[requestedModel] ? requestedModel : 'gemini-4-hydrogen';
   const endpoint = 'https://generativelanguage.googleapis.com/v1/interactions';
   const payload = {
-    model: 'gemini-4-hydrogen',
+    model: model,
     system_instruction: systemInstruction,
     input: userPrompt,
     store: false
@@ -506,50 +512,67 @@ function callGeminiInteractions(apiKey, systemInstruction, userPrompt) {
   if (!parts.length && Array.isArray(data.outputs)) {
     data.outputs.forEach(o => { if (o && o.text) parts.push(o.text); });
   }
-  return parts.join('\n').trim();
+  return { text: parts.join('\n').trim(), model: model };
 }
 
 function handleAiRequest(body) {
   const scriptKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '';
   const apiKey = String(body.geminiApiKey || scriptKey || '').trim();
+  const lang = String(body.lang || 'vi').toLowerCase() === 'en' ? 'en' : 'vi';
   if (!apiKey) {
     return jsonOut({
       ok: false,
       needApiKey: true,
-      error: 'Chưa cấu hình GEMINI_API_KEY trong Apps Script (Project Settings -> Script Properties) hoặc trong mục Cài đặt AI của App.'
+      error: lang === 'en'
+        ? 'GEMINI_API_KEY is not configured in Apps Script (Project Settings -> Script Properties) or in App AI Settings.'
+        : 'Chưa cấu hình GEMINI_API_KEY trong Apps Script (Project Settings -> Script Properties) hoặc trong mục Cài đặt AI của App.'
     });
   }
 
   const question = String(body.question || '').trim();
-  const contextText = String(body.context || '').slice(0, 14000);
+  const contextText = String(body.context || '').slice(0, 20000);
+  const historyText = String(body.history || '').slice(0, 4000);
+  const requestedModel = String(body.model || 'gemini-4-hydrogen');
   if (!question) {
-    return jsonOut({ ok: false, error: 'Vui lòng nhập câu hỏi hoặc mô tả sự cố.' });
+    return jsonOut({ ok: false, error: lang === 'en' ? 'Please enter a question or incident description.' : 'Vui lòng nhập câu hỏi hoặc mô tả sự cố.' });
   }
 
   if (body.action === 'ai_parse_downtime') {
     const todayStr = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
     const sys = [
-      'Bạn là trợ lý nhập liệu Nhật ký sự cố kỹ thuật điện (TVC Engineering Shift Incident Log — 17 cột) cho nhà máy Thai Viet Corporation (TFG Vietnam TW1/TW2).',
-      'Hãy trích xuất thông tin từ mô tả tự nhiên của kỹ sư thành ĐÚNG 1 JSON object hợp lệ (KHÔNG kèm markdown ```json), gồm các khóa:',
-      'report_date (dd/MM/yyyy, mặc định ' + todayStr + '), shift ("Shift 1 / Ca 1" | "Shift 2 / Ca 2" | "Shift 3 / Ca 3"), reported_by, record_type ("Machinery / Máy móc" | "Electrical / Hệ thống điện" | "Utilities / Hệ thống phụ trợ" | "RMU" | "PLC / Sensor" | "Planned PM / Bảo trì kế hoạch" | "No incident / Không có sự cố"), equipment_id, affected_line, incident_description, time_detected (HH:mm), line_stopped ("Yes / Có" | "No / Không"), downtime_start (HH:mm hoặc "n/a"), estimated_restart (HH:mm hoặc ""), actual_restart (HH:mm hoặc ""), status ("Resolved / Đã chạy lại" | "Down / Đang dừng" | "Handover / Theo dõi" | "Running / Không dừng"), action_taken, handover_actions, follow_up_owner.'
+      'You are an industrial maintenance data-entry assistant for Thai Viet Corporation (TFG Vietnam TW1/TW2) TVC Engineering Shift Incident Log (17 columns).',
+      'Extract fields from the engineer description into EXACTLY ONE valid JSON object (NO markdown ```json fences) with keys:',
+      'report_date (dd/MM/yyyy, default ' + todayStr + '), shift ("Shift 1 / Ca 1" | "Shift 2 / Ca 2" | "Shift 3 / Ca 3"), reported_by, record_type ("Machinery / Máy móc" | "Electrical / Hệ thống điện" | "Utilities / Hệ thống phụ trợ" | "RMU" | "PLC / Sensor" | "Planned PM / Bảo trì kế hoạch" | "No incident / Không có sự cố"), equipment_id, affected_line, incident_description, time_detected (HH:mm), line_stopped ("Yes / Có" | "No / Không"), downtime_start (HH:mm or "n/a"), estimated_restart (HH:mm or ""), actual_restart (HH:mm or ""), status ("Resolved / Đã chạy lại" | "Down / Đang dừng" | "Handover / Theo dõi" | "Running / Không dừng"), action_taken, handover_actions, follow_up_owner.',
+      'Cross-reference the provided plant context to fill accurate Equipment ID and Affected Line if mentioned implicitly.'
     ].join(' ');
-    const prompt = 'Ngữ cảnh thiết bị liên quan:\n' + contextText + '\n\nMô tả của kỹ sư:\n' + question;
-    const raw = callGeminiInteractions(apiKey, sys, prompt);
-    const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const prompt = 'Plant Context:\n' + contextText + '\n\nEngineer Note:\n' + question;
+    const res = callGeminiInteractions(apiKey, sys, prompt, 'gemini-4-hydrogen');
+    const cleaned = res.text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
     const parsed = JSON.parse(cleaned);
-    return jsonOut({ ok: true, mode: 'ai_parse_downtime', parsed: parsed, model: 'gemini-4-hydrogen' });
+    return jsonOut({ ok: true, mode: 'ai_parse_downtime', parsed: parsed, model: res.model });
   }
 
-  // Default: ai_ask (Plant Electrical Engineering Copilot)
-  const sys = [
-    'Bạn là Trợ lý Kỹ sư Trưởng Điện (TVC Electrical AI Copilot) của nhà máy thức ăn chăn nuôi Thai Viet Corporation (TFG Vietnam TW1 & TW2).',
-    'Trả lời ngắn gọn, chính xác, thực chiến bằng tiếng Việt dựa trên dữ liệu thiết bị MDB1–MDB3, 3D SCADA, kho phụ tùng Spare và lịch sử Downtime được cung cấp.',
-    'Khi nhắc tới mã thiết bị hoặc ngăn lộ cụ thể (vd: BS1034, HM1117, SF221, GD1513...), hãy viết đúng mã đó để app tự tạo nút bay camera 3D.',
-    'Nếu thiếu dữ liệu thực tế cho chi tiết nào, nói rõ và gợi ý bước đo kiểm an toàn điện (LOTO, đo dòng 3 pha, cách điện, kiểm tra CB/Contactor/VFD).'
-  ].join(' ');
-  const prompt = 'Dữ liệu nhà máy liên quan:\n' + contextText + '\n\nCâu hỏi của kỹ sư:\n' + question;
-  const answer = callGeminiInteractions(apiKey, sys, prompt);
-  return jsonOut({ ok: true, mode: 'ai_ask', answer: answer, model: 'gemini-4-hydrogen' });
+  // Deep Technical Electrical Engineering Copilot (bilingual VI / EN)
+  const sys = lang === 'en'
+    ? [
+        'You are the Chief Electrical Engineering AI Copilot for Thai Viet Corporation (TFG Vietnam Feedmill TW1 & TW2).',
+        'Reply in clear, structured, practical Industrial Engineering English using Markdown bullets and bold labels.',
+        'Ground EVERY answer in the real plant context provided (MDB1–MDB3 feeders, 3D devices, P2_REG registry, Spare Parts inventory, and 59+ real Downtime logs).',
+        'When an equipment or feeder tag is queried, provide a structured breakdown: (1) Identification & Panel Location (MDB, Feeder, Column/Face, Power kW, Drawing Sheet), (2) OUTSIDE & INSIDE Hardware Specs (Tagname, Pilot Lamps XA2, Breaker/MCCB, Contactor, Overload/VFD, Cable), (3) Compatible Spare Parts in Stock, (4) Historical Downtime Patterns & Root Causes, and (5) Practical Safe Troubleshooting / LOTO Steps.',
+        'Always write exact equipment/feeder tags (e.g., BS1034, HM1117, SF221) so the app auto-generates 3D Fly-To buttons.'
+      ].join(' ')
+    : [
+        'Bạn là Trợ lý Kỹ sư Trưởng Điện (TVC Electrical AI Copilot) của nhà máy thức ăn chăn nuôi Thai Viet Corporation (TFG Vietnam TW1 & TW2).',
+        'Trả lời chi tiết, mạch lạc, thực chiến bằng Tiếng Việt (dùng gạch đầu dòng và chữ **in đậm** rõ ràng) dựa 100% trên dữ liệu thật của nhà máy được cung cấp (537 ngăn lộ MDB1–MDB3, 1.623 thiết bị P2_REG/3D, 76 phụ tùng kho Spare và lịch sử Downtime thực tế).',
+        'Khi người dùng tra cứu 1 thiết bị hoặc ngăn lộ cụ thể, trình bày đủ 5 mục rõ ràng: (1) Định danh & Vị trí tủ (MDB, Ngăn lộ, Cột/Mặt tủ, Công suất kW, Tờ bản vẽ), (2) Chi tiết OUTSIDE & INSIDE (Nhãn tag, Đèn báo XA2, CB/MCCB, Contactor, Rơ-le nhiệt/VFD, Cáp), (3) Phụ tùng thay thế tương thích trong kho, (4) Lịch sử sự cố Downtime liên quan (nếu có), và (5) Gợi ý kiểm tra / xử lý an toàn điện (LOTO, đo dòng 3 pha, cách điện).',
+        'Luôn viết đúng mã thiết bị/feeder (vd: BS1034, HM1117, SF221) để app tự sinh nút bay camera 3D.'
+      ].join(' ');
+
+  const prompt = (historyText ? ('Previous conversation:\n' + historyText + '\n\n') : '') +
+    'Matched Real Plant Data:\n' + contextText +
+    '\n\nCurrent Engineer Question:\n' + question;
+  const res = callGeminiInteractions(apiKey, sys, prompt, requestedModel);
+  return jsonOut({ ok: true, mode: 'ai_ask', answer: res.text, model: res.model });
 }
 
 function doPost(e) {
