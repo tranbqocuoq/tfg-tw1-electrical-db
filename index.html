@@ -557,8 +557,35 @@
       return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    function formatDateOnly(val) {
+      if (val === null || val === undefined || val === '') return '';
+      const s = String(val).trim();
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+      const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (dmy) return `${dmy[1].padStart(2, '0')}/${dmy[2].padStart(2, '0')}/${dmy[3]}`;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+      }
+      return s.replace(/\s*GMT.*$/i, '').trim();
+    }
+
+    function formatTimeOnly(val) {
+      if (val === null || val === undefined || val === '') return '';
+      const s = String(val).trim();
+      if (/^n\/a$/i.test(s)) return 'n/a';
+      const hm = s.match(/(\d{1,2})\s*[:hH]\s*(\d{2})/);
+      if (hm) return `${hm[1].padStart(2, '0')}:${hm[2]}`;
+      return s.replace(/\s*GMT.*$/i, '').trim();
+    }
+
     function formatCell(col, val) {
       if (val === null || val === undefined || val === '') return '<span style="color:#64748b">—</span>';
+      if (col === 'report_date' || col === 'date') return escapeHtml(formatDateOnly(val));
+      if (col === 'time_detected' || col === 'downtime_start' || col === 'estimated_restart' || col === 'actual_restart') {
+        return escapeHtml(formatTimeOnly(val));
+      }
       const str = String(val);
       if (col === 'status') {
         const cls = /active|closed|resolved|hoàn tất/i.test(str) ? 'ok' : /open|đang xử lý/i.test(str) ? 'danger' : 'warn';
@@ -824,25 +851,25 @@
         };
 
         const renderDt = () => {
-          const nowStr = new Date().toLocaleString('vi-VN', { hour12: false });
+          const nowStr = formatDateOnly(new Date());
           const bodyHtml = shiftRows.map((r) => {
             const isStop = /yes|có/i.test(String(r.line_stopped || ''));
             const st = String(r.status || 'Resolved / Đã chạy lại');
             const pillCls = /open|đang|down|check/i.test(st) ? 'tvc-pill-bad' : /monitor|theo dõi|handover/i.test(st) ? 'tvc-pill-warn' : 'tvc-pill-ok';
             return `
               <tr>
-                <td class="c-center">${escapeHtml(r.report_date)}</td>
+                <td class="c-center">${escapeHtml(formatDateOnly(r.report_date))}</td>
                 <td class="c-center">${escapeHtml(r.shift)}</td>
                 <td>${escapeHtml(r.reported_by)}</td>
                 <td>${escapeHtml(r.record_type)}</td>
                 <td><strong>${escapeHtml(r.equipment_id)}</strong></td>
                 <td>${escapeHtml(r.affected_line)}</td>
                 <td>${escapeHtml(r.incident_description)}</td>
-                <td class="c-center">${escapeHtml(r.time_detected)}</td>
+                <td class="c-center">${escapeHtml(formatTimeOnly(r.time_detected))}</td>
                 <td class="c-center" style="font-weight:700;color:${isStop ? '#b91c1c' : '#15803d'};">${escapeHtml(r.line_stopped)}</td>
-                <td class="c-center">${escapeHtml(r.downtime_start)}</td>
-                <td class="c-center">${escapeHtml(r.estimated_restart)}</td>
-                <td class="c-center">${escapeHtml(r.actual_restart)}</td>
+                <td class="c-center">${escapeHtml(formatTimeOnly(r.downtime_start))}</td>
+                <td class="c-center">${escapeHtml(formatTimeOnly(r.estimated_restart))}</td>
+                <td class="c-center">${escapeHtml(formatTimeOnly(r.actual_restart))}</td>
                 <td class="c-calc"><span class="${pillCls}">${escapeHtml(st)}</span></td>
                 <td class="c-calc">${escapeHtml(r.downtime_min)}</td>
                 <td>${escapeHtml(r.action_taken)}</td>

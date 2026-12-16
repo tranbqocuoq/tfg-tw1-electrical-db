@@ -14,8 +14,8 @@ if (!htmlPath || !fs.existsSync(htmlPath)) {
 
 let html = fs.readFileSync(htmlPath, 'utf8');
 
-if (html.includes('function tvcNormStatus(x)')) {
-  console.log('Already patched with 17-column TVC Downtime module.');
+if (html.includes('function tvcFmtDate(v)')) {
+  console.log('Already patched with 17-column TVC Downtime + clean date formatter.');
   process.exit(0);
 }
 
@@ -30,6 +30,27 @@ if (sIdx < 0 || eIdx < 0) {
 }
 
 const replacement = `  let dtDraft = { tag: '', area: 'PELLETING' };
+  function tvcFmtDate(v) {
+    if (!v) return '';
+    const s = String(v).trim();
+    const iso = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+    if (iso) return iso[3] + '/' + iso[2] + '/' + iso[1];
+    const dmy = s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/);
+    if (dmy) return ('0' + dmy[1]).slice(-2) + '/' + ('0' + dmy[2]).slice(-2) + '/' + dmy[3];
+    const d = new Date(s);
+    if (!isNaN(d.getTime())) {
+      return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+    }
+    return s.replace(/\\s*GMT.*$/i, '').trim();
+  }
+  function tvcFmtTime(v) {
+    if (!v) return '';
+    const s = String(v).trim();
+    if (/^n\\/a$/i.test(s)) return 'n/a';
+    const hm = s.match(/(\\d{1,2})\\s*[:hH]\\s*(\\d{2})/);
+    if (hm) return ('0' + hm[1]).slice(-2) + ':' + hm[2];
+    return s.replace(/\\s*GMT.*$/i, '').trim();
+  }
   function tvcNormStatus(x) {
     const s = String(x.status || '').trim();
     if (/resolved|closed|hoàn tất|đã khắc phục|đã chạy lại/i.test(s)) return 'Resolved / Đã chạy lại';
@@ -66,19 +87,19 @@ const replacement = `  let dtDraft = { tag: '', area: 'PELLETING' };
     const topArea = Object.entries(areaMap).sort((a, b) => b[1] - a[1])[0];
 
     const rowsHtml = filtered.slice().reverse().map(x => {
-      const rDate = x.report_date || x.date || '';
+      const rDate = tvcFmtDate(x.report_date || x.date || '');
       const rShift = x.shift || 'Shift 1 / Ca 1';
       const rBy = x.reported_by || x.by || '—';
       const rType = x.record_type || x.cat || 'Machinery / Máy móc';
       const rEq = x.equipment_id || x.tag || '—';
       const rLine = x.affected_line || x.area || '—';
       const rDesc = x.incident_description || x.desc || '';
-      const rDet = x.time_detected || x.downtime_start || x.start || '';
+      const rDet = tvcFmtTime(x.time_detected || x.downtime_start || x.start || '');
       const rMins = Number(x.downtime_min ?? x.mins) || 0;
       const rStop = x.line_stopped || (rMins > 0 ? 'Yes / Có' : 'No / Không');
-      const rStart = x.downtime_start || x.start || '';
-      const rEst = x.estimated_restart || '';
-      const rActT = x.actual_restart || x.end || '';
+      const rStart = tvcFmtTime(x.downtime_start || x.start || '');
+      const rEst = tvcFmtTime(x.estimated_restart || '');
+      const rActT = tvcFmtTime(x.actual_restart || x.end || '');
       const rSt = tvcNormStatus(x);
       const isOk = /resolved|running/i.test(rSt);
       const rAct = x.action_taken || '';
@@ -185,7 +206,8 @@ const replacement = `  let dtDraft = { tag: '', area: 'PELLETING' };
     setTimeout(() => { const el = document.getElementById('dt-desc'); if (el) el.focus(); }, 60);
   };
   window.p48AddDowntime = () => {
-    const date = document.getElementById('dt-date')?.value || new Date().toISOString().slice(0,10);
+    const rawDate = document.getElementById('dt-date')?.value || new Date().toISOString().slice(0,10);
+    const date = tvcFmtDate(rawDate);
     const shift = document.getElementById('dt-shift')?.value || 'Shift 1 / Ca 1';
     const by = (document.getElementById('dt-by')?.value || '').trim() || 'TVC Electrical';
     const cat = document.getElementById('dt-cat')?.value || 'Machinery / Máy móc';

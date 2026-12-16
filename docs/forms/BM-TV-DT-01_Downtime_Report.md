@@ -14,7 +14,7 @@
 
 | STT | Tiêu đề cột (EN / VI) | Mã trường DB | Quy cách ghi nhận |
 | :-: | :--- | :--- | :--- |
-| 1 | **Report date** / *Ngày báo cáo* | `report_date` | `YYYY-MM-DD` (vd: `2026-12-16`) |
+| 1 | **Report date** / *Ngày báo cáo* | `report_date` | `dd/MM/yyyy` (chỉ ngày/tháng/năm, vd: `16/12/2026`, không kèm `GMT+0700`) |
 | 2 | **Shift** / *Ca* | `shift` | `Shift 1 (06:00-14:00)` / `Shift 2` / `Shift 3` |
 | 3 | **Reported by** / *Người báo cáo* | `reported_by` | Họ tên kỹ thuật viên / Tổ Điện |
 | 4 | **Record type** / *Loại ghi nhận* | `record_type` | `Breakdown`, `Overload`, `Sensor/PLC`, `Planned PM`, `Handover` |

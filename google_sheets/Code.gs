@@ -68,8 +68,8 @@ function buildDowntimeChrome(sheet) {
     .setVerticalAlignment('middle').setHorizontalAlignment('right');
 
   sheet.getRange('K1:L1').merge()
-    .setFormula('=NOW()')
-    .setNumberFormat('dd/MM/yyyy HH:mm')
+    .setFormula('=TODAY()')
+    .setNumberFormat('dd/MM/yyyy')
     .setBackground('#E0F2FE').setFontFamily('Arial').setFontSize(10).setFontWeight('bold').setFontColor('#0369A1')
     .setVerticalAlignment('middle').setHorizontalAlignment('center')
     .setBorder(true, true, true, true, false, false, '#7DD3FC', SpreadsheetApp.BorderStyle.SOLID);
@@ -166,6 +166,20 @@ function applyDowntimeDropdownsAndStyles(sheet) {
   if (actualLast < DT_DATA_START_ROW) return;
 
   const dataRowCount = actualLast - DT_DATA_START_ROW + 1;
+  // Clean existing raw Date/GMT values in Col A (date) & Cols H,J,K,L (time) to crisp dd/MM/yyyy & HH:mm plain text
+  const curVals = sheet.getRange(DT_DATA_START_ROW, 1, dataRowCount, numCols).getValues();
+  for (let i = 0; i < curVals.length; i++) {
+    curVals[i][0] = fmtDateOnly(curVals[i][0]);
+    curVals[i][7] = fmtTimeOnly(curVals[i][7]);
+    curVals[i][9] = fmtTimeOnly(curVals[i][9]);
+    curVals[i][10] = fmtTimeOnly(curVals[i][10]);
+    curVals[i][11] = fmtTimeOnly(curVals[i][11]);
+  }
+  sheet.getRange(DT_DATA_START_ROW, 1, dataRowCount, 1).setNumberFormat('@');
+  sheet.getRange(DT_DATA_START_ROW, 8, dataRowCount, 1).setNumberFormat('@');
+  sheet.getRange(DT_DATA_START_ROW, 10, dataRowCount, 3).setNumberFormat('@');
+  sheet.getRange(DT_DATA_START_ROW, 1, dataRowCount, numCols).setValues(curVals);
+
   const fullDataRange = sheet.getRange(DT_DATA_START_ROW, 1, dataRowCount, numCols);
   fullDataRange
     .setFontFamily('Arial').setFontSize(9.5).setFontColor('#0F172A')
@@ -317,34 +331,68 @@ function normalizeStatus(v) {
   return s || 'Resolved / Đã chạy lại';
 }
 
+function fmtDateOnly(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v.getTime())) {
+    return Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
+  }
+  const s = String(v).trim();
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return iso[3] + '/' + iso[2] + '/' + iso[1];
+  const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (dmy) return ('0' + dmy[1]).slice(-2) + '/' + ('0' + dmy[2]).slice(-2) + '/' + dmy[3];
+  const parsed = new Date(s);
+  if (!isNaN(parsed.getTime())) {
+    return Utilities.formatDate(parsed, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
+  }
+  return s.replace(/\s*GMT.*$/i, '').trim();
+}
+
+function fmtTimeOnly(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v.getTime())) {
+    return Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'HH:mm');
+  }
+  const s = String(v).trim();
+  if (/^n\/a$/i.test(s)) return 'n/a';
+  const hm = s.match(/(\d{1,2})\s*[:hH]\s*(\d{2})/);
+  if (hm) return ('0' + hm[1]).slice(-2) + ':' + hm[2];
+  return s.replace(/\s*GMT.*$/i, '').trim();
+}
+
 function rowToDowntimeObj(r) {
-  const id = String(r[17] || ('DT-' + String(r[0] || '') + '-' + String(r[4] || '')));
+  const cleanDate = fmtDateOnly(r[0]);
+  const cleanDet = fmtTimeOnly(r[7]);
+  const cleanStart = fmtTimeOnly(r[9]);
+  const cleanEst = fmtTimeOnly(r[10]);
+  const cleanAct = fmtTimeOnly(r[11]);
+  const id = String(r[17] || ('DT-' + cleanDate + '-' + String(r[4] || '')));
   return {
     id: id,
-    date: String(r[0] || ''),
+    date: cleanDate,
     shift: String(r[1] || ''),
     by: String(r[2] || ''),
     cat: String(r[3] || ''),
     tag: String(r[4] || ''),
     area: String(r[5] || ''),
     desc: String(r[6] || ''),
-    start: String(r[9] || r[7] || ''),
-    end: String(r[11] || r[10] || ''),
+    start: cleanStart || cleanDet,
+    end: cleanAct || cleanEst,
     status: String(r[12] || 'Down / Đang dừng'),
     mins: Number(r[13]) || 0,
     sku: '',
     record_id: id,
-    report_date: String(r[0] || ''),
+    report_date: cleanDate,
     reported_by: String(r[2] || ''),
     record_type: String(r[3] || ''),
     equipment_id: String(r[4] || ''),
     affected_line: String(r[5] || ''),
     incident_description: String(r[6] || ''),
-    time_detected: String(r[7] || ''),
+    time_detected: cleanDet,
     line_stopped: String(r[8] || 'Yes / Có'),
-    downtime_start: String(r[9] || ''),
-    estimated_restart: String(r[10] || ''),
-    actual_restart: String(r[11] || ''),
+    downtime_start: cleanStart,
+    estimated_restart: cleanEst,
+    actual_restart: cleanAct,
     downtime_min: Number(r[13]) || 0,
     action_taken: String(r[14] || ''),
     handover_actions: String(r[15] || ''),
@@ -354,23 +402,24 @@ function rowToDowntimeObj(r) {
 
 function objToDowntimeRow(x) {
   const mins = Number(x.downtime_min !== undefined ? x.downtime_min : x.mins) || 0;
-  const startVal = x.downtime_start || x.start || '';
-  const detectedVal = x.time_detected || startVal;
-  const actualVal = x.actual_restart || x.end || '';
+  const startVal = fmtTimeOnly(x.downtime_start || x.start || '');
+  const detectedVal = fmtTimeOnly(x.time_detected || startVal);
+  const estVal = fmtTimeOnly(x.estimated_restart || '');
+  const actualVal = fmtTimeOnly(x.actual_restart || x.end || '');
   const id = String(x.record_id || x.id || ('DT-' + new Date().getTime()));
   return [
-    String(x.report_date || x.date || ''),
+    fmtDateOnly(x.report_date || x.date || ''),
     normalizeShift(x.shift),
     String(x.reported_by || x.by || ''),
     String(x.record_type || x.cat || 'Machinery / Máy móc'),
     String(x.equipment_id || x.tag || ''),
     String(x.affected_line || x.area || ''),
     String(x.incident_description || x.desc || ''),
-    String(detectedVal),
+    detectedVal,
     normalizeStop(x.line_stopped, mins),
-    String(startVal),
-    String(x.estimated_restart || ''),
-    String(actualVal),
+    startVal,
+    estVal,
+    actualVal,
     normalizeStatus(x.status),
     mins,
     String(x.action_taken || ''),

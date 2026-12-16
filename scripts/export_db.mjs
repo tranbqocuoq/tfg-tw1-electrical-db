@@ -48,13 +48,23 @@ const DOWNTIME_CSV_MAP = [
   ['follow_up_owner', 'Follow-up owner\nNgười xử lý tiếp']
 ];
 
+function fmtDateOnly(v) {
+  if (v === null || v === undefined || v === '') return '';
+  const s = String(v).trim();
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+  const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (dmy) return `${dmy[1].padStart(2, '0')}/${dmy[2].padStart(2, '0')}/${dmy[3]}`;
+  return s.replace(/\s*GMT.*$/i, '').trim();
+}
+
 function toCsv(rows, table) {
   if (!rows.length) return '';
   if (table === 'downtime_logs') {
     const headerLine = DOWNTIME_CSV_MAP.map(([, label]) => csvEscape(label)).join(',');
     const lines = [headerLine];
     for (const row of rows) {
-      lines.push(DOWNTIME_CSV_MAP.map(([key]) => csvEscape(row[key])).join(','));
+      lines.push(DOWNTIME_CSV_MAP.map(([key]) => csvEscape(key === 'report_date' ? fmtDateOnly(row[key]) : row[key])).join(','));
     }
     return '\uFEFF' + lines.join('\r\n') + '\r\n';
   }

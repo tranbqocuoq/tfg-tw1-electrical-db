@@ -84,8 +84,44 @@ async function main() {
       (@sku, @part_name, @brand, @category, @spec, @stock_qty, @min_stock, @unit, @location_bin, @compatible_feeders, datetime('now'))
   `);
 
+  const upsertDowntime = db.prepare(`
+    INSERT OR REPLACE INTO downtime_logs
+      (record_id, report_date, shift, reported_by, record_type, equipment_id, affected_line,
+       incident_description, time_detected, line_stopped, downtime_start, estimated_restart,
+       actual_restart, status, downtime_min, action_taken, handover_actions, follow_up_owner)
+    VALUES
+      (@record_id, @report_date, @shift, @reported_by, @record_type, @equipment_id, @affected_line,
+       @incident_description, @time_detected, @line_stopped, @downtime_start, @estimated_restart,
+       @actual_restart, @status, @downtime_min, @action_taken, @handover_actions, @follow_up_owner)
+  `);
+
   db.exec('BEGIN');
   try {
+    if (remoteDowntime.length > 0) {
+      db.exec('DELETE FROM downtime_logs');
+      remoteDowntime.forEach((d, idx) => {
+        upsertDowntime.run({
+          '@record_id': String(d.record_id || d.id || `SHEET-${idx + 1}`),
+          '@report_date': String(d.report_date || d.date || ''),
+          '@shift': String(d.shift || ''),
+          '@reported_by': String(d.reported_by || d.by || ''),
+          '@record_type': String(d.record_type || d.cat || ''),
+          '@equipment_id': String(d.equipment_id || d.tag || ''),
+          '@affected_line': String(d.affected_line || d.area || ''),
+          '@incident_description': String(d.incident_description || d.desc || ''),
+          '@time_detected': String(d.time_detected || ''),
+          '@line_stopped': String(d.line_stopped || ''),
+          '@downtime_start': String(d.downtime_start || d.start || ''),
+          '@estimated_restart': String(d.estimated_restart || ''),
+          '@actual_restart': String(d.actual_restart || d.end || ''),
+          '@status': String(d.status || ''),
+          '@downtime_min': Number(d.downtime_min ?? d.mins ?? 0) || 0,
+          '@action_taken': String(d.action_taken || ''),
+          '@handover_actions': String(d.handover_actions || ''),
+          '@follow_up_owner': String(d.follow_up_owner || '')
+        });
+      });
+    }
     for (const sp of remoteSpares) {
       if (!sp.sku) continue;
       upsertSpare.run({

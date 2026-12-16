@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 7,
-  "apkVersionName": "1.40.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.40.0/ThaiVietEquipment-v1.40.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.40.0 (PRO 140 Siemens/ABB UI) — Nâng cấp toàn diện giao diện Siemens/ABB, toàn nhà máy TW1+TW2 0/186 va chạm, Ultra Detail 120Hz/MSAA 4x, tích hợp tab Downtime 17 cột song ngữ TVC tự động đồng bộ 2 chiều Google Sheets v5.",
-  "htmlVersion": 140,
-  "htmlLabel": "PRO 140 (Siemens/ABB UI)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.40.0/TFG_TW1_TW2_PRO140_SIEMENS_ABB_UI.html",
-  "htmlNotes": "PRO 140 — Giao diện Siemens/ABB, TW1+TW2 0 va chạm, tích hợp Downtime 17 cột TVC & Google Sheets Auto-Sync."
+  "apkVersionCode": 8,
+  "apkVersionName": "1.42.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.42.0/ThaiVietEquipment-v1.42.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.42.0 (PRO 142 Mobile Compact + PRO 141 MDB2 Sync) — Tối ưu giao diện di động, sửa hiển thị ngày Downtime chuẩn dd/MM/yyyy (loại bỏ GMT+0700), đồng bộ 2 chiều Google Sheets v6.",
+  "htmlVersion": 142,
+  "htmlLabel": "PRO 142 (Mobile Compact + MDB2 Sync)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.42.0/TFG_TW1_TW2_PRO142_MOBILE_COMPACT.html",
+  "htmlNotes": "PRO 142 Mobile Compact + MDB2 Sync — Chuẩn ngày dd/MM/yyyy sạch đẹp, 17 cột TVC Downtime đồng bộ Google Sheets v6."
 }
