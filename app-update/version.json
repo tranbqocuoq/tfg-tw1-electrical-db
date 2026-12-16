@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 12,
-  "apkVersionName": "1.46.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.46.0/ThaiVietEquipment-v1.46.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.46.0 (PRO 146: Lò hơi Apolytech 20T/h CN7 + Phân quyền đa User trên điện thoại + AI v2 + Song ngữ VI/EN) — Tích hợp đầy đủ P&ID #17 Lò hơi 20T/h, mô hình 3D CN7 22 cụm, ma trận 11 van, 23 tải MCC-BOL & cảnh báo quá tải MSB-05 F-2, cùng Phân quyền đa User đồng bộ 2 chiều Google Sheets v9.",
-  "htmlVersion": 146,
-  "htmlLabel": "PRO 146 (Boiler 20T/h + Admin RBAC + AI v2)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.46.0/TFG_TW1_TW2_PRO146_BOILER_RBAC_FULL.html",
-  "htmlNotes": "PRO 146 mới nhất từ Gemini/NotebookLM: Lò hơi Apolytech 20T/h (P&ID #17, 3D CN7, 11 van, 23 tải MCC-BOL) + Phân quyền đa tài khoản Admin trên điện thoại đồng bộ 2 chiều Google Sheets tab Users + Downtime 17 cột TVC + AI Copilot v2 + VI/EN."
+  "apkVersionCode": 13,
+  "apkVersionName": "1.47.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.47.0/ThaiVietEquipment-v1.47.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.47.0 (Kho User Ẩn Bảo Mật + Phân quyền 12 trang & 10 thao tác cho từng User trên điện thoại) — Đã xóa hẳn tab Users khỏi Google Sheets, chuyển sang Kho ẩn ScriptProperties có xác thực Admin phía Server; Admin toàn quyền thêm/bớt/khóa User và bật/tắt chi tiết từng trang (3D, Tra cứu, Downtime, Lò hơi 20T/h, Tủ điện, Spare, AI...) ngay trên app điện thoại.",
+  "htmlVersion": 147,
+  "htmlLabel": "PRO 147 (Hidden User Vault + 12-Page & 10-Action Per-User RBAC)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.47.0/TFG_TW1_TW2_PRO147_HIDDEN_VAULT_RBAC.html",
+  "htmlNotes": "Kho User tàng hình khỏi Google Sheets & GitHub (ScriptProperties v10 + xác thực Admin phía Server) + Admin cài riêng 12 trang hiển thị & 10 quyền thao tác cho từng User ngay trên điện thoại + Lò hơi Apolytech 20T/h + AI v2 + VI/EN."
 }

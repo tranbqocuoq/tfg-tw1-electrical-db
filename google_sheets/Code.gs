@@ -1,8 +1,11 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + RBAC USERS (v9)
- * ===================================================================================================
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + HIDDEN RBAC VAULT (v10)
+ * ==========================================================================================================
  * 1. Đồng bộ 2 chiều Downtime (17 cột song ngữ chuẩn TVC, ngày dd/MM/yyyy không GMT) & Spare Stock.
- * 2. Quản trị Phân quyền đa tài khoản (tab Users): Admin thêm/sửa/xóa User & bật/tắt 10 quyền chi tiết từ điện thoại.
+ * 2. Kho User TÀNG HÌNH (ScriptProperties):
+ *    - Không hiện tab `Users` trên Google Sheets (tự động di trú & xóa tab Users cũ nếu có).
+ *    - Lưu kín 100% danh sách User, 12 quyền xem trang (PRO 146) + 10 quyền thao tác.
+ *    - Xác thực quyền Admin ở phía Server trước khi cho phép thêm/sửa/khóa/xóa User.
  * 3. AI Proxy bảo mật (action: 'ai_ask' | 'ai_parse_downtime'):
  *    - Đọc GEMINI_API_KEY từ Project Settings -> Script Properties (không lộ key trong APK/GitHub)
  *      hoặc nhận key trực tiếp tùy chọn từ thiết bị.
@@ -41,24 +44,35 @@ const CLI_SPARE_HEADERS = [
   'stock_qty', 'min_stock', 'unit', 'location_bin', 'compatible_feeders', 'updated_at'
 ];
 
-const USER_HEADERS = [
-  'Username\nTài khoản',
-  'Full Name\nHọ và tên',
-  'Role\nVai trò',
-  'PIN Hash\nMã PIN',
-  'Status\nTrạng thái',
-  'DT Add\nGhi sự cố',
-  'DT Edit\nSửa sự cố',
-  'DT Del\nXóa sự cố',
-  'Spare\nKho phụ tùng',
-  'Ops\nĐóng cắt MDB/3D',
-  'Machine\nSổ máy / 3D',
-  'Audit\nKiểm tra Audit',
-  'AI\nTrợ lý AI',
-  'Sheets\nCấu hình Sync',
-  'Admin\nQuản trị User',
-  'Updated At\nCập nhật'
-];
+const USER_VAULT_PROP = 'TVC_RBAC_USERS_VAULT_V1';
+
+const ALL_PAGES_ON = {
+  '3d': true, 'elookup': true, 'downtime': true, 'elec_eng': true,
+  'cabinets': true, '2d': true, 'flowchart': true, 'network': true,
+  'spare': true, 'register': true, 'audit': true, 'ai': true
+};
+
+const ROLE_DEFAULT_PAGES = {
+  admin: Object.assign({}, ALL_PAGES_ON),
+  engineer: Object.assign({}, ALL_PAGES_ON),
+  operator: {
+    '3d': true, 'elookup': true, 'downtime': true, 'elec_eng': false,
+    'cabinets': false, '2d': false, 'flowchart': true, 'network': false,
+    'spare': false, 'register': false, 'audit': false, 'ai': true
+  },
+  viewer: {
+    '3d': true, 'elookup': false, 'downtime': false, 'elec_eng': false,
+    'cabinets': false, '2d': false, 'flowchart': false, 'network': false,
+    'spare': false, 'register': false, 'audit': false, 'ai': false
+  }
+};
+
+const ROLE_DEFAULT_PERMS = {
+  admin: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: true, perm_spare: true, perm_ops: true, perm_machine: true, perm_audit: true, perm_ai: true, perm_sheets: true, perm_admin: true },
+  engineer: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: false, perm_spare: true, perm_ops: true, perm_machine: true, perm_audit: true, perm_ai: true, perm_sheets: false, perm_admin: false },
+  operator: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: false, perm_spare: false, perm_ops: false, perm_machine: false, perm_audit: false, perm_ai: true, perm_sheets: false, perm_admin: false },
+  viewer: { perm_dt_add: false, perm_dt_edit: false, perm_dt_del: false, perm_spare: false, perm_ops: false, perm_machine: false, perm_audit: false, perm_ai: false, perm_sheets: false, perm_admin: false }
+};
 
 function hashPinServer(pin) {
   let h = 2166136261;
@@ -70,136 +84,170 @@ function hashPinServer(pin) {
   return 'h1:' + (h >>> 0).toString(16);
 }
 
-function yesNo(v) {
-  if (v === true) return 'Yes';
-  if (v === false) return 'No';
-  return /^(yes|true|1|có|co|on)$/i.test(String(v || '').trim()) ? 'Yes' : 'No';
-}
-
 function isYes(v) {
   if (v === true) return true;
   return /^(yes|true|1|có|co|on)$/i.test(String(v || '').trim());
 }
 
-function ensureUsersSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName('Users');
-  if (!sh) {
-    sh = ss.insertSheet('Users');
-    sh.getRange(1, 1, 1, USER_HEADERS.length).setValues([USER_HEADERS]);
-  } else if (sh.getLastRow() === 0) {
-    sh.getRange(1, 1, 1, USER_HEADERS.length).setValues([USER_HEADERS]);
+function normalizeUserServer(u, existing) {
+  const uname = String((u && u.username) || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  if (!uname || uname === 'guest') return null;
+  const roleRaw = String((u && u.role) || (existing && existing.role) || 'operator').trim().toLowerCase();
+  const role = ROLE_DEFAULT_PERMS[roleRaw] ? roleRaw : 'operator';
+  const rawPin = String((u && (u.pinHash || u.pin)) || '').trim();
+  const pinHash = rawPin
+    ? (rawPin.indexOf('h1:') === 0 ? rawPin : hashPinServer(rawPin))
+    : ((existing && existing.pinHash) ? existing.pinHash : hashPinServer('1234'));
+
+  const basePerms = ROLE_DEFAULT_PERMS[role];
+  const inPerms = (u && u.perms) || {};
+  const perms = {};
+  Object.keys(basePerms).forEach(k => {
+    perms[k] = (typeof inPerms[k] === 'boolean') ? inPerms[k] : isYes(inPerms[k] !== undefined ? inPerms[k] : basePerms[k]);
+  });
+  const isAdm = (uname === 'admin') || (role === 'admin') || !!perms.perm_admin;
+  if (isAdm) {
+    Object.keys(perms).forEach(k => { perms[k] = true; });
   }
-  if (sh.getLastRow() <= 1) {
-    const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
-    const defaults = [
-      ['admin', 'Quản trị viên (Admin)', 'admin', hashPinServer('8888'), 'Active', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', now],
-      ['operator', 'Vận hành Ca trực', 'operator', hashPinServer('1234'), 'Active', 'Yes', 'Yes', 'No', 'No', 'No', 'No', 'No', 'Yes', 'No', 'No', now]
-    ];
-    sh.getRange(2, 1, defaults.length, USER_HEADERS.length).setValues(defaults);
-  }
-  return sh;
-}
 
-function styleUsersSheet(sh) {
-  const numCols = USER_HEADERS.length;
-  sh.getRange(1, 1, 1, numCols)
-    .setValues([USER_HEADERS])
-    .setBackground('#1B365D').setFontColor('#FFFFFF').setFontWeight('bold')
-    .setFontFamily('Arial').setFontSize(9).setHorizontalAlignment('center')
-    .setVerticalAlignment('middle').setWrap(true);
-  sh.setRowHeight(1, 38);
-  sh.setFrozenRows(1);
-
-  const lastRow = sh.getLastRow();
-  if (lastRow <= 1) return;
-  sh.getRange(2, 1, lastRow - 1, numCols)
-    .setFontFamily('Arial').setFontSize(9.5).setVerticalAlignment('middle')
-    .setBorder(true, true, true, true, true, true, '#E2E8F0', SpreadsheetApp.BorderStyle.SOLID);
-  sh.getRange(2, 4, lastRow - 1, 1).setNumberFormat('@');
-  sh.getRange(2, 3, lastRow - 1, 13).setHorizontalAlignment('center');
-
-  for (let r = 2; r <= lastRow; r++) {
-    sh.getRange(r, 1, 1, numCols).setBackground(r % 2 === 0 ? '#FFFFFF' : '#F8FAFC');
-    const roleCell = sh.getRange(r, 3);
-    const roleVal = String(roleCell.getValue() || '').toLowerCase();
-    if (roleVal === 'admin') roleCell.setBackground('#FEF3C7').setFontColor('#B45309').setFontWeight('bold');
-    else if (roleVal === 'engineer') roleCell.setBackground('#DBEAFE').setFontColor('#1D4ED8').setFontWeight('bold');
-    else if (roleVal === 'operator') roleCell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold');
-    else roleCell.setBackground('#F1F5F9').setFontColor('#475569').setFontWeight('bold');
-
-    const stCell = sh.getRange(r, 5);
-    const stVal = String(stCell.getValue() || '');
-    if (/lock|khóa|inactive|no/i.test(stVal)) {
-      stCell.setBackground('#FEE2E2').setFontColor('#B91C1C').setFontWeight('bold');
+  const basePages = ROLE_DEFAULT_PAGES[role];
+  const inPages = (u && u.pages) || {};
+  const pages = {};
+  Object.keys(ALL_PAGES_ON).forEach(k => {
+    if (isAdm) {
+      pages[k] = true;
+    } else if (typeof inPages[k] === 'boolean') {
+      pages[k] = inPages[k];
+    } else if (inPages[k] !== undefined) {
+      pages[k] = isYes(inPages[k]);
     } else {
-      stCell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold');
+      pages[k] = !!basePages[k];
     }
+  });
+  // Always allow at least 1 visible page (3d) if all non-ai pages are off
+  const anyPage = Object.keys(pages).some(k => k !== 'ai' && pages[k]);
+  if (!anyPage) pages['3d'] = true;
 
-    for (let c = 6; c <= 15; c++) {
-      const pc = sh.getRange(r, c);
-      if (isYes(pc.getValue())) pc.setFontColor('#15803D').setFontWeight('bold');
-      else pc.setFontColor('#94A3B8');
-    }
-    sh.setRowHeight(r, 28);
-  }
-  const widths = [115, 165, 95, 125, 90, 75, 75, 75, 85, 95, 85, 85, 75, 85, 85, 130];
-  widths.forEach((w, i) => sh.setColumnWidth(i + 1, w));
-}
-
-function rowToUserObj(r) {
-  const uname = String(r[0] || '').trim().toLowerCase();
-  const role = String(r[2] || 'operator').trim().toLowerCase();
-  const st = String(r[4] || 'Active').trim();
-  const active = !/lock|khóa|inactive|false|no/i.test(st);
+  const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
   return {
     username: uname,
-    fullName: String(r[1] || uname),
-    role: role,
-    pinHash: String(r[3] || '').trim(),
-    active: active,
-    perms: {
-      perm_dt_add: isYes(r[5]),
-      perm_dt_edit: isYes(r[6]),
-      perm_dt_del: isYes(r[7]),
-      perm_spare: isYes(r[8]),
-      perm_ops: isYes(r[9]),
-      perm_machine: isYes(r[10]),
-      perm_audit: isYes(r[11]),
-      perm_ai: isYes(r[12]),
-      perm_sheets: isYes(r[13]),
-      perm_admin: isYes(r[14])
-    },
-    updatedAt: String(r[15] || '')
+    fullName: String((u && u.fullName) || (existing && existing.fullName) || uname).trim(),
+    role: uname === 'admin' ? 'admin' : role,
+    pinHash: pinHash,
+    active: uname === 'admin' ? true : (u && u.active === false ? false : true),
+    perms: perms,
+    pages: pages,
+    updatedAt: now
   };
 }
 
-function objToUserRow(u) {
-  const uname = String(u.username || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
-  const role = String(u.role || 'operator').trim().toLowerCase();
-  const rawPin = String(u.pinHash || u.pin || '').trim();
-  const pinHash = rawPin ? (rawPin.indexOf('h1:') === 0 ? rawPin : hashPinServer(rawPin)) : hashPinServer('1234');
-  const p = u.perms || {};
-  const isAdm = role === 'admin' || !!p.perm_admin;
+function getDefaultVaultUsers() {
   const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
   return [
-    uname,
-    String(u.fullName || uname).trim(),
-    role,
-    pinHash,
-    u.active === false ? 'Locked' : 'Active',
-    yesNo(isAdm ? true : p.perm_dt_add),
-    yesNo(isAdm ? true : p.perm_dt_edit),
-    yesNo(isAdm ? true : p.perm_dt_del),
-    yesNo(isAdm ? true : p.perm_spare),
-    yesNo(isAdm ? true : p.perm_ops),
-    yesNo(isAdm ? true : p.perm_machine),
-    yesNo(isAdm ? true : p.perm_audit),
-    yesNo(isAdm ? true : p.perm_ai),
-    yesNo(isAdm ? true : p.perm_sheets),
-    yesNo(p.perm_admin || role === 'admin'),
-    now
+    {
+      username: 'admin',
+      fullName: 'Quản trị viên (Admin)',
+      role: 'admin',
+      pinHash: hashPinServer('8888'),
+      active: true,
+      perms: Object.assign({}, ROLE_DEFAULT_PERMS.admin),
+      pages: Object.assign({}, ROLE_DEFAULT_PAGES.admin),
+      updatedAt: now
+    },
+    {
+      username: 'operator',
+      fullName: 'Vận hành Ca trực',
+      role: 'operator',
+      pinHash: hashPinServer('1234'),
+      active: true,
+      perms: Object.assign({}, ROLE_DEFAULT_PERMS.operator),
+      pages: Object.assign({}, ROLE_DEFAULT_PAGES.operator),
+      updatedAt: now
+    }
   ];
+}
+
+function loadUsersVault() {
+  const props = PropertiesService.getScriptProperties();
+  const raw = props.getProperty(USER_VAULT_PROP);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const list = parsed.map(u => normalizeUserServer(u, u)).filter(Boolean);
+        if (!list.some(u => u.username === 'admin')) {
+          list.unshift(getDefaultVaultUsers()[0]);
+        }
+        return list;
+      }
+    } catch (e) {}
+  }
+
+  // First-time migration: if legacy visible `Users` sheet exists, import its rows into hidden ScriptProperties vault
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const legacySh = ss.getSheetByName('Users');
+  let migrated = [];
+  if (legacySh && legacySh.getLastRow() > 1) {
+    const rows = legacySh.getRange(2, 1, legacySh.getLastRow() - 1, Math.min(legacySh.getLastColumn(), 16)).getValues();
+    rows.forEach(r => {
+      const uname = String(r[0] || '').trim().toLowerCase();
+      if (!uname) return;
+      const role = String(r[2] || 'operator').trim().toLowerCase();
+      const active = !/lock|khóa|inactive|false|no/i.test(String(r[4] || 'Active'));
+      const obj = normalizeUserServer({
+        username: uname,
+        fullName: String(r[1] || uname),
+        role: role,
+        pinHash: String(r[3] || '').trim(),
+        active: active,
+        perms: {
+          perm_dt_add: isYes(r[5]), perm_dt_edit: isYes(r[6]), perm_dt_del: isYes(r[7]),
+          perm_spare: isYes(r[8]), perm_ops: isYes(r[9]), perm_machine: isYes(r[10]),
+          perm_audit: isYes(r[11]), perm_ai: isYes(r[12]), perm_sheets: isYes(r[13]),
+          perm_admin: isYes(r[14])
+        }
+      }, null);
+      if (obj) migrated.push(obj);
+    });
+  }
+
+  const initial = migrated.length > 0 ? migrated : getDefaultVaultUsers();
+  if (!initial.some(u => u.username === 'admin')) initial.unshift(getDefaultVaultUsers()[0]);
+  saveUsersVault(initial);
+  return initial;
+}
+
+function saveUsersVault(list) {
+  const clean = (Array.isArray(list) ? list : []).map(u => normalizeUserServer(u, u)).filter(Boolean);
+  if (!clean.some(u => u.username === 'admin')) {
+    clean.unshift(getDefaultVaultUsers()[0]);
+  }
+  PropertiesService.getScriptProperties().setProperty(USER_VAULT_PROP, JSON.stringify(clean));
+  return clean;
+}
+
+function removeVisibleUsersSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const legacySh = ss.getSheetByName('Users');
+  if (legacySh && ss.getSheets().length > 1) {
+    ss.deleteSheet(legacySh);
+    return true;
+  }
+  return false;
+}
+
+function verifyServerUserAuth(auth, usersList, requireAdmin) {
+  if (!auth || !auth.username || !auth.pinHash) return null;
+  const uname = String(auth.username).trim().toLowerCase();
+  const ph = String(auth.pinHash).trim();
+  const found = usersList.find(u => u.username === uname);
+  if (!found || !found.active) return null;
+  const pinMatch = (found.pinHash === ph) || (found.pinHash === hashPinServer(ph));
+  if (!pinMatch) return null;
+  if (requireAdmin && !(found.role === 'admin' || (found.perms && found.perms.perm_admin))) {
+    return null;
+  }
+  return found;
 }
 
 function jsonOut(obj) {
@@ -467,8 +515,9 @@ function formatAllSheets() {
   const cliSp = ss.getSheetByName('spare_parts');
   if (cliSp) styleGenericSheet(cliSp, Math.max(cliSp.getLastColumn(), CLI_SPARE_HEADERS.length), 0);
 
-  const usrSh = ensureUsersSheet();
-  styleUsersSheet(usrSh);
+  // Migrate any legacy Users tab into hidden ScriptProperties vault and delete visible Users tab from Sheets
+  loadUsersVault();
+  removeVisibleUsersSheet();
 }
 
 function normalizeShift(v) {
@@ -629,14 +678,11 @@ function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const cliSpSh = ss.getSheetByName('spare_parts');
 
-  const usrSh = ensureUsersSheet();
-  const usrRows = usrSh.getLastRow() > 1
-    ? usrSh.getRange(2, 1, usrSh.getLastRow() - 1, USER_HEADERS.length).getValues()
-    : [];
-  const users = usrRows.filter(r => String(r[0] || '').trim() !== '').map(rowToUserObj);
+  const users = loadUsersVault();
 
   return jsonOut({
     ok: true,
+    vault: 'hidden_script_properties',
     updatedAt: new Date().toISOString(),
     downtime: downtime,
     spare: spare,
@@ -775,42 +821,48 @@ function doPost(e) {
     let pushedSp = 0;
     let pushedUsers = 0;
 
-    if (Array.isArray(body.users) || Array.isArray(body.deletedUsers)) {
-      const sh = ensureUsersSheet();
-      const map = {};
-      if (sh.getLastRow() > 1) {
-        sh.getRange(2, 1, sh.getLastRow() - 1, USER_HEADERS.length).getValues().forEach(r => {
-          const uname = String(r[0] || '').trim().toLowerCase();
-          if (uname) map[uname] = r;
-        });
+    if (body.action === 'self_change_pin') {
+      const vault = loadUsersVault();
+      const verified = verifyServerUserAuth(body.auth, vault, false);
+      if (!verified) {
+        return jsonOut({ ok: false, error: 'Xác thực tài khoản không hợp lệ (sai mật khẩu hiện tại hoặc tài khoản đã bị khóa).' });
       }
+      const newPinHash = String(body.newPinHash || '').trim();
+      if (!newPinHash || newPinHash.indexOf('h1:') !== 0) {
+        return jsonOut({ ok: false, error: 'Mã PIN mới không hợp lệ.' });
+      }
+      const updated = vault.map(u => {
+        if (u.username !== verified.username) return u;
+        return Object.assign({}, u, { pinHash: newPinHash, updatedAt: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm') });
+      });
+      saveUsersVault(updated);
+      return jsonOut({ ok: true, updatedAt: now, pushed_users: 1, vault: 'hidden_script_properties' });
+    }
+
+    if (Array.isArray(body.users) || Array.isArray(body.deletedUsers)) {
+      const vault = loadUsersVault();
+      const adminUser = verifyServerUserAuth(body.auth, vault, true);
+      if (!adminUser) {
+        return jsonOut({ ok: false, error: 'Truy cập bị từ chối: Chỉ tài khoản Admin hợp lệ mới được thay đổi User & Phân quyền!' });
+      }
+      const map = {};
+      vault.forEach(u => { map[u.username] = u; });
+
       (body.deletedUsers || []).forEach(u => {
         const k = String(u || '').trim().toLowerCase();
         if (k && k !== 'admin') delete map[k];
       });
       (body.users || []).forEach(u => {
         if (!u || !u.username) return;
-        const row = objToUserRow(u);
-        if (!row[0]) return;
-        // Preserve existing PIN hash if client sent empty pinHash on edit
-        if (!u.pin && !u.pinHash && map[row[0]]) {
-          row[3] = map[row[0]][3];
-        }
-        map[row[0]] = row;
+        const uname = String(u.username).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+        if (!uname || uname === 'guest') return;
+        const normalized = normalizeUserServer(u, map[uname] || null);
+        if (!normalized) return;
+        map[normalized.username] = normalized;
         pushedUsers++;
       });
-      // Always guarantee at least one active admin exists
-      if (!map['admin']) {
-        map['admin'] = objToUserRow({ username: 'admin', fullName: 'Quản trị viên (Admin)', role: 'admin', pinHash: hashPinServer('8888'), active: true, perms: { perm_admin: true } });
-      }
-      const outRows = Object.values(map);
-      if (sh.getLastRow() > 1) {
-        sh.getRange(2, 1, sh.getLastRow() - 1, USER_HEADERS.length).clearContent();
-      }
-      if (outRows.length > 0) {
-        sh.getRange(2, 1, outRows.length, USER_HEADERS.length).setValues(outRows);
-      }
-      styleUsersSheet(sh);
+      saveUsersVault(Object.values(map));
+      removeVisibleUsersSheet();
     }
 
     const incomingDt = [].concat(

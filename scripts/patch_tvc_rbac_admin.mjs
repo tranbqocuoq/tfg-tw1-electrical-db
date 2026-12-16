@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * patch_tvc_rbac_admin.mjs
- * Upgrades Thai Viet Equipment (PRO 144+) with a full Mobile-First Multi-User RBAC system:
- *  - Admin can add / edit / lock / delete individual user accounts directly on the phone
- *  - Granular 10-permission toggle switches per user + 4 quick role presets (Admin / Engineer / Operator / Viewer)
- *  - Real-time 2-way sync with Google Sheets `Users` tab (Code.gs v9)
- *  - Bilingual VI / EN UI that integrates cleanly with PRO 143 & PRO 144 i18n
- *  - Syntax-verified via Node vm.Script on every <script> block
+ * patch_tvc_rbac_admin.mjs (v2 — Hidden Vault + Server Admin Auth + Per-User 12 Pages & 10 Actions)
+ * Upgrades Thai Viet Equipment (PRO 146+) with a complete Mobile-First Multi-User RBAC system:
+ *  - Admin has 100% control directly on the phone: Add / Edit / Lock / Delete individual Users
+ *  - Per-user 12 Page Visibility switches (3D, Lookup, Downtime, Elec Eng, Cabinets, 2D, P&ID/Boiler, Network, Spare, Register, Audit, AI)
+ *  - Per-user 10 Action Permission switches (DT Add/Edit/Del, Spare, MDB/E-STOP Ops, Machine/3D Edit, Audit, AI, Sheets Config, Admin)
+ *  - Syncs exclusively with the HIDDEN Apps Script ScriptProperties Vault (zero visible Users tab in Google Sheets, zero user data in GitHub)
+ *  - Server-side Admin authentication on every user/permission mutation
+ *  - Bilingual VI / EN UI + syntax-verified via Node vm.Script on every <script> block
  */
 
 import fs from 'fs';
@@ -29,7 +30,7 @@ const oldCssEnd = '#p70-chip { display: none !important; }';
 if (html.includes(oldCssMarker) && html.includes(oldCssEnd)) {
   const sIdx = html.indexOf(oldCssMarker);
   const eIdx = html.indexOf(oldCssEnd, sIdx) + oldCssEnd.length;
-  const replacementCss = `/* 3. TVC RBAC Granular Per-User Permissions (Upgraded from PRO 143) */
+  const replacementCss = `/* 3. TVC RBAC Granular Per-User Permissions (Upgraded from PRO 143/146) */
 body.tvc-no-ops #btn-estop,
 body.tvc-no-ops [id^="sw-mdb"],
 body.tvc-no-ops #pro-btn-sim,
@@ -65,7 +66,7 @@ body.tvc-no-dt-edit button[onclick*="p48ToggleDtStatus"] { display: none !import
   console.log('[RBAC] Upgraded PRO 143 blanket CSS to granular per-permission classes.');
 }
 
-// 3. Hook PRO 143's internal RBAC helpers so PRO 143 delegates cleanly to window.tvcRbac
+// 3. Hook PRO 143 + PRO 146 internal RBAC helpers so they delegate cleanly to window.tvcRbac
 const p143Replacements = [
   [
     "function isAdmin() { return currentRole === 'admin'; }",
@@ -104,15 +105,15 @@ for (const [findStr, replStr] of p143Replacements) {
     hookCount++;
   }
 }
-console.log(`[RBAC] Hooked ${hookCount}/${p143Replacements.length} PRO 143 internal guards.`);
+console.log(`[RBAC] Hooked ${hookCount}/${p143Replacements.length} PRO 143/146 internal guards.`);
 
-// 4. Build the complete TVC Multi-User RBAC & Mobile Admin Panel module
+// 4. Build the TVC Multi-User RBAC v2 module (12 per-user pages + 10 per-user actions + hidden vault sync)
 const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 <style id="tvc-rbac-style">
 #tvc-rbac-modal {
   position: fixed; inset: 0; z-index: 100250;
   display: none; align-items: flex-end; justify-content: center;
-  background: rgba(7, 17, 29, 0.72); backdrop-filter: blur(4px);
+  background: rgba(7, 17, 29, 0.75); backdrop-filter: blur(4px);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 #tvc-rbac-modal.on { display: flex; }
@@ -120,18 +121,18 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   #tvc-rbac-modal { align-items: center; padding: 16px; }
 }
 .tvc-rbac-sheet {
-  width: min(560px, 100%); max-height: 92vh;
+  width: min(580px, 100%); max-height: 92vh;
   background: #0f1b2d; color: #e2e8f0;
   border: 1px solid #233856; border-radius: 18px 18px 0 0;
   display: flex; flex-direction: column; overflow: hidden;
   box-shadow: 0 -8px 40px rgba(0,0,0,0.55);
 }
 @media (min-width: 680px) {
-  .tvc-rbac-sheet { border-radius: 16px; max-height: 88vh; }
+  .tvc-rbac-sheet { border-radius: 16px; max-height: 90vh; }
 }
 .tvc-rbac-hdr {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 14px 16px; background: linear-gradient(135deg, #102542 0%, #1b365d 100%);
+  padding: 13px 16px; background: linear-gradient(135deg, #102542 0%, #1b365d 100%);
   border-bottom: 1px solid #27446d;
 }
 .tvc-rbac-hdr-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -170,6 +171,7 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 .tvc-b-operator { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid rgba(34,197,94,0.45); }
 .tvc-b-viewer { background: rgba(148,163,184,0.18); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.4); }
 .tvc-b-locked { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.45); }
+.tvc-b-vault { background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35); font-size: 11px; padding: 5px 10px; border-radius: 8px; }
 
 .tvc-rbac-input, .tvc-rbac-select {
   width: 100%; box-sizing: border-box; min-height: 42px;
@@ -188,27 +190,19 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 .tvc-rbac-btn.ok { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #4ade80; color: #fff; }
 .tvc-rbac-btn.warn { background: rgba(245,158,11,0.15); border-color: #f59e0b; color: #fbbf24; }
 .tvc-rbac-btn.del { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #f87171; }
-.tvc-rbac-btn.sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+.tvc-rbac-btn.sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 .tvc-rbac-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.tvc-perm-grid {
-  display: grid; grid-template-columns: 1fr; gap: 8px;
-}
-@media (min-width: 520px) {
-  .tvc-perm-grid.cols2 { grid-template-columns: 1fr 1fr; }
-}
+.tvc-perm-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
 .tvc-perm-item {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 12px; background: #0d192b; border: 1px solid #203452; border-radius: 10px;
+  padding: 9px 12px; background: #0d192b; border: 1px solid #203452; border-radius: 10px;
   cursor: pointer; user-select: none;
 }
-.tvc-perm-item span { font-size: 13px; color: #e2e8f0; line-height: 1.3; }
+.tvc-perm-item span { font-size: 12.8px; color: #e2e8f0; line-height: 1.3; }
 .tvc-perm-item small { display: block; font-size: 11px; color: #94a3b8; font-weight: 400; }
 
-/* Mobile iOS-style switch */
-.tvc-sw {
-  position: relative; width: 46px; height: 26px; flex-shrink: 0;
-}
+.tvc-sw { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
 .tvc-sw input { opacity: 0; width: 0; height: 0; position: absolute; }
 .tvc-sw i {
   position: absolute; inset: 0; border-radius: 999px;
@@ -221,6 +215,7 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 }
 .tvc-sw input:checked + i { background: #16a34a; border-color: #4ade80; }
 .tvc-sw input:checked + i::after { transform: translateX(20px); }
+.tvc-sw.blue input:checked + i { background: #0284c7; border-color: #38bdf8; }
 
 .tvc-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 @media (min-width: 520px) { .tvc-presets { grid-template-columns: repeat(4, 1fr); } }
@@ -232,10 +227,9 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 .tvc-preset-btn.on { background: rgba(56,189,248,0.18); border-color: #38bdf8; color: #fff; }
 
 .tvc-perm-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.tvc-perm-chip {
-  font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600;
-}
+.tvc-perm-chip { font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
 .tvc-perm-chip.yes { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+.tvc-perm-chip.pg { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
 .tvc-perm-chip.no { background: rgba(100,116,139,0.14); color: #64748b; border: 1px solid rgba(100,116,139,0.25); text-decoration: line-through; }
 
 .tvc-rbac-err { color: #f87171; font-size: 12px; font-weight: 600; min-height: 16px; }
@@ -266,10 +260,26 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   if (window.__tvcRbacLoaded) return;
   window.__tvcRbacLoaded = true;
 
-  const LS_USERS = 'tvc_rbac_users_v1';
+  const LS_USERS = 'tvc_rbac_users_v2';
+  const LS_USERS_LEGACY = 'tvc_rbac_users_v1';
   const LS_SESSION = 'tvc_rbac_session_v1';
   const LS_SHEETS = 'tfg_tw1_pro130_gsheets_v1';
   const LS_ADMIN_HASH = 'tfg_p143_admin_pin_v1';
+
+  const PAGE_DEFS = [
+    { key: '3d',        icon: '🏭', vi: '3D Nhà Máy & Lò hơi CN7',              en: '3D Plant & CN7 Boiler' },
+    { key: 'elookup',   icon: '🔎', vi: 'Tra cứu Thiết bị Điện (3.133 mục)',    en: 'Electrical Lookup (3,133)' },
+    { key: 'downtime',  icon: '📋', vi: 'Nhật ký Downtime (17 cột TVC)',        en: 'Downtime Log (17-col TVC)' },
+    { key: 'elec_eng',  icon: '⚡', vi: 'Tổng quan KSĐ • Mặt bằng • MSB • BOM', en: 'Elec Overview • Layouts • BOM' },
+    { key: 'cabinets',  icon: '🔌', vi: 'Tủ điện MDB & SLD 24 lộ',              en: 'MDB Panels & 24-Feeder SLD' },
+    { key: '2d',        icon: '📐', vi: 'Sơ đồ Điều khiển 2D (SVG)',            en: '2D Control Diagrams (SVG)' },
+    { key: 'flowchart', icon: '🔥', vi: 'SCADA Flowsheet & P&ID Lò hơi 20T',    en: 'SCADA Flowsheet & Boiler P&ID' },
+    { key: 'network',   icon: '🌐', vi: 'Kiến trúc Mạng & RS485 BMS',           en: 'Network & RS485 BMS' },
+    { key: 'spare',     icon: '📦', vi: 'Kho Vật tư Dự phòng 24/7 (76 SKU)',    en: 'Spare Parts 24/7 (76 SKU)' },
+    { key: 'register',  icon: '📘', vi: 'Sổ Máy TW1 + TW2 (2.818 dòng)',        en: 'Machine Registry (2,818)' },
+    { key: 'audit',     icon: '✅', vi: 'Kiểm tra Audit • QA • Tin cậy',        en: 'Audit • QA • Reliability' },
+    { key: 'ai',        icon: '🤖', vi: 'Trợ lý AI Kỹ sư Điện',                 en: 'Electrical AI Copilot' }
+  ];
 
   const PERM_DEFS = [
     { key: 'perm_dt_add',   icon: '📝', vi: 'Ghi nhận sự cố Downtime',       en: 'Log new Downtime',          descVi: 'Thêm báo cáo sự cố mới (17 cột TVC)',    descEn: 'Create new 17-col incident logs' },
@@ -281,25 +291,31 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     { key: 'perm_audit',    icon: '✅', vi: 'Đánh dấu & Ghi chú Audit',      en: 'Edit Audit Checklist',      descVi: 'Tick kiểm tra & ghi chú Audit',         descEn: 'Check & annotate Audit items' },
     { key: 'perm_ai',       icon: '🤖', vi: 'Sử dụng Trợ lý AI Điện',        en: 'Use Electrical AI Copilot', descVi: 'Hỏi đáp kỹ thuật & nhập Downtime AI',   descEn: 'Ask AI Copilot & parse logs' },
     { key: 'perm_sheets',   icon: '☁️', vi: 'Cấu hình Google Sheets & Xuất', en: 'Sheets Config & Export',    descVi: 'Đổi URL Sheets, đẩy toàn bộ, xuất HTML', descEn: 'Configure sync & export HTML' },
-    { key: 'perm_admin',    icon: '🛡️', vi: 'Quản trị User & Phân quyền',    en: 'Manage Users (Admin)',      descVi: 'Thêm/sửa/khóa User & cài quyền',        descEn: 'Add/edit/delete users & perms' }
+    { key: 'perm_admin',    icon: '🛡️', vi: 'Quản trị User & Toàn quyền',    en: 'Manage Users (Admin)',      descVi: 'Thêm/sửa/khóa User & cài quyền trang',  descEn: 'Full Admin user & page control' }
   ];
+
+  const ALL_PAGES = { '3d':true, 'elookup':true, 'downtime':true, 'elec_eng':true, 'cabinets':true, '2d':true, 'flowchart':true, 'network':true, 'spare':true, 'register':true, 'audit':true, 'ai':true };
 
   const ROLE_PRESETS = {
     admin: {
       vi: 'Quản trị (Admin)', en: 'Admin', badge: 'tvc-b-admin', icon: '🛡️',
-      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:true, perm_spare:true, perm_ops:true, perm_machine:true, perm_audit:true, perm_ai:true, perm_sheets:true, perm_admin:true }
+      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:true, perm_spare:true, perm_ops:true, perm_machine:true, perm_audit:true, perm_ai:true, perm_sheets:true, perm_admin:true },
+      pages: Object.assign({}, ALL_PAGES)
     },
     engineer: {
       vi: 'Kỹ sư Điện', en: 'Engineer', badge: 'tvc-b-engineer', icon: '👷',
-      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:false, perm_spare:true, perm_ops:true, perm_machine:true, perm_audit:true, perm_ai:true, perm_sheets:false, perm_admin:false }
+      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:false, perm_spare:true, perm_ops:true, perm_machine:true, perm_audit:true, perm_ai:true, perm_sheets:false, perm_admin:false },
+      pages: Object.assign({}, ALL_PAGES)
     },
     operator: {
       vi: 'Vận hành Ca', en: 'Operator', badge: 'tvc-b-operator', icon: '⚙️',
-      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:false, perm_spare:false, perm_ops:false, perm_machine:false, perm_audit:false, perm_ai:true, perm_sheets:false, perm_admin:false }
+      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:false, perm_spare:false, perm_ops:false, perm_machine:false, perm_audit:false, perm_ai:true, perm_sheets:false, perm_admin:false },
+      pages: { '3d':true, 'elookup':true, 'downtime':true, 'elec_eng':false, 'cabinets':false, '2d':false, 'flowchart':true, 'network':false, 'spare':false, 'register':false, 'audit':false, 'ai':true }
     },
     viewer: {
-      vi: 'Chỉ xem', en: 'Viewer', badge: 'tvc-b-viewer', icon: '👁️',
-      perms: { perm_dt_add:false, perm_dt_edit:false, perm_dt_del:false, perm_spare:false, perm_ops:false, perm_machine:false, perm_audit:false, perm_ai:true, perm_sheets:false, perm_admin:false }
+      vi: 'Chỉ xem (3D)', en: 'Viewer (3D)', badge: 'tvc-b-viewer', icon: '👁️',
+      perms: { perm_dt_add:false, perm_dt_edit:false, perm_dt_del:false, perm_spare:false, perm_ops:false, perm_machine:false, perm_audit:false, perm_ai:false, perm_sheets:false, perm_admin:false },
+      pages: { '3d':true, 'elookup':false, 'downtime':false, 'elec_eng':false, 'cabinets':false, '2d':false, 'flowchart':false, 'network':false, 'spare':false, 'register':false, 'audit':false, 'ai':false }
     }
   };
 
@@ -374,6 +390,7 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         pinHash: legacyAdminHash,
         active: true,
         perms: Object.assign({}, ROLE_PRESETS.admin.perms),
+        pages: Object.assign({}, ROLE_PRESETS.admin.pages),
         updatedAt: ''
       },
       {
@@ -383,6 +400,7 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         pinHash: hashPin('1234'),
         active: true,
         perms: Object.assign({}, ROLE_PRESETS.operator.perms),
+        pages: Object.assign({}, ROLE_PRESETS.operator.pages),
         updatedAt: ''
       }
     ];
@@ -391,31 +409,44 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   function normalizeUser(u) {
     if (!u || !u.username) return null;
     const uname = String(u.username).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
-    if (!uname) return null;
+    if (!uname || uname === 'guest') return null;
     const role = ROLE_PRESETS[u.role] ? u.role : 'operator';
-    const basePerms = Object.assign({}, ROLE_PRESETS[role].perms);
+    const basePerms = ROLE_PRESETS[role].perms;
     const inPerms = u.perms || {};
     const perms = {};
     PERM_DEFS.forEach(function (d) {
       perms[d.key] = (typeof inPerms[d.key] === 'boolean') ? inPerms[d.key] : !!basePerms[d.key];
     });
-    if (role === 'admin' || perms.perm_admin) {
+    const isAdm = (uname === 'admin') || (role === 'admin') || !!perms.perm_admin;
+    if (isAdm) {
       PERM_DEFS.forEach(function (d) { perms[d.key] = true; });
     }
+
+    const basePages = ROLE_PRESETS[role].pages;
+    const inPages = u.pages || {};
+    const pages = {};
+    PAGE_DEFS.forEach(function (p) {
+      pages[p.key] = isAdm ? true : ((typeof inPages[p.key] === 'boolean') ? inPages[p.key] : !!basePages[p.key]);
+    });
+    if (!PAGE_DEFS.some(function (p) { return p.key !== 'ai' && pages[p.key]; })) {
+      pages['3d'] = true;
+    }
+
     return {
       username: uname,
       fullName: String(u.fullName || uname).trim(),
-      role: role,
+      role: uname === 'admin' ? 'admin' : role,
       pinHash: String(u.pinHash || '').trim() || hashPin('1234'),
-      active: u.active !== false,
+      active: uname === 'admin' ? true : (u.active !== false),
       perms: perms,
+      pages: pages,
       updatedAt: String(u.updatedAt || '')
     };
   }
 
   function loadUsers() {
     try {
-      const raw = JSON.parse(localStorage.getItem(LS_USERS) || 'null');
+      const raw = JSON.parse(localStorage.getItem(LS_USERS) || localStorage.getItem(LS_USERS_LEGACY) || 'null');
       if (Array.isArray(raw) && raw.length > 0) {
         const list = raw.map(normalizeUser).filter(Boolean);
         if (!list.some(function (u) { return u.username === 'admin'; })) {
@@ -443,19 +474,20 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 
   let users = loadUsers();
   let lastSyncStatus = '';
-  let modalTab = 'account'; // 'account' | 'admin'
-  let editingUser = null;   // null | { isNew, data }
+  let modalTab = 'account';
+  let editingUser = null;
   let adminSearch = '';
 
   function getGuestUser() {
     return {
       username: 'guest',
-      fullName: t('Khách / Ca trực', 'Shift Guest'),
-      role: 'operator',
+      fullName: t('Người xem (Chưa đăng nhập)', 'Guest Viewer'),
+      role: 'viewer',
       pinHash: '',
       active: true,
       isGuest: true,
-      perms: Object.assign({}, ROLE_PRESETS.operator.perms)
+      perms: Object.assign({}, ROLE_PRESETS.viewer.perms),
+      pages: Object.assign({}, ROLE_PRESETS.viewer.pages)
     };
   }
 
@@ -467,7 +499,6 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         if (found && found.active && (!sess.pinHash || found.pinHash === sess.pinHash)) {
           return found;
         }
-        // Session invalidated (user locked, deleted, or PIN changed remotely!)
         localStorage.removeItem(LS_SESSION);
       }
     } catch (e) {}
@@ -479,6 +510,13 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     if (!u || !u.active) return false;
     if (u.role === 'admin' || (u.perms && u.perms.perm_admin)) return true;
     return !!(u.perms && u.perms[permKey]);
+  }
+
+  function canPage(pageKey) {
+    const u = getCurrentUser();
+    if (!u || !u.active) return false;
+    if (u.role === 'admin' || (u.perms && u.perms.perm_admin)) return true;
+    return !!(u.pages && u.pages[pageKey]);
   }
 
   function isAdmin() {
@@ -516,23 +554,21 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     syncingP146 = true;
     try {
       const adm = isAdmin();
-      const isEng = u.role === 'engineer';
-      const isOp = u.role === 'operator';
-      const dtCanWrite = can('perm_dt_add') || can('perm_dt_edit') || can('perm_dt_del');
+      const p = u.pages || ROLE_PRESETS.viewer.pages;
       const mapped = {
-        '3d': true,
-        'elookup': adm || isEng || isOp || can('perm_ops') || can('perm_machine') || can('perm_dt_add'),
-        'downtime': adm || isEng || isOp || dtCanWrite,
-        'downtimeEdit': adm || can('perm_dt_add') || can('perm_dt_edit'),
-        'elec_eng': adm || isEng || can('perm_ops') || can('perm_machine'),
-        'cabinets': adm || isEng || can('perm_ops') || can('perm_machine'),
-        '2d': adm || isEng || can('perm_ops'),
-        'flowchart': adm || isEng || isOp || can('perm_ops'),
-        'network': adm || isEng || can('perm_ops') || can('perm_sheets'),
-        'spare': adm || isEng || can('perm_spare'),
-        'register': adm || isEng || can('perm_machine'),
-        'audit': adm || isEng || can('perm_audit'),
-        'ai': adm || can('perm_ai')
+        '3d': adm ? true : !!p['3d'],
+        'elookup': adm ? true : !!p['elookup'],
+        'downtime': adm ? true : !!p['downtime'],
+        'downtimeEdit': adm ? true : (!!p['downtime'] && (can('perm_dt_add') || can('perm_dt_edit'))),
+        'elec_eng': adm ? true : !!p['elec_eng'],
+        'cabinets': adm ? true : !!p['cabinets'],
+        '2d': adm ? true : !!p['2d'],
+        'flowchart': adm ? true : !!p['flowchart'],
+        'network': adm ? true : !!p['network'],
+        'spare': adm ? true : !!p['spare'],
+        'register': adm ? true : !!p['register'],
+        'audit': adm ? true : !!p['audit'],
+        'ai': adm ? true : (!!p['ai'] && can('perm_ai'))
       };
       window.p146Rbac.setPerms(mapped);
     } catch (e) {}
@@ -553,14 +589,13 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     document.body.classList.toggle('tvc-no-dt-add', !can('perm_dt_add'));
     document.body.classList.toggle('tvc-no-dt-edit', !can('perm_dt_edit'));
     document.body.classList.toggle('tvc-no-dt-del', !can('perm_dt_del'));
-    document.body.classList.toggle('tvc-no-ai', !can('perm_ai'));
+    document.body.classList.toggle('tvc-no-ai', !(can('perm_ai') && canPage('ai')));
 
     syncToPro146Pages(u);
 
-    // Update topbar / footer role chip
     const chip = document.getElementById('p143-role-chip');
     if (chip) {
-      const preset = ROLE_PRESETS[u.role] || ROLE_PRESETS.operator;
+      const preset = ROLE_PRESETS[u.role] || ROLE_PRESETS.viewer;
       chip.className = 'is-' + (adm ? 'admin' : u.role);
       const shortName = u.isGuest ? t('Đăng nhập', 'Sign In') : (u.fullName.length > 14 ? u.username : u.fullName);
       chip.innerHTML = '<span>' + preset.icon + '</span><i>' + esc(shortName) + '</i>';
@@ -568,7 +603,6 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       chip.onclick = function (e) { if (e) e.stopPropagation(); openModal(); };
     }
 
-    // Add quick RBAC button inside mobile "Thêm / More" menu if present
     const moreAct = document.querySelector('#p84-more-sheet .p84-more-act');
     if (moreAct) {
       let mb = document.getElementById('tvc-more-rbac-btn');
@@ -584,10 +618,9 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       }
       mb.textContent = isAdmin()
         ? t('🛡️ Quản trị User & Phân quyền (Admin)', '🛡️ User & Permission Manager (Admin)')
-        : t('👤 Tài khoản: ' + u.fullName + ' (Đổi / Admin)', '👤 Account: ' + u.fullName + ' (Switch / Admin)');
+        : t('👤 Tài khoản: ' + u.fullName + ' (Đăng nhập)', '👤 Account: ' + u.fullName + ' (Sign In)');
     }
 
-    // Auto-fill Downtime reporter field with logged-in user's name if empty
     if (!u.isGuest) {
       ['dt-by', 'p48-dt-by', 'tvc-dt-by'].forEach(function (id) {
         const el = document.getElementById(id);
@@ -597,7 +630,6 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   }
 
   function installExtraGuards() {
-    // Wrap Downtime & AI functions that PRO 143 did not restrict
     [
       ['p48AddDowntime', 'perm_dt_add', 'Ghi nhận sự cố Downtime'],
       ['p48ToggleDtStatus', 'perm_dt_edit', 'Sửa / Đổi trạng thái Downtime'],
@@ -628,49 +660,76 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         const prevUser = getCurrentUser();
         saveUsersLocal(data.users);
         const nowUser = getCurrentUser();
-        lastSyncStatus = t('Đã đồng bộ ' + users.length + ' tài khoản từ Google Sheets', 'Synced ' + users.length + ' accounts from Google Sheets');
+        lastSyncStatus = t('Kho ẩn bảo mật: ' + users.length + ' tài khoản', 'Hidden Vault: ' + users.length + ' accounts');
         applyUi();
         if (!prevUser.isGuest && nowUser.isGuest) {
-          toast(t('🔒 Phiên đăng nhập đã hết hiệu lực do Admin thay đổi quyền/PIN.', '🔒 Session ended because Admin updated your permissions/PIN.'));
+          toast(t('🔒 Phiên đăng nhập đã kết thúc do Admin cập nhật quyền/PIN.', '🔒 Session ended because Admin updated your permissions/PIN.'));
         } else if (!silent) {
-          toast('☁️ ' + lastSyncStatus);
+          toast('🔒 ' + lastSyncStatus);
         }
         renderModalIfOpen();
         return true;
       }
     } catch (e) {
-      if (!silent) toast(t('Không tải được danh sách User từ Sheets: ', 'Failed to pull Users: ') + e.message);
+      if (!silent) toast(t('Không tải được kho User: ', 'Failed to load User Vault: ') + e.message);
     }
     return false;
   }
 
-  async function pushUsers(deletedUsernames) {
+  async function pushUsers(deletedUsernames, authOverride) {
     const cfg = getSheetsCfg();
     if (!cfg.url) {
-      toast(t('Đã lưu cục bộ (chưa cấu hình URL Google Sheets).', 'Saved locally (Google Sheets URL not set).'));
+      toast(t('Đã lưu cục bộ trên máy (chưa cấu hình URL máy chủ).', 'Saved locally (server URL not configured).'));
       return false;
     }
+    const cur = getCurrentUser();
+    const authPayload = authOverride || { username: cur.username, pinHash: cur.pinHash };
     try {
       const resp = await fetch(cfg.url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           key: cfg.key,
+          auth: authPayload,
           users: users,
           deletedUsers: Array.isArray(deletedUsernames) ? deletedUsernames : []
         })
       });
       const data = await resp.json();
       if (data && data.ok) {
-        lastSyncStatus = t('Đã đồng bộ ' + users.length + ' tài khoản lên Google Sheets', 'Synced ' + users.length + ' users to Google Sheets');
-        toast('☁️ ' + lastSyncStatus);
+        lastSyncStatus = t('Đã lưu vào Kho ẩn bảo mật (' + users.length + ' User)', 'Saved to Hidden Vault (' + users.length + ' users)');
+        toast('🔒 ' + lastSyncStatus);
         return true;
       }
-      toast(t('Lỗi đồng bộ Sheets: ', 'Sheets sync error: ') + (data && data.error || 'Unknown'));
+      toast('⚠️ ' + (data && data.error || t('Máy chủ từ chối cập nhật.', 'Server rejected update.')));
     } catch (e) {
-      toast(t('Đã lưu trên máy, lỗi mạng khi đồng bộ Sheets: ', 'Saved locally; network error syncing Sheets: ') + e.message);
+      toast(t('Đã lưu trên máy, lỗi mạng khi đồng bộ: ', 'Saved locally; network error: ') + e.message);
     }
     return false;
+  }
+
+  async function pushSelfPinChange(oldAuth, newPinHash) {
+    const cfg = getSheetsCfg();
+    if (!cfg.url) return true;
+    try {
+      const resp = await fetch(cfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          key: cfg.key,
+          action: 'self_change_pin',
+          auth: oldAuth,
+          newPinHash: newPinHash
+        })
+      });
+      const data = await resp.json();
+      if (data && data.ok) return true;
+      toast('⚠️ ' + (data && data.error || 'Error'));
+      return false;
+    } catch (e) {
+      toast(t('Lỗi mạng khi đồng bộ PIN mới: ', 'Network error syncing new PIN: ') + e.message);
+      return false;
+    }
   }
 
   function verifyPin(userObj, inputPin) {
@@ -697,7 +756,7 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     editingUser = null;
     modalTab = 'account';
     applyUi();
-    toast(t('Đã đăng xuất về chế độ Ca trực mặc định.', 'Signed out to default Shift Guest mode.'));
+    toast(t('Đã đăng xuất về chế độ Người xem (Chỉ 3D).', 'Signed out to Guest Viewer (3D Only).'));
   }
 
   function ensureModal() {
@@ -718,7 +777,6 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     editingUser = null;
     ensureModal().classList.add('on');
     renderModal();
-    // Refresh from Sheets silently in background when modal opens
     pullUsers(true);
   }
 
@@ -737,7 +795,7 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     const m = ensureModal();
     const cur = getCurrentUser();
     const adm = isAdmin();
-    const preset = ROLE_PRESETS[cur.role] || ROLE_PRESETS.operator;
+    const preset = ROLE_PRESETS[cur.role] || ROLE_PRESETS.viewer;
 
     let bodyHtml = '';
     let footHtml = '';
@@ -747,11 +805,11 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         bodyHtml = renderUserEditor(editingUser);
         footHtml =
           '<button type="button" class="tvc-rbac-btn" id="tvc-ed-back">← ' + t('Quay lại', 'Back') + '</button>' +
-          '<button type="button" class="tvc-rbac-btn ok" id="tvc-ed-save">💾 ' + t('Lưu & Đồng bộ Sheets', 'Save & Sync Sheets') + '</button>';
+          '<button type="button" class="tvc-rbac-btn ok" id="tvc-ed-save">💾 ' + t('Lưu & Đồng bộ Kho ẩn', 'Save & Sync Vault') + '</button>';
       } else {
         bodyHtml = renderAdminList(cur);
         footHtml =
-          '<button type="button" class="tvc-rbac-btn" id="tvc-sync-pull">🔄 ' + t('Tải lại từ Sheets', 'Reload Sheets') + '</button>' +
+          '<button type="button" class="tvc-rbac-btn" id="tvc-sync-pull">🔄 ' + t('Tải lại Kho ẩn', 'Reload Vault') + '</button>' +
           '<button type="button" class="tvc-rbac-btn" id="tvc-rbac-close">' + t('Đóng', 'Close') + '</button>';
       }
     } else {
@@ -763,8 +821,8 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       '<div class="tvc-rbac-sheet">' +
         '<div class="tvc-rbac-hdr">' +
           '<div class="tvc-rbac-hdr-title">' +
-            '<b>🛡️ ' + t('Phân Quyền & Tài Khoản TVC', 'TVC Account & RBAC Permissions') + '</b>' +
-            '<small>' + esc(cur.fullName) + ' • ' + esc(t(preset.vi, preset.en)) + (lastSyncStatus ? (' • ☁️') : '') + '</small>' +
+            '<b>🛡️ ' + t('Phân Quyền & Tài Khoản TVC', 'TVC Account & RBAC Control') + '</b>' +
+            '<small>' + esc(cur.fullName) + ' • ' + esc(t(preset.vi, preset.en)) + ' • 🔒 Hidden Vault</small>' +
           '</div>' +
           '<button type="button" class="tvc-rbac-x" id="tvc-rbac-x" aria-label="Close">✕</button>' +
         '</div>' +
@@ -780,6 +838,11 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   }
 
   function renderAccountTab(cur, preset) {
+    const pageChips = PAGE_DEFS.map(function (p) {
+      const ok = canPage(p.key);
+      return '<span class="tvc-perm-chip ' + (ok ? 'pg' : 'no') + '">' + (ok ? p.icon + ' ' : '🔒 ') + esc(t(p.vi, p.en).split(' (')[0]) + '</span>';
+    }).join('');
+
     const permChips = PERM_DEFS.map(function (d) {
       const ok = can(d.key);
       return '<span class="tvc-perm-chip ' + (ok ? 'yes' : 'no') + '">' + (ok ? '✓ ' : '🔒 ') + esc(t(d.vi, d.en)) + '</span>';
@@ -787,20 +850,21 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 
     const activeUsers = users.filter(function (u) { return u.active; });
     const quickChips = activeUsers.map(function (u) {
-      const pr = ROLE_PRESETS[u.role] || ROLE_PRESETS.operator;
+      const pr = ROLE_PRESETS[u.role] || ROLE_PRESETS.viewer;
       return '<button type="button" class="tvc-qu-chip" data-pick-user="' + esc(u.username) + '">' + pr.icon + ' ' + esc(u.fullName) + ' (@' + esc(u.username) + ')</button>';
     }).join('');
 
     let out = '';
-    // Current user summary card
     out +=
       '<div class="tvc-rbac-card">' +
         '<div class="tvc-rbac-row">' +
           '<div><div style="font-size:15px;font-weight:800;color:#fff;">' + preset.icon + ' ' + esc(cur.fullName) + '</div>' +
-          '<div style="font-size:12px;color:#94a3b8;">@' + esc(cur.username) + (cur.isGuest ? (' • ' + t('Chưa đăng nhập riêng', 'Default guest')) : '') + '</div></div>' +
+          '<div style="font-size:12px;color:#94a3b8;">@' + esc(cur.username) + (cur.isGuest ? (' • ' + t('Chỉ xem 3D mặc định', 'Default 3D-only guest')) : '') + '</div></div>' +
           '<span class="tvc-rbac-badge ' + preset.badge + '">' + esc(t(preset.vi, preset.en)) + '</span>' +
         '</div>' +
-        '<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">' + t('Quyền đang áp dụng trên điện thoại này:', 'Active permissions on this device:') + '</div>' +
+        '<div style="font-size:11.5px;color:#7dd3fc;font-weight:700;margin-top:2px;">📱 ' + t('Trang được mở:', 'Allowed Pages:') + '</div>' +
+        '<div class="tvc-perm-chips">' + pageChips + '</div>' +
+        '<div style="font-size:11.5px;color:#86efac;font-weight:700;margin-top:4px;">🔧 ' + t('Quyền thao tác:', 'Action Permissions:') + '</div>' +
         '<div class="tvc-perm-chips">' + permChips + '</div>' +
         (!cur.isGuest
           ? '<div class="tvc-rbac-row" style="margin-top:6px;">' +
@@ -816,11 +880,10 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
           : '') +
       '</div>';
 
-    // Login / switch user card
     out +=
       '<div class="tvc-rbac-card">' +
         '<div style="font-size:14px;font-weight:800;color:#fff;">🔑 ' + t('Đăng nhập / Đổi tài khoản', 'Sign In / Switch Account') + '</div>' +
-        '<div style="font-size:12px;color:#94a3b8;">' + t('Chọn nhanh tài khoản bên dưới hoặc nhập tên tài khoản & mã PIN. Admin mặc định: <b>admin</b> / PIN <b>8888</b>.', 'Pick an account below or enter username & PIN. Default Admin: <b>admin</b> / PIN <b>8888</b>.') + '</div>' +
+        '<div style="font-size:12px;color:#94a3b8;">' + t('Chọn nhanh tài khoản bên dưới hoặc nhập Username & PIN. Admin mặc định: <b>admin</b> / PIN <b>8888</b>.', 'Pick an account below or enter Username & PIN. Default Admin: <b>admin</b> / PIN <b>8888</b>.') + '</div>' +
         '<div class="tvc-quick-users">' + quickChips + '</div>' +
         '<label class="tvc-rbac-lbl">' + t('Tài khoản (Username)', 'Username') +
           '<input id="tvc-login-user" class="tvc-rbac-input" type="text" autocomplete="username" autocapitalize="none" value="' + esc(cur.isGuest ? 'admin' : '') + '" placeholder="admin, quoc, ca1...">' +
@@ -843,38 +906,40 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     });
 
     let out =
+      '<div class="tvc-b-vault">🔒 ' + t('Kho User lưu ẩn hoàn toàn trong máy chủ bảo mật (không hiện tab Users trên Google Sheets, không lộ lên GitHub). Chỉ Admin mới có quyền chỉnh sửa.', 'Users are stored in the hidden Apps Script Vault (invisible in Sheets & GitHub). Server-verified Admin only.') + '</div>' +
       '<div class="tvc-rbac-row">' +
         '<button type="button" class="tvc-rbac-btn ok" id="tvc-add-user-btn" style="flex:1;">➕ ' + t('Thêm User mới', 'Add New User') + '</button>' +
-        '<button type="button" class="tvc-rbac-btn pri" id="tvc-push-all-btn">☁️ ' + t('Đẩy lên Sheets', 'Sync to Sheets') + '</button>' +
+        '<button type="button" class="tvc-rbac-btn pri" id="tvc-push-all-btn">☁️ ' + t('Đồng bộ ngay', 'Sync Vault') + '</button>' +
       '</div>' +
-      '<input id="tvc-adm-search" class="tvc-rbac-input" type="search" value="' + esc(adminSearch) + '" placeholder="🔍 ' + t('Tìm theo tên, @username, vai trò...', 'Search name, @username, role...') + '">' +
-      '<div style="font-size:11.5px;color:#94a3b8;">' + t('Mọi thay đổi được đồng bộ 2 chiều với tab <b>Users</b> trên Google Sheets — điện thoại các kỹ sư tự cập nhật ngay.', 'All changes sync 2-way with Google Sheets <b>Users</b> tab — all engineer phones update automatically.') + '</div>';
+      '<input id="tvc-adm-search" class="tvc-rbac-input" type="search" value="' + esc(adminSearch) + '" placeholder="🔍 ' + t('Tìm theo tên, @username, vai trò...', 'Search name, @username, role...') + '">';
 
     filtered.forEach(function (u) {
-      const pr = ROLE_PRESETS[u.role] || ROLE_PRESETS.operator;
-      const enabledCount = PERM_DEFS.filter(function (d) { return u.role === 'admin' || (u.perms && u.perms[d.key]); }).length;
+      const pr = ROLE_PRESETS[u.role] || ROLE_PRESETS.viewer;
+      const pageCount = PAGE_DEFS.filter(function (p) { return u.role === 'admin' || (u.pages && u.pages[p.key]); }).length;
+      const permCount = PERM_DEFS.filter(function (d) { return u.role === 'admin' || (u.perms && u.perms[d.key]); }).length;
       const isMe = u.username === cur.username;
       const isRootAdmin = u.username === 'admin';
 
-      const miniPerms = PERM_DEFS.filter(function (d) { return u.role === 'admin' || (u.perms && u.perms[d.key]); })
-        .map(function (d) { return '<span class="tvc-perm-chip yes">' + d.icon + ' ' + esc(t(d.vi, d.en).split(' ')[0]) + '</span>'; })
-        .join('');
+      const miniPages = PAGE_DEFS.filter(function (p) { return u.role === 'admin' || (u.pages && u.pages[p.key]); })
+        .slice(0, 6)
+        .map(function (p) { return '<span class="tvc-perm-chip pg">' + p.icon + ' ' + esc(t(p.vi, p.en).split(' ')[0]) + '</span>'; })
+        .join('') + (pageCount > 6 ? '<span class="tvc-perm-chip pg">+' + (pageCount - 6) + '</span>' : '');
 
       out +=
         '<div class="tvc-user-card ' + (isMe ? 'is-me ' : '') + (!u.active ? 'is-locked' : '') + '">' +
           '<div class="tvc-rbac-row">' +
             '<div style="min-width:0;">' +
               '<div style="font-size:14px;font-weight:800;color:#fff;">' + pr.icon + ' ' + esc(u.fullName) + (isMe ? ' <span style="font-size:11px;color:#38bdf8;">(' + t('Bạn', 'You') + ')</span>' : '') + '</div>' +
-              '<div style="font-size:12px;color:#94a3b8;">@' + esc(u.username) + ' • ' + enabledCount + '/' + PERM_DEFS.length + ' ' + t('quyền', 'perms') + '</div>' +
+              '<div style="font-size:12px;color:#94a3b8;">@' + esc(u.username) + ' • ' + pageCount + '/' + PAGE_DEFS.length + ' ' + t('trang', 'pages') + ' • ' + permCount + '/' + PERM_DEFS.length + ' ' + t('quyền', 'actions') + '</div>' +
             '</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
               '<span class="tvc-rbac-badge ' + pr.badge + '">' + esc(t(pr.vi, pr.en)) + '</span>' +
               (!u.active ? '<span class="tvc-rbac-badge tvc-b-locked">🔒 ' + t('Đã khóa', 'Locked') + '</span>' : '') +
             '</div>' +
           '</div>' +
-          '<div class="tvc-perm-chips">' + (miniPerms || '<span class="tvc-perm-chip no">' + t('Không có quyền ghi', 'Read-only') + '</span>') + '</div>' +
+          '<div class="tvc-perm-chips">' + miniPages + '</div>' +
           '<div class="tvc-rbac-row" style="margin-top:2px;">' +
-            '<button type="button" class="tvc-rbac-btn sm pri" data-edit-user="' + esc(u.username) + '" style="flex:1;">⚙️ ' + t('Sửa & Cài quyền', 'Edit & Permissions') + '</button>' +
+            '<button type="button" class="tvc-rbac-btn sm pri" data-edit-user="' + esc(u.username) + '" style="flex:1;">⚙️ ' + t('Cài Trang & Quyền', 'Pages & Permissions') + '</button>' +
             (!isRootAdmin ? '<button type="button" class="tvc-rbac-btn sm warn" data-toggle-lock="' + esc(u.username) + '">' + (u.active ? ('🔒 ' + t('Khóa', 'Lock')) : ('🔓 ' + t('Mở', 'Unlock'))) + '</button>' : '') +
             (!isRootAdmin ? '<button type="button" class="tvc-rbac-btn sm del" data-del-user="' + esc(u.username) + '">🗑</button>' : '') +
           '</div>' +
@@ -894,6 +959,15 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     const presetBtns = Object.keys(ROLE_PRESETS).map(function (rk) {
       const p = ROLE_PRESETS[rk];
       return '<button type="button" class="tvc-preset-btn ' + (d.role === rk ? 'on' : '') + '" data-preset="' + rk + '">' + p.icon + ' ' + esc(t(p.vi, p.en)) + '</button>';
+    }).join('');
+
+    const pageRows = PAGE_DEFS.map(function (p) {
+      const checked = !!(d.pages && d.pages[p.key]);
+      const disabledAttr = isRoot ? ' disabled' : '';
+      return '<label class="tvc-perm-item">' +
+        '<span>' + p.icon + ' <b>' + esc(t(p.vi, p.en)) + '</b></span>' +
+        '<span class="tvc-sw blue"><input type="checkbox" data-page="' + p.key + '"' + (checked ? ' checked' : '') + disabledAttr + '><i></i></span>' +
+      '</label>';
     }).join('');
 
     const permRows = PERM_DEFS.map(function (p) {
@@ -919,15 +993,24 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         '</label>' +
         (!isRoot
           ? '<label class="tvc-perm-item" style="margin-top:2px;">' +
-              '<span>🟢 <b>' + t('Trạng thái hoạt động', 'Account Active') + '</b><small>' + t('Tắt để khóa quyền đăng nhập của user này ngay lập tức', 'Turn off to immediately lock this account') + '</small></span>' +
+              '<span>🟢 <b>' + t('Trạng thái hoạt động', 'Account Active') + '</b><small>' + t('Tắt để khóa tài khoản này ngay trên mọi điện thoại', 'Turn off to immediately lock this account on all phones') + '</small></span>' +
               '<span class="tvc-sw"><input type="checkbox" id="tvc-ed-active"' + (d.active ? ' checked' : '') + '><i></i></span>' +
             '</label>'
           : '') +
       '</div>' +
       '<div class="tvc-rbac-card">' +
-        '<div style="font-size:13px;font-weight:800;color:#fff;">⚡ ' + t('Chọn nhanh mẫu vai trò (rồi tùy chỉnh từng quyền bên dưới)', 'Quick Role Preset (customize switches below)') + '</div>' +
+        '<div style="font-size:13px;font-weight:800;color:#fff;">⚡ ' + t('Chọn nhanh mẫu vai trò (rồi bật/tắt chi tiết bên dưới)', 'Quick Role Preset (customize switches below)') + '</div>' +
         '<div class="tvc-presets">' + presetBtns + '</div>' +
-        '<div style="font-size:12px;color:#94a3b8;margin-top:4px;">' + t('Bật / Tắt chi tiết từng quyền cho tài khoản này:', 'Toggle individual permissions for this user:') + '</div>' +
+      '</div>' +
+      '<div class="tvc-rbac-card">' +
+        '<div class="tvc-rbac-row">' +
+          '<div style="font-size:13px;font-weight:800;color:#7dd3fc;">📱 ' + t('1. Trang được phép xem (12 trang)', '1. Allowed Pages (12 pages)') + '</div>' +
+          (!isRoot ? '<div style="display:flex;gap:5px;"><button type="button" class="tvc-rbac-btn sm" id="tvc-pg-all">' + t('Mở hết', 'All') + '</button><button type="button" class="tvc-rbac-btn sm" id="tvc-pg-3d">' + t('Chỉ 3D', '3D Only') + '</button></div>' : '') +
+        '</div>' +
+        '<div class="tvc-perm-grid">' + pageRows + '</div>' +
+      '</div>' +
+      '<div class="tvc-rbac-card">' +
+        '<div style="font-size:13px;font-weight:800;color:#86efac;">🔧 ' + t('2. Quyền thao tác & Chỉnh sửa (10 quyền)', '2. Action & Edit Permissions (10 actions)') + '</div>' +
         '<div class="tvc-perm-grid">' + permRows + '</div>' +
         '<div class="tvc-rbac-err" id="tvc-ed-err"></div>' +
       '</div>'
@@ -948,7 +1031,6 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       };
     });
 
-    // Account tab bindings
     m.querySelectorAll('[data-pick-user]').forEach(function (b) {
       b.onclick = function () {
         const uInp = m.querySelector('#tvc-login-user');
@@ -993,19 +1075,23 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         const val = (m.querySelector('#tvc-my-new-pin').value || '').trim();
         if (val.length < 4) { toast(t('Mã PIN mới cần tối thiểu 4 ký tự.', 'New PIN must be at least 4 chars.')); return; }
         const cur = getCurrentUser();
-        const idx = users.findIndex(function (u) { return u.username === cur.username; });
-        if (idx >= 0) {
-          users[idx].pinHash = hashPin(val);
-          saveUsersLocal(users);
-          try { localStorage.setItem(LS_SESSION, JSON.stringify({ username: users[idx].username, pinHash: users[idx].pinHash, at: Date.now() })); } catch (e) {}
-          await pushUsers([]);
-          toast('🔑 ' + t('Đã đổi mã PIN thành công!', 'PIN changed successfully!'));
-          renderModal();
+        const oldAuth = { username: cur.username, pinHash: cur.pinHash };
+        const newHash = hashPin(val);
+        myPinSave.disabled = true;
+        const ok = await pushSelfPinChange(oldAuth, newHash);
+        if (ok) {
+          const idx = users.findIndex(function (u) { return u.username === cur.username; });
+          if (idx >= 0) {
+            users[idx].pinHash = newHash;
+            saveUsersLocal(users);
+            try { localStorage.setItem(LS_SESSION, JSON.stringify({ username: users[idx].username, pinHash: newHash, at: Date.now() })); } catch (e) {}
+          }
+          toast('🔑 ' + t('Đã đổi mã PIN thành công & đồng bộ Kho ẩn!', 'PIN updated & synced to Hidden Vault!'));
         }
+        renderModal();
       };
     }
 
-    // Admin list bindings
     const searchEl = m.querySelector('#tvc-adm-search');
     if (searchEl) {
       searchEl.oninput = function () {
@@ -1028,7 +1114,8 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
             fullName: '',
             role: 'operator',
             active: true,
-            perms: Object.assign({}, ROLE_PRESETS.operator.perms)
+            perms: Object.assign({}, ROLE_PRESETS.operator.perms),
+            pages: Object.assign({}, ROLE_PRESETS.operator.pages)
           }
         };
         renderModal();
@@ -1091,7 +1178,6 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       };
     });
 
-    // Editor bindings
     const backBtn = m.querySelector('#tvc-ed-back');
     if (backBtn) backBtn.onclick = function () { editingUser = null; renderModal(); };
 
@@ -1105,10 +1191,30 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       if (nEl) editingUser.data.fullName = nEl.value;
       if (pEl) editingUser.newPin = pEl.value;
       if (aEl) editingUser.data.active = !!aEl.checked;
+      m.querySelectorAll('[data-page]').forEach(function (cb) {
+        editingUser.data.pages[cb.getAttribute('data-page')] = !!cb.checked;
+      });
       m.querySelectorAll('[data-perm]').forEach(function (cb) {
         editingUser.data.perms[cb.getAttribute('data-perm')] = !!cb.checked;
       });
     };
+
+    const pgAllBtn = m.querySelector('#tvc-pg-all');
+    if (pgAllBtn) {
+      pgAllBtn.onclick = function () {
+        syncEditorDraft();
+        editingUser.data.pages = Object.assign({}, ALL_PAGES);
+        renderModal();
+      };
+    }
+    const pg3dBtn = m.querySelector('#tvc-pg-3d');
+    if (pg3dBtn) {
+      pg3dBtn.onclick = function () {
+        syncEditorDraft();
+        editingUser.data.pages = Object.assign({}, ROLE_PRESETS.viewer.pages);
+        renderModal();
+      };
+    }
 
     m.querySelectorAll('[data-preset]').forEach(function (b) {
       b.onclick = function () {
@@ -1117,9 +1223,11 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         if (!ROLE_PRESETS[rk]) return;
         editingUser.data.role = rk;
         editingUser.data.perms = Object.assign({}, ROLE_PRESETS[rk].perms);
+        editingUser.data.pages = Object.assign({}, ROLE_PRESETS[rk].pages);
         if (!editingUser.isNew && editingUser.data.username === 'admin') {
           editingUser.data.role = 'admin';
           editingUser.data.perms = Object.assign({}, ROLE_PRESETS.admin.perms);
+          editingUser.data.pages = Object.assign({}, ROLE_PRESETS.admin.pages);
         }
         renderModal();
       };
@@ -1156,6 +1264,10 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
           return;
         }
 
+        // Capture current Admin auth BEFORE updating admin's own PIN so server verifies old PIN first!
+        const curBefore = getCurrentUser();
+        const adminAuthBefore = { username: curBefore.username, pinHash: curBefore.pinHash };
+
         const existing = users.find(function (u) { return u.username === uname; });
         const pinHash = rawPin ? hashPin(rawPin) : (existing ? existing.pinHash : hashPin('1234'));
         const finalObj = normalizeUser({
@@ -1164,7 +1276,8 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
           role: editingUser.data.role,
           pinHash: pinHash,
           active: uname === 'admin' ? true : editingUser.data.active,
-          perms: editingUser.data.perms
+          perms: editingUser.data.perms,
+          pages: editingUser.data.pages
         });
 
         const idx = users.findIndex(function (u) { return u.username === uname; });
@@ -1172,14 +1285,12 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         else users.push(finalObj);
 
         saveUsersLocal(users);
-        // Keep current admin session valid if admin changed their own PIN
-        const cur = getCurrentUser();
-        if (cur && cur.username === finalObj.username) {
-          try { localStorage.setItem(LS_SESSION, JSON.stringify({ username: finalObj.username, pinHash: finalObj.pinHash, at: Date.now() })); } catch (e) {}
-        }
 
         saveBtn.disabled = true;
-        await pushUsers([]);
+        const ok = await pushUsers([], adminAuthBefore);
+        if (ok && curBefore && curBefore.username === finalObj.username) {
+          try { localStorage.setItem(LS_SESSION, JSON.stringify({ username: finalObj.username, pinHash: finalObj.pinHash, at: Date.now() })); } catch (e) {}
+        }
         editingUser = null;
         applyUi();
         renderModal();
@@ -1187,9 +1298,9 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     }
   }
 
-  // Expose public API
   window.tvcRbac = {
     can: can,
+    canPage: canPage,
     isAdmin: isAdmin,
     checkFn: checkFn,
     canPush: canPush,
@@ -1206,7 +1317,6 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   function boot() {
     installExtraGuards();
     applyUi();
-    // Re-bind chip after PRO 143 boot finishes and on language changes
     setTimeout(function () { installExtraGuards(); applyUi(); }, 500);
     setTimeout(function () { installExtraGuards(); applyUi(); pullUsers(true); }, 1800);
     window.addEventListener('tfg:langchange', function () { applyUi(); renderModalIfOpen(); });
@@ -1242,4 +1352,4 @@ for (let i = 0; i < scriptMatches.length; i++) {
 }
 
 fs.writeFileSync(targetPath, html, 'utf8');
-console.log(`[RBAC] Patched ${targetPath} successfully! Verified ${checked}/${scriptMatches.length} <script> blocks cleanly.`);
+console.log(`[RBAC v2] Patched ${targetPath} successfully! Verified ${checked}/${scriptMatches.length} <script> blocks cleanly.`);
