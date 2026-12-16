@@ -86,6 +86,14 @@ const p143Replacements = [
   [
     "function renderRoleChip() {",
     "function renderRoleChip() { if (window.tvcRbac && document.getElementById('p143-role-chip')) { window.tvcRbac.applyUi(); return; }"
+  ],
+  [
+    "function syncRoleChipP146() {",
+    "function syncRoleChipP146() { if (window.tvcRbac && document.getElementById('p143-role-chip')) { window.tvcRbac.applyUi(); return; }"
+  ],
+  [
+    "function openAdminRbacModal() {",
+    "function openAdminRbacModal() { if (window.tvcRbac) { window.tvcRbac.openModal(); return; }"
   ]
 ];
 
@@ -502,6 +510,35 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     return can('perm_sheets') || can('perm_admin');
   }
 
+  let syncingP146 = false;
+  function syncToPro146Pages(u) {
+    if (syncingP146 || !window.p146Rbac || typeof window.p146Rbac.setPerms !== 'function') return;
+    syncingP146 = true;
+    try {
+      const adm = isAdmin();
+      const isEng = u.role === 'engineer';
+      const isOp = u.role === 'operator';
+      const dtCanWrite = can('perm_dt_add') || can('perm_dt_edit') || can('perm_dt_del');
+      const mapped = {
+        '3d': true,
+        'elookup': adm || isEng || isOp || can('perm_ops') || can('perm_machine') || can('perm_dt_add'),
+        'downtime': adm || isEng || isOp || dtCanWrite,
+        'downtimeEdit': adm || can('perm_dt_add') || can('perm_dt_edit'),
+        'elec_eng': adm || isEng || can('perm_ops') || can('perm_machine'),
+        'cabinets': adm || isEng || can('perm_ops') || can('perm_machine'),
+        '2d': adm || isEng || can('perm_ops'),
+        'flowchart': adm || isEng || isOp || can('perm_ops'),
+        'network': adm || isEng || can('perm_ops') || can('perm_sheets'),
+        'spare': adm || isEng || can('perm_spare'),
+        'register': adm || isEng || can('perm_machine'),
+        'audit': adm || isEng || can('perm_audit'),
+        'ai': adm || can('perm_ai')
+      };
+      window.p146Rbac.setPerms(mapped);
+    } catch (e) {}
+    syncingP146 = false;
+  }
+
   function applyUi() {
     const u = getCurrentUser();
     const adm = isAdmin();
@@ -517,6 +554,8 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     document.body.classList.toggle('tvc-no-dt-edit', !can('perm_dt_edit'));
     document.body.classList.toggle('tvc-no-dt-del', !can('perm_dt_del'));
     document.body.classList.toggle('tvc-no-ai', !can('perm_ai'));
+
+    syncToPro146Pages(u);
 
     // Update topbar / footer role chip
     const chip = document.getElementById('p143-role-chip');

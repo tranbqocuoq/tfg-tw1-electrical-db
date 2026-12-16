@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 11,
-  "apkVersionName": "1.45.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.45.0/ThaiVietEquipment-v1.45.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.45.0 (Phân quyền đa User cho Admin trên điện thoại) — Admin đăng nhập (admin / PIN 8888) có thể thêm/sửa/khóa/xóa từng tài khoản User, bật/tắt chi tiết 10 quyền cho từng người (Downtime, Spare, MDB/3D, Sổ máy, Audit, AI, Sheets, Admin) + đồng bộ 2 chiều tab Users trên Google Sheets.",
-  "htmlVersion": 145,
-  "htmlLabel": "PRO 145 (Mobile Admin RBAC + Multi-User)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.45.0/TFG_TW1_TW2_PRO145_RBAC_ADMIN.html",
-  "htmlNotes": "Nâng cấp Phân quyền đa tài khoản trên điện thoại: Admin thêm/sửa/khóa/xóa User & cài chi tiết 10 quyền riêng cho từng User, hỗ trợ đồng bộ 2 chiều Google Sheets tab Users."
+  "apkVersionCode": 12,
+  "apkVersionName": "1.46.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.46.0/ThaiVietEquipment-v1.46.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.46.0 (PRO 146: Lò hơi Apolytech 20T/h CN7 + Phân quyền đa User trên điện thoại + AI v2 + Song ngữ VI/EN) — Tích hợp đầy đủ P&ID #17 Lò hơi 20T/h, mô hình 3D CN7 22 cụm, ma trận 11 van, 23 tải MCC-BOL & cảnh báo quá tải MSB-05 F-2, cùng Phân quyền đa User đồng bộ 2 chiều Google Sheets v9.",
+  "htmlVersion": 146,
+  "htmlLabel": "PRO 146 (Boiler 20T/h + Admin RBAC + AI v2)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.46.0/TFG_TW1_TW2_PRO146_BOILER_RBAC_FULL.html",
+  "htmlNotes": "PRO 146 mới nhất từ Gemini/NotebookLM: Lò hơi Apolytech 20T/h (P&ID #17, 3D CN7, 11 van, 23 tải MCC-BOL) + Phân quyền đa tài khoản Admin trên điện thoại đồng bộ 2 chiều Google Sheets tab Users + Downtime 17 cột TVC + AI Copilot v2 + VI/EN."
 }
