@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 6,
-  "apkVersionName": "1.30.4",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.30.4/ThaiVietEquipment-v1.30.4.apk",
-  "apkNotes": "Thai Viet Equipment v1.30.4 — Nâng cấp tab Downtime trong App chuẩn 17 cột song ngữ TVC Engineering Shift Incident Log (5 nhóm màu), tự động đồng bộ 2 chiều với Google Sheets v5 ngay khi mở app và khi lưu sự cố.",
-  "htmlVersion": 130,
-  "htmlLabel": "PRO 130 (TVC 17-Col Downtime)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.30.4/pro130_tvc17.html",
-  "htmlNotes": "PRO 130 tích hợp bảng Nhật ký sự cố kỹ thuật theo ca 17 cột song ngữ đồng bộ Google Sheets v5."
+  "apkVersionCode": 7,
+  "apkVersionName": "1.40.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.40.0/ThaiVietEquipment-v1.40.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.40.0 (PRO 140 Siemens/ABB UI) — Nâng cấp toàn diện giao diện Siemens/ABB, toàn nhà máy TW1+TW2 0/186 va chạm, Ultra Detail 120Hz/MSAA 4x, tích hợp tab Downtime 17 cột song ngữ TVC tự động đồng bộ 2 chiều Google Sheets v5.",
+  "htmlVersion": 140,
+  "htmlLabel": "PRO 140 (Siemens/ABB UI)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.40.0/TFG_TW1_TW2_PRO140_SIEMENS_ABB_UI.html",
+  "htmlNotes": "PRO 140 — Giao diện Siemens/ABB, TW1+TW2 0 va chạm, tích hợp Downtime 17 cột TVC & Google Sheets Auto-Sync."
 }
