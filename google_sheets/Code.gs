@@ -127,7 +127,7 @@ function buildDowntimeChrome(sheet) {
   sheet.setRowHeight(4, 30);
   sheet.setRowHeight(5, 42);
   sheet.setFrozenRows(DT_HEADER_ROW);
-  sheet.setFrozenColumns(2);
+  sheet.setFrozenColumns(0);
 
   // Set crisp column widths matching the screenshot proportions
   const widths = [100, 115, 110, 155, 155, 155, 290, 95, 105, 95, 100, 100, 145, 100, 260, 220, 140, 130];
