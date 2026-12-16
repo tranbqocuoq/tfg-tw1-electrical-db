@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 10,
-  "apkVersionName": "1.44.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.44.0/ThaiVietEquipment-v1.44.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.44.0 (PRO 144 + Smart AI v2 + Song ngữ VI/EN) — Đồng bộ bản PRO 144 mới nhất từ Gemini, nâng cấp AI RAG 6 nguồn dữ liệu thật + nhớ hội thoại + chọn model Hydrogen/Neon + gọi thẳng Gemini API Key siêu nhanh, và nút chuyển 2 ngôn ngữ 🇻🇳 Tiếng Việt / 🇬🇧 English.",
-  "htmlVersion": 144,
-  "htmlLabel": "PRO 144 (Smart AI v2 + VI/EN)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.44.0/TFG_TW1_TW2_PRO144_AI_BILINGUAL.html",
-  "htmlNotes": "PRO 144 + Smart AI Copilot v2 (RAG 6 nguồn, đa lượt, Hydrogen/Neon) + Chuyển đổi 2 ngôn ngữ VI/EN + Downtime 17 cột dd/MM/yyyy."
+  "apkVersionCode": 11,
+  "apkVersionName": "1.45.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.45.0/ThaiVietEquipment-v1.45.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.45.0 (Phân quyền đa User cho Admin trên điện thoại) — Admin đăng nhập (admin / PIN 8888) có thể thêm/sửa/khóa/xóa từng tài khoản User, bật/tắt chi tiết 10 quyền cho từng người (Downtime, Spare, MDB/3D, Sổ máy, Audit, AI, Sheets, Admin) + đồng bộ 2 chiều tab Users trên Google Sheets.",
+  "htmlVersion": 145,
+  "htmlLabel": "PRO 145 (Mobile Admin RBAC + Multi-User)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.45.0/TFG_TW1_TW2_PRO145_RBAC_ADMIN.html",
+  "htmlNotes": "Nâng cấp Phân quyền đa tài khoản trên điện thoại: Admin thêm/sửa/khóa/xóa User & cài chi tiết 10 quyền riêng cho từng User, hỗ trợ đồng bộ 2 chiều Google Sheets tab Users."
 }

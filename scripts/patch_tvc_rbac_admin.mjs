@@ -1,0 +1,1206 @@
+#!/usr/bin/env node
+/**
+ * patch_tvc_rbac_admin.mjs
+ * Upgrades Thai Viet Equipment (PRO 144+) with a full Mobile-First Multi-User RBAC system:
+ *  - Admin can add / edit / lock / delete individual user accounts directly on the phone
+ *  - Granular 10-permission toggle switches per user + 4 quick role presets (Admin / Engineer / Operator / Viewer)
+ *  - Real-time 2-way sync with Google Sheets `Users` tab (Code.gs v9)
+ *  - Bilingual VI / EN UI that integrates cleanly with PRO 143 & PRO 144 i18n
+ *  - Syntax-verified via Node vm.Script on every <script> block
+ */
+
+import fs from 'fs';
+import vm from 'vm';
+
+const targetPath = process.argv[2];
+if (!targetPath) {
+  console.error('Usage: node patch_tvc_rbac_admin.mjs <path-to-pro-html>');
+  process.exit(1);
+}
+
+let html = fs.readFileSync(targetPath, 'utf8');
+
+// 1. Remove any previous injection of this patch (idempotent)
+html = html.replace(/<!-- TVC_RBAC_ADMIN_V1_START -->[\s\S]*?<!-- TVC_RBAC_ADMIN_V1_END -->\s*/g, '');
+
+// 2. Cleanly neutralize PRO 143's rigid blanket CSS `.p143-role-user` so granular per-permission body classes control visibility
+const oldCssMarker = '/* 3. Phân quyền User: ẩn/khóa mọi thao tác chỉnh sửa ngoài trang Downtime */';
+const oldCssEnd = '#p70-chip { display: none !important; }';
+if (html.includes(oldCssMarker) && html.includes(oldCssEnd)) {
+  const sIdx = html.indexOf(oldCssMarker);
+  const eIdx = html.indexOf(oldCssEnd, sIdx) + oldCssEnd.length;
+  const replacementCss = `/* 3. TVC RBAC Granular Per-User Permissions (Upgraded from PRO 143) */
+body.tvc-no-ops #btn-estop,
+body.tvc-no-ops [id^="sw-mdb"],
+body.tvc-no-ops #pro-btn-sim,
+body.tvc-no-ops .pro-lines,
+body.tvc-no-ops #p84-grp-ops,
+body.tvc-no-ops #p84-m-ops { display: none !important; }
+
+body.tvc-no-machine button[onclick*="p8EditToggle"],
+body.tvc-no-machine .p18a,
+body.tvc-no-machine #p18add,
+body.tvc-no-machine button[onclick*="p18Import"],
+body.tvc-no-machine button[onclick*="p18Reset"] { display: none !important; }
+
+body.tvc-no-spare button[onclick*="p48ResetSpareStock"],
+body.tvc-no-spare #view-spare button[onclick*="p130PushNow"] { display: none !important; }
+body.tvc-no-spare #spare-body input,
+body.tvc-no-spare #spare-body select { pointer-events: none !important; opacity: 0.65 !important; }
+
+body.tvc-no-audit #audit-body input[type="checkbox"],
+body.tvc-no-audit #audit-body input[type="text"],
+body.tvc-no-audit #audit-body textarea { pointer-events: none !important; opacity: 0.65 !important; }
+
+body.tvc-no-sheets button[data-p130-badge],
+body.tvc-no-sheets button[onclick*="downloadSelfHTML"] { display: none !important; }
+
+body.tvc-no-dt-add #p48-dt-add-btn,
+body.tvc-no-dt-add button[onclick*="p48AddDowntime"] { display: none !important; }
+body.tvc-no-dt-del button[onclick*="p48DelDt"] { display: none !important; }
+body.tvc-no-dt-edit button[onclick*="p48ToggleDtStatus"] { display: none !important; }
+
+#p70-chip { display: none !important; }`;
+  html = html.slice(0, sIdx) + replacementCss + html.slice(eIdx);
+  console.log('[RBAC] Upgraded PRO 143 blanket CSS to granular per-permission classes.');
+}
+
+// 3. Hook PRO 143's internal RBAC helpers so PRO 143 delegates cleanly to window.tvcRbac
+const p143Replacements = [
+  [
+    "function isAdmin() { return currentRole === 'admin'; }",
+    "function isAdmin() { return window.tvcRbac ? window.tvcRbac.isAdmin() : (currentRole === 'admin'); }"
+  ],
+  [
+    "function guardAdminOnly(fnName, label) {\n    const orig = window[fnName];\n    if (typeof orig !== 'function' || orig.__p143Guarded) return;\n    const wrapped = function () {\n      if (!isAdmin()) { denyUser(label); return; }\n      return orig.apply(this, arguments);\n    };\n    wrapped.__p143Guarded = true;\n    window[fnName] = wrapped;\n  }",
+    "function guardAdminOnly(fnName, label) {\n    const orig = window[fnName];\n    if (typeof orig !== 'function' || orig.__p143Guarded) return;\n    const wrapped = function () {\n      if (window.tvcRbac) { if (!window.tvcRbac.checkFn(fnName, label)) return; }\n      else if (!isAdmin()) { denyUser(label); return; }\n      return orig.apply(this, arguments);\n    };\n    wrapped.__p143Guarded = true;\n    window[fnName] = wrapped;\n  }"
+  ],
+  [
+    "if (!isAdmin() && scope !== 'downtime') {",
+    "if (window.tvcRbac ? !window.tvcRbac.canPush(scope) : (!isAdmin() && scope !== 'downtime')) {"
+  ],
+  [
+    "function openAuthModal() {",
+    "function openAuthModal() { if (window.tvcRbac) { window.tvcRbac.openModal(); return; }"
+  ],
+  [
+    "function renderRoleChip() {",
+    "function renderRoleChip() { if (window.tvcRbac && document.getElementById('p143-role-chip')) { window.tvcRbac.applyUi(); return; }"
+  ]
+];
+
+let hookCount = 0;
+for (const [findStr, replStr] of p143Replacements) {
+  if (html.includes(findStr)) {
+    html = html.replace(findStr, replStr);
+    hookCount++;
+  }
+}
+console.log(`[RBAC] Hooked ${hookCount}/${p143Replacements.length} PRO 143 internal guards.`);
+
+// 4. Build the complete TVC Multi-User RBAC & Mobile Admin Panel module
+const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
+<style id="tvc-rbac-style">
+#tvc-rbac-modal {
+  position: fixed; inset: 0; z-index: 100250;
+  display: none; align-items: flex-end; justify-content: center;
+  background: rgba(7, 17, 29, 0.72); backdrop-filter: blur(4px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+#tvc-rbac-modal.on { display: flex; }
+@media (min-width: 680px) {
+  #tvc-rbac-modal { align-items: center; padding: 16px; }
+}
+.tvc-rbac-sheet {
+  width: min(560px, 100%); max-height: 92vh;
+  background: #0f1b2d; color: #e2e8f0;
+  border: 1px solid #233856; border-radius: 18px 18px 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.55);
+}
+@media (min-width: 680px) {
+  .tvc-rbac-sheet { border-radius: 16px; max-height: 88vh; }
+}
+.tvc-rbac-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 16px; background: linear-gradient(135deg, #102542 0%, #1b365d 100%);
+  border-bottom: 1px solid #27446d;
+}
+.tvc-rbac-hdr-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tvc-rbac-hdr-title b { font-size: 15px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tvc-rbac-hdr-title small { font-size: 11px; color: #93c5fd; }
+.tvc-rbac-x {
+  background: rgba(255,255,255,0.12); color: #fff; border: none;
+  width: 34px; height: 34px; border-radius: 10px; font-size: 17px;
+  cursor: pointer; flex-shrink: 0; display: grid; place-items: center;
+}
+.tvc-rbac-tabs {
+  display: flex; gap: 6px; padding: 10px 14px 0; background: #0c1626;
+  border-bottom: 1px solid #1e314d;
+}
+.tvc-rbac-tab {
+  flex: 1; padding: 10px 8px; border: none; border-bottom: 2.5px solid transparent;
+  background: transparent; color: #94a3b8; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all .15s; border-radius: 8px 8px 0 0;
+}
+.tvc-rbac-tab.on { color: #38bdf8; border-bottom-color: #38bdf8; background: rgba(56,189,248,0.08); }
+.tvc-rbac-body {
+  padding: 14px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: 12px; flex: 1;
+}
+.tvc-rbac-card {
+  background: #142338; border: 1px solid #223857; border-radius: 12px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+}
+.tvc-rbac-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tvc-rbac-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+}
+.tvc-b-admin { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+.tvc-b-engineer { background: rgba(59,130,246,0.18); color: #60a5fa; border: 1px solid rgba(59,130,246,0.45); }
+.tvc-b-operator { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid rgba(34,197,94,0.45); }
+.tvc-b-viewer { background: rgba(148,163,184,0.18); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.4); }
+.tvc-b-locked { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.45); }
+
+.tvc-rbac-input, .tvc-rbac-select {
+  width: 100%; box-sizing: border-box; min-height: 42px;
+  background: #0a1423; color: #f8fafc; border: 1px solid #2c466b;
+  border-radius: 10px; padding: 9px 12px; font-size: 14px; outline: none;
+}
+.tvc-rbac-input:focus, .tvc-rbac-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.2); }
+.tvc-rbac-lbl { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #94a3b8; font-weight: 600; }
+
+.tvc-rbac-btn {
+  min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid #2c466b;
+  background: #1a2d47; color: #e2e8f0; font-size: 13px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.tvc-rbac-btn.pri { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; }
+.tvc-rbac-btn.ok { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #4ade80; color: #fff; }
+.tvc-rbac-btn.warn { background: rgba(245,158,11,0.15); border-color: #f59e0b; color: #fbbf24; }
+.tvc-rbac-btn.del { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #f87171; }
+.tvc-rbac-btn.sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+.tvc-rbac-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.tvc-perm-grid {
+  display: grid; grid-template-columns: 1fr; gap: 8px;
+}
+@media (min-width: 520px) {
+  .tvc-perm-grid.cols2 { grid-template-columns: 1fr 1fr; }
+}
+.tvc-perm-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; background: #0d192b; border: 1px solid #203452; border-radius: 10px;
+  cursor: pointer; user-select: none;
+}
+.tvc-perm-item span { font-size: 13px; color: #e2e8f0; line-height: 1.3; }
+.tvc-perm-item small { display: block; font-size: 11px; color: #94a3b8; font-weight: 400; }
+
+/* Mobile iOS-style switch */
+.tvc-sw {
+  position: relative; width: 46px; height: 26px; flex-shrink: 0;
+}
+.tvc-sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+.tvc-sw i {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: #334155; transition: .18s; border: 1px solid #475569;
+}
+.tvc-sw i::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  transition: .18s; box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.tvc-sw input:checked + i { background: #16a34a; border-color: #4ade80; }
+.tvc-sw input:checked + i::after { transform: translateX(20px); }
+
+.tvc-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+@media (min-width: 520px) { .tvc-presets { grid-template-columns: repeat(4, 1fr); } }
+.tvc-preset-btn {
+  padding: 8px 6px; border-radius: 9px; border: 1px solid #2b4466;
+  background: #0d192b; color: #cbd5e1; font-size: 12px; font-weight: 700;
+  cursor: pointer; text-align: center;
+}
+.tvc-preset-btn.on { background: rgba(56,189,248,0.18); border-color: #38bdf8; color: #fff; }
+
+.tvc-perm-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.tvc-perm-chip {
+  font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600;
+}
+.tvc-perm-chip.yes { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+.tvc-perm-chip.no { background: rgba(100,116,139,0.14); color: #64748b; border: 1px solid rgba(100,116,139,0.25); text-decoration: line-through; }
+
+.tvc-rbac-err { color: #f87171; font-size: 12px; font-weight: 600; min-height: 16px; }
+.tvc-rbac-foot {
+  padding: 12px 14px; background: #0c1626; border-top: 1px solid #1e314d;
+  display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+}
+.tvc-user-card {
+  background: #132237; border: 1px solid #22395a; border-radius: 12px;
+  padding: 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.tvc-user-card.is-me { border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56,189,248,0.3); }
+.tvc-user-card.is-locked { opacity: 0.72; border-color: #7f1d1d; }
+.tvc-quick-users { display: flex; flex-wrap: wrap; gap: 6px; }
+.tvc-qu-chip {
+  padding: 6px 11px; border-radius: 999px; border: 1px solid #2d486e;
+  background: #0d1a2e; color: #e2e8f0; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.tvc-qu-chip.on { background: #0284c7; border-color: #38bdf8; color: #fff; }
+#p143-role-chip.is-engineer i { background: rgba(59,130,246,0.18); color: #3b82f6; border: 1px solid #3b82f6; }
+#p143-role-chip.is-operator i { background: rgba(34,197,94,0.18); color: #16a34a; border: 1px solid #16a34a; }
+#p143-role-chip.is-viewer i { background: rgba(148,163,184,0.2); color: #64748b; border: 1px solid #64748b; }
+</style>
+
+<script id="tvc-rbac-script">
+(function () {
+  'use strict';
+  if (window.__tvcRbacLoaded) return;
+  window.__tvcRbacLoaded = true;
+
+  const LS_USERS = 'tvc_rbac_users_v1';
+  const LS_SESSION = 'tvc_rbac_session_v1';
+  const LS_SHEETS = 'tfg_tw1_pro130_gsheets_v1';
+  const LS_ADMIN_HASH = 'tfg_p143_admin_pin_v1';
+
+  const PERM_DEFS = [
+    { key: 'perm_dt_add',   icon: '📝', vi: 'Ghi nhận sự cố Downtime',       en: 'Log new Downtime',          descVi: 'Thêm báo cáo sự cố mới (17 cột TVC)',    descEn: 'Create new 17-col incident logs' },
+    { key: 'perm_dt_edit',  icon: '✏️', vi: 'Sửa / Chốt trạng thái Downtime', en: 'Edit / Resolve Downtime',   descVi: 'Cập nhật giờ chạy lại, bàn giao ca',    descEn: 'Update restart time & status' },
+    { key: 'perm_dt_del',   icon: '🗑',  vi: 'Xóa bản ghi Downtime',          en: 'Delete Downtime logs',      descVi: 'Xóa dòng sự cố khỏi app & Sheets',      descEn: 'Delete incident entries' },
+    { key: 'perm_spare',    icon: '📦', vi: 'Chỉnh sửa Kho Phụ tùng (Spare)', en: 'Edit Spare Parts Stock',    descVi: 'Nhập/xuất tồn kho 76 SKU vật tư',       descEn: 'Modify spare stock & status' },
+    { key: 'perm_ops',      icon: '⚡', vi: 'Đóng/cắt MDB, E-STOP & Mô phỏng', en: 'MDB / E-STOP & 3D Sim',    descVi: 'Thao tác ACB MDB, dừng khẩn, chạy 3D',  descEn: 'Operate breakers, E-STOP, sim' },
+    { key: 'perm_machine',  icon: '🏭', vi: 'Sửa Sổ máy & Tọa độ 3D',        en: 'Edit Machine Registry/3D',  descVi: 'Thêm/sửa/nhập Sổ máy & kéo 3D',         descEn: 'Edit P18 registry & 3D layout' },
+    { key: 'perm_audit',    icon: '✅', vi: 'Đánh dấu & Ghi chú Audit',      en: 'Edit Audit Checklist',      descVi: 'Tick kiểm tra & ghi chú Audit',         descEn: 'Check & annotate Audit items' },
+    { key: 'perm_ai',       icon: '🤖', vi: 'Sử dụng Trợ lý AI Điện',        en: 'Use Electrical AI Copilot', descVi: 'Hỏi đáp kỹ thuật & nhập Downtime AI',   descEn: 'Ask AI Copilot & parse logs' },
+    { key: 'perm_sheets',   icon: '☁️', vi: 'Cấu hình Google Sheets & Xuất', en: 'Sheets Config & Export',    descVi: 'Đổi URL Sheets, đẩy toàn bộ, xuất HTML', descEn: 'Configure sync & export HTML' },
+    { key: 'perm_admin',    icon: '🛡️', vi: 'Quản trị User & Phân quyền',    en: 'Manage Users (Admin)',      descVi: 'Thêm/sửa/khóa User & cài quyền',        descEn: 'Add/edit/delete users & perms' }
+  ];
+
+  const ROLE_PRESETS = {
+    admin: {
+      vi: 'Quản trị (Admin)', en: 'Admin', badge: 'tvc-b-admin', icon: '🛡️',
+      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:true, perm_spare:true, perm_ops:true, perm_machine:true, perm_audit:true, perm_ai:true, perm_sheets:true, perm_admin:true }
+    },
+    engineer: {
+      vi: 'Kỹ sư Điện', en: 'Engineer', badge: 'tvc-b-engineer', icon: '👷',
+      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:false, perm_spare:true, perm_ops:true, perm_machine:true, perm_audit:true, perm_ai:true, perm_sheets:false, perm_admin:false }
+    },
+    operator: {
+      vi: 'Vận hành Ca', en: 'Operator', badge: 'tvc-b-operator', icon: '⚙️',
+      perms: { perm_dt_add:true, perm_dt_edit:true, perm_dt_del:false, perm_spare:false, perm_ops:false, perm_machine:false, perm_audit:false, perm_ai:true, perm_sheets:false, perm_admin:false }
+    },
+    viewer: {
+      vi: 'Chỉ xem', en: 'Viewer', badge: 'tvc-b-viewer', icon: '👁️',
+      perms: { perm_dt_add:false, perm_dt_edit:false, perm_dt_del:false, perm_spare:false, perm_ops:false, perm_machine:false, perm_audit:false, perm_ai:true, perm_sheets:false, perm_admin:false }
+    }
+  };
+
+  const FN_TO_PERM = {
+    toggleMDB: 'perm_ops',
+    toggleEstop: 'perm_ops',
+    proToggleSim: 'perm_ops',
+    proToggleLine: 'perm_ops',
+    p84SafetyExecute: 'perm_ops',
+    p8EditToggle: 'perm_machine',
+    p18Edit: 'perm_machine',
+    p18SaveRow: 'perm_machine',
+    p18Del: 'perm_machine',
+    p18Import: 'perm_machine',
+    p18Reset: 'perm_machine',
+    p48SetSpareStock: 'perm_spare',
+    p48SetSpareStatus: 'perm_spare',
+    p48ResetSpareStock: 'perm_spare',
+    toggleAuditCheck: 'perm_audit',
+    setAuditNote: 'perm_audit',
+    p130OpenConfig: 'perm_sheets',
+    p130SaveConfig: 'perm_sheets',
+    downloadSelfHTML: 'perm_sheets',
+    p48AddDowntime: 'perm_dt_add',
+    p48ToggleDtStatus: 'perm_dt_edit',
+    p48DelDt: 'perm_dt_del',
+    tvcAiToggle: 'perm_ai'
+  };
+
+  function isEn() {
+    try {
+      if (window.p144I18n && typeof window.p144I18n.getLang === 'function') return window.p144I18n.getLang() === 'en';
+      return localStorage.getItem('tvc_app_lang_v1') === 'en';
+    } catch (e) { return false; }
+  }
+  function t(vi, en) { return isEn() ? en : vi; }
+
+  function hashPin(pin) {
+    let h = 2166136261;
+    const s = 'TFG_P143_' + String(pin || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'h1:' + (h >>> 0).toString(16);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+
+  function toast(msg) {
+    try { if (typeof window.showToast === 'function') window.showToast(msg); } catch (e) {}
+  }
+
+  function getSheetsCfg() {
+    try {
+      const o = JSON.parse(localStorage.getItem(LS_SHEETS) || '{}');
+      return { url: String(o.url || '').trim(), key: String(o.key || 'TFG_TW1_SYNC_2026').trim() };
+    } catch (e) { return { url: '', key: 'TFG_TW1_SYNC_2026' }; }
+  }
+
+  function defaultUsers() {
+    const legacyAdminHash = localStorage.getItem(LS_ADMIN_HASH) || hashPin('8888');
+    return [
+      {
+        username: 'admin',
+        fullName: 'Quản trị viên (Admin)',
+        role: 'admin',
+        pinHash: legacyAdminHash,
+        active: true,
+        perms: Object.assign({}, ROLE_PRESETS.admin.perms),
+        updatedAt: ''
+      },
+      {
+        username: 'operator',
+        fullName: 'Vận hành Ca trực',
+        role: 'operator',
+        pinHash: hashPin('1234'),
+        active: true,
+        perms: Object.assign({}, ROLE_PRESETS.operator.perms),
+        updatedAt: ''
+      }
+    ];
+  }
+
+  function normalizeUser(u) {
+    if (!u || !u.username) return null;
+    const uname = String(u.username).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+    if (!uname) return null;
+    const role = ROLE_PRESETS[u.role] ? u.role : 'operator';
+    const basePerms = Object.assign({}, ROLE_PRESETS[role].perms);
+    const inPerms = u.perms || {};
+    const perms = {};
+    PERM_DEFS.forEach(function (d) {
+      perms[d.key] = (typeof inPerms[d.key] === 'boolean') ? inPerms[d.key] : !!basePerms[d.key];
+    });
+    if (role === 'admin' || perms.perm_admin) {
+      PERM_DEFS.forEach(function (d) { perms[d.key] = true; });
+    }
+    return {
+      username: uname,
+      fullName: String(u.fullName || uname).trim(),
+      role: role,
+      pinHash: String(u.pinHash || '').trim() || hashPin('1234'),
+      active: u.active !== false,
+      perms: perms,
+      updatedAt: String(u.updatedAt || '')
+    };
+  }
+
+  function loadUsers() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_USERS) || 'null');
+      if (Array.isArray(raw) && raw.length > 0) {
+        const list = raw.map(normalizeUser).filter(Boolean);
+        if (!list.some(function (u) { return u.username === 'admin'; })) {
+          list.unshift(defaultUsers()[0]);
+        }
+        return list;
+      }
+    } catch (e) {}
+    const defs = defaultUsers();
+    try { localStorage.setItem(LS_USERS, JSON.stringify(defs)); } catch (e) {}
+    return defs;
+  }
+
+  function saveUsersLocal(list) {
+    users = list.map(normalizeUser).filter(Boolean);
+    if (!users.some(function (u) { return u.username === 'admin'; })) {
+      users.unshift(defaultUsers()[0]);
+    }
+    try { localStorage.setItem(LS_USERS, JSON.stringify(users)); } catch (e) {}
+    const adm = users.find(function (u) { return u.username === 'admin'; });
+    if (adm && adm.pinHash && adm.pinHash.indexOf('h1:') === 0) {
+      try { localStorage.setItem(LS_ADMIN_HASH, adm.pinHash); } catch (e) {}
+    }
+  }
+
+  let users = loadUsers();
+  let lastSyncStatus = '';
+  let modalTab = 'account'; // 'account' | 'admin'
+  let editingUser = null;   // null | { isNew, data }
+  let adminSearch = '';
+
+  function getGuestUser() {
+    return {
+      username: 'guest',
+      fullName: t('Khách / Ca trực', 'Shift Guest'),
+      role: 'operator',
+      pinHash: '',
+      active: true,
+      isGuest: true,
+      perms: Object.assign({}, ROLE_PRESETS.operator.perms)
+    };
+  }
+
+  function getCurrentUser() {
+    try {
+      const sess = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
+      if (sess && sess.username) {
+        const found = users.find(function (u) { return u.username === sess.username; });
+        if (found && found.active && (!sess.pinHash || found.pinHash === sess.pinHash)) {
+          return found;
+        }
+        // Session invalidated (user locked, deleted, or PIN changed remotely!)
+        localStorage.removeItem(LS_SESSION);
+      }
+    } catch (e) {}
+    return getGuestUser();
+  }
+
+  function can(permKey) {
+    const u = getCurrentUser();
+    if (!u || !u.active) return false;
+    if (u.role === 'admin' || (u.perms && u.perms.perm_admin)) return true;
+    return !!(u.perms && u.perms[permKey]);
+  }
+
+  function isAdmin() {
+    return can('perm_admin');
+  }
+
+  function deny(label, permKey) {
+    const u = getCurrentUser();
+    const def = PERM_DEFS.find(function (d) { return d.key === permKey; });
+    const pName = def ? t(def.vi, def.en) : (label || permKey);
+    toast(t(
+      '🔒 Tài khoản "' + u.fullName + '" chưa được cấp quyền: ' + pName + '. Liên hệ Admin để mở quyền!',
+      '🔒 Account "' + u.fullName + '" lacks permission: ' + pName + '. Contact Admin!'
+    ));
+  }
+
+  function checkFn(fnName, label) {
+    const perm = FN_TO_PERM[fnName] || 'perm_admin';
+    if (!can(perm)) {
+      deny(label || fnName, perm);
+      return false;
+    }
+    return true;
+  }
+
+  function canPush(scope) {
+    if (scope === 'downtime') return can('perm_dt_add') || can('perm_dt_edit') || can('perm_dt_del');
+    if (scope === 'spare') return can('perm_spare');
+    return can('perm_sheets') || can('perm_admin');
+  }
+
+  function applyUi() {
+    const u = getCurrentUser();
+    const adm = isAdmin();
+    document.body.classList.toggle('p143-role-admin', adm);
+    document.body.classList.toggle('p143-role-user', !adm);
+
+    document.body.classList.toggle('tvc-no-ops', !can('perm_ops'));
+    document.body.classList.toggle('tvc-no-machine', !can('perm_machine'));
+    document.body.classList.toggle('tvc-no-spare', !can('perm_spare'));
+    document.body.classList.toggle('tvc-no-audit', !can('perm_audit'));
+    document.body.classList.toggle('tvc-no-sheets', !can('perm_sheets'));
+    document.body.classList.toggle('tvc-no-dt-add', !can('perm_dt_add'));
+    document.body.classList.toggle('tvc-no-dt-edit', !can('perm_dt_edit'));
+    document.body.classList.toggle('tvc-no-dt-del', !can('perm_dt_del'));
+    document.body.classList.toggle('tvc-no-ai', !can('perm_ai'));
+
+    // Update topbar / footer role chip
+    const chip = document.getElementById('p143-role-chip');
+    if (chip) {
+      const preset = ROLE_PRESETS[u.role] || ROLE_PRESETS.operator;
+      chip.className = 'is-' + (adm ? 'admin' : u.role);
+      const shortName = u.isGuest ? t('Đăng nhập', 'Sign In') : (u.fullName.length > 14 ? u.username : u.fullName);
+      chip.innerHTML = '<span>' + preset.icon + '</span><i>' + esc(shortName) + '</i>';
+      chip.title = u.fullName + ' (' + t(preset.vi, preset.en) + ') — ' + t('Bấm để đổi tài khoản / phân quyền', 'Tap to switch account / permissions');
+      chip.onclick = function (e) { if (e) e.stopPropagation(); openModal(); };
+    }
+
+    // Add quick RBAC button inside mobile "Thêm / More" menu if present
+    const moreAct = document.querySelector('#p84-more-sheet .p84-more-act');
+    if (moreAct) {
+      let mb = document.getElementById('tvc-more-rbac-btn');
+      if (!mb) {
+        mb = document.createElement('button');
+        mb.type = 'button';
+        mb.id = 'tvc-more-rbac-btn';
+        mb.onclick = function () {
+          try { if (typeof window.p18CloseAllDrawers === 'function') window.p18CloseAllDrawers(); } catch (e) {}
+          openModal(isAdmin() ? 'admin' : 'account');
+        };
+        moreAct.insertBefore(mb, moreAct.firstChild);
+      }
+      mb.textContent = isAdmin()
+        ? t('🛡️ Quản trị User & Phân quyền (Admin)', '🛡️ User & Permission Manager (Admin)')
+        : t('👤 Tài khoản: ' + u.fullName + ' (Đổi / Admin)', '👤 Account: ' + u.fullName + ' (Switch / Admin)');
+    }
+
+    // Auto-fill Downtime reporter field with logged-in user's name if empty
+    if (!u.isGuest) {
+      ['dt-by', 'p48-dt-by', 'tvc-dt-by'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = u.fullName;
+      });
+    }
+  }
+
+  function installExtraGuards() {
+    // Wrap Downtime & AI functions that PRO 143 did not restrict
+    [
+      ['p48AddDowntime', 'perm_dt_add', 'Ghi nhận sự cố Downtime'],
+      ['p48ToggleDtStatus', 'perm_dt_edit', 'Sửa / Đổi trạng thái Downtime'],
+      ['p48DelDt', 'perm_dt_del', 'Xóa bản ghi Downtime'],
+      ['tvcAiToggle', 'perm_ai', 'Sử dụng Trợ lý AI']
+    ].forEach(function (row) {
+      const fnName = row[0], perm = row[1], lbl = row[2];
+      const orig = window[fnName];
+      if (typeof orig === 'function' && !orig.__tvcRbacGuarded) {
+        const w = function () {
+          if (!can(perm)) { deny(lbl, perm); return; }
+          return orig.apply(this, arguments);
+        };
+        w.__tvcRbacGuarded = true;
+        window[fnName] = w;
+      }
+    });
+  }
+
+  async function pullUsers(silent) {
+    const cfg = getSheetsCfg();
+    if (!cfg.url) return false;
+    try {
+      const sep = cfg.url.indexOf('?') >= 0 ? '&' : '?';
+      const resp = await fetch(cfg.url + sep + 'key=' + encodeURIComponent(cfg.key), { method: 'GET' });
+      const data = await resp.json();
+      if (data && data.ok && Array.isArray(data.users) && data.users.length > 0) {
+        const prevUser = getCurrentUser();
+        saveUsersLocal(data.users);
+        const nowUser = getCurrentUser();
+        lastSyncStatus = t('Đã đồng bộ ' + users.length + ' tài khoản từ Google Sheets', 'Synced ' + users.length + ' accounts from Google Sheets');
+        applyUi();
+        if (!prevUser.isGuest && nowUser.isGuest) {
+          toast(t('🔒 Phiên đăng nhập đã hết hiệu lực do Admin thay đổi quyền/PIN.', '🔒 Session ended because Admin updated your permissions/PIN.'));
+        } else if (!silent) {
+          toast('☁️ ' + lastSyncStatus);
+        }
+        renderModalIfOpen();
+        return true;
+      }
+    } catch (e) {
+      if (!silent) toast(t('Không tải được danh sách User từ Sheets: ', 'Failed to pull Users: ') + e.message);
+    }
+    return false;
+  }
+
+  async function pushUsers(deletedUsernames) {
+    const cfg = getSheetsCfg();
+    if (!cfg.url) {
+      toast(t('Đã lưu cục bộ (chưa cấu hình URL Google Sheets).', 'Saved locally (Google Sheets URL not set).'));
+      return false;
+    }
+    try {
+      const resp = await fetch(cfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          key: cfg.key,
+          users: users,
+          deletedUsers: Array.isArray(deletedUsernames) ? deletedUsernames : []
+        })
+      });
+      const data = await resp.json();
+      if (data && data.ok) {
+        lastSyncStatus = t('Đã đồng bộ ' + users.length + ' tài khoản lên Google Sheets', 'Synced ' + users.length + ' users to Google Sheets');
+        toast('☁️ ' + lastSyncStatus);
+        return true;
+      }
+      toast(t('Lỗi đồng bộ Sheets: ', 'Sheets sync error: ') + (data && data.error || 'Unknown'));
+    } catch (e) {
+      toast(t('Đã lưu trên máy, lỗi mạng khi đồng bộ Sheets: ', 'Saved locally; network error syncing Sheets: ') + e.message);
+    }
+    return false;
+  }
+
+  function verifyPin(userObj, inputPin) {
+    const raw = String(inputPin || '').trim();
+    if (!raw) return false;
+    return userObj.pinHash === hashPin(raw) || userObj.pinHash === raw;
+  }
+
+  function loginWith(username, pin) {
+    const uname = String(username || '').trim().toLowerCase();
+    const found = users.find(function (u) { return u.username === uname; });
+    if (!found) return { ok: false, err: t('Không tìm thấy tài khoản "' + uname + '".', 'Account "' + uname + '" not found.') };
+    if (!found.active) return { ok: false, err: t('Tài khoản này đang bị Admin khóa.', 'This account is locked by Admin.') };
+    if (!verifyPin(found, pin)) return { ok: false, err: t('Mã PIN không chính xác.', 'Incorrect PIN.') };
+    try {
+      localStorage.setItem(LS_SESSION, JSON.stringify({ username: found.username, pinHash: found.pinHash, at: Date.now() }));
+    } catch (e) {}
+    applyUi();
+    return { ok: true, user: found };
+  }
+
+  function logout() {
+    try { localStorage.removeItem(LS_SESSION); } catch (e) {}
+    editingUser = null;
+    modalTab = 'account';
+    applyUi();
+    toast(t('Đã đăng xuất về chế độ Ca trực mặc định.', 'Signed out to default Shift Guest mode.'));
+  }
+
+  function ensureModal() {
+    let m = document.getElementById('tvc-rbac-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'tvc-rbac-modal';
+      m.onclick = function (e) { if (e.target === m) closeModal(); };
+      document.body.appendChild(m);
+    }
+    return m;
+  }
+
+  function openModal(tab) {
+    if (tab === 'admin' && isAdmin()) modalTab = 'admin';
+    else if (tab === 'account') modalTab = 'account';
+    else modalTab = isAdmin() ? 'admin' : 'account';
+    editingUser = null;
+    ensureModal().classList.add('on');
+    renderModal();
+    // Refresh from Sheets silently in background when modal opens
+    pullUsers(true);
+  }
+
+  function closeModal() {
+    const m = document.getElementById('tvc-rbac-modal');
+    if (m) m.classList.remove('on');
+    editingUser = null;
+  }
+
+  function renderModalIfOpen() {
+    const m = document.getElementById('tvc-rbac-modal');
+    if (m && m.classList.contains('on') && !editingUser) renderModal();
+  }
+
+  function renderModal() {
+    const m = ensureModal();
+    const cur = getCurrentUser();
+    const adm = isAdmin();
+    const preset = ROLE_PRESETS[cur.role] || ROLE_PRESETS.operator;
+
+    let bodyHtml = '';
+    let footHtml = '';
+
+    if (modalTab === 'admin' && adm) {
+      if (editingUser) {
+        bodyHtml = renderUserEditor(editingUser);
+        footHtml =
+          '<button type="button" class="tvc-rbac-btn" id="tvc-ed-back">← ' + t('Quay lại', 'Back') + '</button>' +
+          '<button type="button" class="tvc-rbac-btn ok" id="tvc-ed-save">💾 ' + t('Lưu & Đồng bộ Sheets', 'Save & Sync Sheets') + '</button>';
+      } else {
+        bodyHtml = renderAdminList(cur);
+        footHtml =
+          '<button type="button" class="tvc-rbac-btn" id="tvc-sync-pull">🔄 ' + t('Tải lại từ Sheets', 'Reload Sheets') + '</button>' +
+          '<button type="button" class="tvc-rbac-btn" id="tvc-rbac-close">' + t('Đóng', 'Close') + '</button>';
+      }
+    } else {
+      bodyHtml = renderAccountTab(cur, preset);
+      footHtml = '<button type="button" class="tvc-rbac-btn" id="tvc-rbac-close">' + t('Đóng', 'Close') + '</button>';
+    }
+
+    m.innerHTML =
+      '<div class="tvc-rbac-sheet">' +
+        '<div class="tvc-rbac-hdr">' +
+          '<div class="tvc-rbac-hdr-title">' +
+            '<b>🛡️ ' + t('Phân Quyền & Tài Khoản TVC', 'TVC Account & RBAC Permissions') + '</b>' +
+            '<small>' + esc(cur.fullName) + ' • ' + esc(t(preset.vi, preset.en)) + (lastSyncStatus ? (' • ☁️') : '') + '</small>' +
+          '</div>' +
+          '<button type="button" class="tvc-rbac-x" id="tvc-rbac-x" aria-label="Close">✕</button>' +
+        '</div>' +
+        '<div class="tvc-rbac-tabs">' +
+          '<button type="button" class="tvc-rbac-tab ' + (modalTab === 'account' ? 'on' : '') + '" data-tab="account">👤 ' + t('Tài khoản & Đăng nhập', 'Account & Login') + '</button>' +
+          (adm ? '<button type="button" class="tvc-rbac-tab ' + (modalTab === 'admin' ? 'on' : '') + '" data-tab="admin">🛡️ ' + t('Quản trị User (' + users.length + ')', 'Manage Users (' + users.length + ')') + '</button>' : '') +
+        '</div>' +
+        '<div class="tvc-rbac-body">' + bodyHtml + '</div>' +
+        '<div class="tvc-rbac-foot">' + footHtml + '</div>' +
+      '</div>';
+
+    bindModalEvents(m);
+  }
+
+  function renderAccountTab(cur, preset) {
+    const permChips = PERM_DEFS.map(function (d) {
+      const ok = can(d.key);
+      return '<span class="tvc-perm-chip ' + (ok ? 'yes' : 'no') + '">' + (ok ? '✓ ' : '🔒 ') + esc(t(d.vi, d.en)) + '</span>';
+    }).join('');
+
+    const activeUsers = users.filter(function (u) { return u.active; });
+    const quickChips = activeUsers.map(function (u) {
+      const pr = ROLE_PRESETS[u.role] || ROLE_PRESETS.operator;
+      return '<button type="button" class="tvc-qu-chip" data-pick-user="' + esc(u.username) + '">' + pr.icon + ' ' + esc(u.fullName) + ' (@' + esc(u.username) + ')</button>';
+    }).join('');
+
+    let out = '';
+    // Current user summary card
+    out +=
+      '<div class="tvc-rbac-card">' +
+        '<div class="tvc-rbac-row">' +
+          '<div><div style="font-size:15px;font-weight:800;color:#fff;">' + preset.icon + ' ' + esc(cur.fullName) + '</div>' +
+          '<div style="font-size:12px;color:#94a3b8;">@' + esc(cur.username) + (cur.isGuest ? (' • ' + t('Chưa đăng nhập riêng', 'Default guest')) : '') + '</div></div>' +
+          '<span class="tvc-rbac-badge ' + preset.badge + '">' + esc(t(preset.vi, preset.en)) + '</span>' +
+        '</div>' +
+        '<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">' + t('Quyền đang áp dụng trên điện thoại này:', 'Active permissions on this device:') + '</div>' +
+        '<div class="tvc-perm-chips">' + permChips + '</div>' +
+        (!cur.isGuest
+          ? '<div class="tvc-rbac-row" style="margin-top:6px;">' +
+              '<button type="button" class="tvc-rbac-btn sm warn" id="tvc-my-pin-toggle">🔑 ' + t('Đổi mã PIN', 'Change PIN') + '</button>' +
+              '<button type="button" class="tvc-rbac-btn sm del" id="tvc-logout-btn">🚪 ' + t('Đăng xuất', 'Sign Out') + '</button>' +
+            '</div>' +
+            '<div id="tvc-my-pin-box" style="display:none;margin-top:6px;padding-top:8px;border-top:1px solid #223857;">' +
+              '<div class="tvc-rbac-row">' +
+                '<input id="tvc-my-new-pin" class="tvc-rbac-input" type="password" inputmode="numeric" placeholder="' + t('Nhập PIN mới (tối thiểu 4 số)...', 'New PIN (min 4 digits)...') + '" style="flex:1;">' +
+                '<button type="button" class="tvc-rbac-btn sm ok" id="tvc-my-pin-save">' + t('Lưu PIN', 'Save PIN') + '</button>' +
+              '</div>' +
+            '</div>'
+          : '') +
+      '</div>';
+
+    // Login / switch user card
+    out +=
+      '<div class="tvc-rbac-card">' +
+        '<div style="font-size:14px;font-weight:800;color:#fff;">🔑 ' + t('Đăng nhập / Đổi tài khoản', 'Sign In / Switch Account') + '</div>' +
+        '<div style="font-size:12px;color:#94a3b8;">' + t('Chọn nhanh tài khoản bên dưới hoặc nhập tên tài khoản & mã PIN. Admin mặc định: <b>admin</b> / PIN <b>8888</b>.', 'Pick an account below or enter username & PIN. Default Admin: <b>admin</b> / PIN <b>8888</b>.') + '</div>' +
+        '<div class="tvc-quick-users">' + quickChips + '</div>' +
+        '<label class="tvc-rbac-lbl">' + t('Tài khoản (Username)', 'Username') +
+          '<input id="tvc-login-user" class="tvc-rbac-input" type="text" autocomplete="username" autocapitalize="none" value="' + esc(cur.isGuest ? 'admin' : '') + '" placeholder="admin, quoc, ca1...">' +
+        '</label>' +
+        '<label class="tvc-rbac-lbl">' + t('Mã PIN', 'PIN Code') +
+          '<input id="tvc-login-pin" class="tvc-rbac-input" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">' +
+        '</label>' +
+        '<div class="tvc-rbac-err" id="tvc-login-err"></div>' +
+        '<button type="button" class="tvc-rbac-btn pri" id="tvc-login-submit">🔓 ' + t('Đăng nhập ngay', 'Sign In Now') + '</button>' +
+      '</div>';
+
+    return out;
+  }
+
+  function renderAdminList(cur) {
+    const q = adminSearch.trim().toLowerCase();
+    const filtered = users.filter(function (u) {
+      if (!q) return true;
+      return u.username.indexOf(q) >= 0 || u.fullName.toLowerCase().indexOf(q) >= 0 || u.role.indexOf(q) >= 0;
+    });
+
+    let out =
+      '<div class="tvc-rbac-row">' +
+        '<button type="button" class="tvc-rbac-btn ok" id="tvc-add-user-btn" style="flex:1;">➕ ' + t('Thêm User mới', 'Add New User') + '</button>' +
+        '<button type="button" class="tvc-rbac-btn pri" id="tvc-push-all-btn">☁️ ' + t('Đẩy lên Sheets', 'Sync to Sheets') + '</button>' +
+      '</div>' +
+      '<input id="tvc-adm-search" class="tvc-rbac-input" type="search" value="' + esc(adminSearch) + '" placeholder="🔍 ' + t('Tìm theo tên, @username, vai trò...', 'Search name, @username, role...') + '">' +
+      '<div style="font-size:11.5px;color:#94a3b8;">' + t('Mọi thay đổi được đồng bộ 2 chiều với tab <b>Users</b> trên Google Sheets — điện thoại các kỹ sư tự cập nhật ngay.', 'All changes sync 2-way with Google Sheets <b>Users</b> tab — all engineer phones update automatically.') + '</div>';
+
+    filtered.forEach(function (u) {
+      const pr = ROLE_PRESETS[u.role] || ROLE_PRESETS.operator;
+      const enabledCount = PERM_DEFS.filter(function (d) { return u.role === 'admin' || (u.perms && u.perms[d.key]); }).length;
+      const isMe = u.username === cur.username;
+      const isRootAdmin = u.username === 'admin';
+
+      const miniPerms = PERM_DEFS.filter(function (d) { return u.role === 'admin' || (u.perms && u.perms[d.key]); })
+        .map(function (d) { return '<span class="tvc-perm-chip yes">' + d.icon + ' ' + esc(t(d.vi, d.en).split(' ')[0]) + '</span>'; })
+        .join('');
+
+      out +=
+        '<div class="tvc-user-card ' + (isMe ? 'is-me ' : '') + (!u.active ? 'is-locked' : '') + '">' +
+          '<div class="tvc-rbac-row">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:14px;font-weight:800;color:#fff;">' + pr.icon + ' ' + esc(u.fullName) + (isMe ? ' <span style="font-size:11px;color:#38bdf8;">(' + t('Bạn', 'You') + ')</span>' : '') + '</div>' +
+              '<div style="font-size:12px;color:#94a3b8;">@' + esc(u.username) + ' • ' + enabledCount + '/' + PERM_DEFS.length + ' ' + t('quyền', 'perms') + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              '<span class="tvc-rbac-badge ' + pr.badge + '">' + esc(t(pr.vi, pr.en)) + '</span>' +
+              (!u.active ? '<span class="tvc-rbac-badge tvc-b-locked">🔒 ' + t('Đã khóa', 'Locked') + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="tvc-perm-chips">' + (miniPerms || '<span class="tvc-perm-chip no">' + t('Không có quyền ghi', 'Read-only') + '</span>') + '</div>' +
+          '<div class="tvc-rbac-row" style="margin-top:2px;">' +
+            '<button type="button" class="tvc-rbac-btn sm pri" data-edit-user="' + esc(u.username) + '" style="flex:1;">⚙️ ' + t('Sửa & Cài quyền', 'Edit & Permissions') + '</button>' +
+            (!isRootAdmin ? '<button type="button" class="tvc-rbac-btn sm warn" data-toggle-lock="' + esc(u.username) + '">' + (u.active ? ('🔒 ' + t('Khóa', 'Lock')) : ('🔓 ' + t('Mở', 'Unlock'))) + '</button>' : '') +
+            (!isRootAdmin ? '<button type="button" class="tvc-rbac-btn sm del" data-del-user="' + esc(u.username) + '">🗑</button>' : '') +
+          '</div>' +
+        '</div>';
+    });
+
+    if (!filtered.length) {
+      out += '<div class="tvc-rbac-card" style="text-align:center;color:#94a3b8;">' + t('Không tìm thấy tài khoản phù hợp.', 'No matching users found.') + '</div>';
+    }
+    return out;
+  }
+
+  function renderUserEditor(ed) {
+    const d = ed.data;
+    const isRoot = !ed.isNew && d.username === 'admin';
+
+    const presetBtns = Object.keys(ROLE_PRESETS).map(function (rk) {
+      const p = ROLE_PRESETS[rk];
+      return '<button type="button" class="tvc-preset-btn ' + (d.role === rk ? 'on' : '') + '" data-preset="' + rk + '">' + p.icon + ' ' + esc(t(p.vi, p.en)) + '</button>';
+    }).join('');
+
+    const permRows = PERM_DEFS.map(function (p) {
+      const checked = !!(d.perms && d.perms[p.key]);
+      const disabledAttr = (isRoot && p.key === 'perm_admin') ? ' disabled' : '';
+      return '<label class="tvc-perm-item">' +
+        '<span>' + p.icon + ' <b>' + esc(t(p.vi, p.en)) + '</b><small>' + esc(t(p.descVi, p.descEn)) + '</small></span>' +
+        '<span class="tvc-sw"><input type="checkbox" data-perm="' + p.key + '"' + (checked ? ' checked' : '') + disabledAttr + '><i></i></span>' +
+      '</label>';
+    }).join('');
+
+    return (
+      '<div class="tvc-rbac-card">' +
+        '<div style="font-size:14px;font-weight:800;color:#38bdf8;">' + (ed.isNew ? ('➕ ' + t('Thêm tài khoản User mới', 'Add New User Account')) : ('⚙️ ' + t('Cài quyền & Sửa: @' + d.username, 'Edit User: @' + d.username))) + '</div>' +
+        '<label class="tvc-rbac-lbl">' + t('Tên đăng nhập (không dấu, viết liền)', 'Username (lowercase, no spaces)') +
+          '<input id="tvc-ed-uname" class="tvc-rbac-input" type="text" autocapitalize="none" value="' + esc(d.username) + '"' + (ed.isNew ? '' : ' readonly style="opacity:0.65;"') + ' placeholder="vd: quoc, thuc, ca2...">' +
+        '</label>' +
+        '<label class="tvc-rbac-lbl">' + t('Họ và tên hiển thị', 'Full Name') +
+          '<input id="tvc-ed-name" class="tvc-rbac-input" type="text" value="' + esc(d.fullName) + '" placeholder="' + t('vd: Nguyễn Văn Quốc - Ca 1', 'e.g. Nguyen Van Quoc - Shift 1') + '">' +
+        '</label>' +
+        '<label class="tvc-rbac-lbl">' + (ed.isNew ? t('Mã PIN đăng nhập (tối thiểu 4 số)', 'Login PIN (min 4 digits)') : t('Đặt lại mã PIN mới (để trống nếu giữ PIN cũ)', 'Reset PIN (leave blank to keep current)')) +
+          '<input id="tvc-ed-pin" class="tvc-rbac-input" type="password" inputmode="numeric" value="' + esc(ed.newPin || '') + '" placeholder="' + (ed.isNew ? 'vd: 1234' : t('Giữ nguyên PIN hiện tại', 'Keep existing PIN')) + '">' +
+        '</label>' +
+        (!isRoot
+          ? '<label class="tvc-perm-item" style="margin-top:2px;">' +
+              '<span>🟢 <b>' + t('Trạng thái hoạt động', 'Account Active') + '</b><small>' + t('Tắt để khóa quyền đăng nhập của user này ngay lập tức', 'Turn off to immediately lock this account') + '</small></span>' +
+              '<span class="tvc-sw"><input type="checkbox" id="tvc-ed-active"' + (d.active ? ' checked' : '') + '><i></i></span>' +
+            '</label>'
+          : '') +
+      '</div>' +
+      '<div class="tvc-rbac-card">' +
+        '<div style="font-size:13px;font-weight:800;color:#fff;">⚡ ' + t('Chọn nhanh mẫu vai trò (rồi tùy chỉnh từng quyền bên dưới)', 'Quick Role Preset (customize switches below)') + '</div>' +
+        '<div class="tvc-presets">' + presetBtns + '</div>' +
+        '<div style="font-size:12px;color:#94a3b8;margin-top:4px;">' + t('Bật / Tắt chi tiết từng quyền cho tài khoản này:', 'Toggle individual permissions for this user:') + '</div>' +
+        '<div class="tvc-perm-grid">' + permRows + '</div>' +
+        '<div class="tvc-rbac-err" id="tvc-ed-err"></div>' +
+      '</div>'
+    );
+  }
+
+  function bindModalEvents(m) {
+    const xBtn = m.querySelector('#tvc-rbac-x');
+    if (xBtn) xBtn.onclick = closeModal;
+    const cBtn = m.querySelector('#tvc-rbac-close');
+    if (cBtn) cBtn.onclick = closeModal;
+
+    m.querySelectorAll('.tvc-rbac-tab').forEach(function (b) {
+      b.onclick = function () {
+        modalTab = b.getAttribute('data-tab');
+        editingUser = null;
+        renderModal();
+      };
+    });
+
+    // Account tab bindings
+    m.querySelectorAll('[data-pick-user]').forEach(function (b) {
+      b.onclick = function () {
+        const uInp = m.querySelector('#tvc-login-user');
+        const pInp = m.querySelector('#tvc-login-pin');
+        if (uInp) uInp.value = b.getAttribute('data-pick-user');
+        m.querySelectorAll('[data-pick-user]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        if (pInp) { pInp.value = ''; pInp.focus(); }
+      };
+    });
+
+    const loginBtn = m.querySelector('#tvc-login-submit');
+    const pinInp = m.querySelector('#tvc-login-pin');
+    const doLogin = function () {
+      const uname = (m.querySelector('#tvc-login-user').value || '').trim();
+      const pin = (m.querySelector('#tvc-login-pin').value || '').trim();
+      const errEl = m.querySelector('#tvc-login-err');
+      const res = loginWith(uname, pin);
+      if (!res.ok) {
+        if (errEl) errEl.textContent = res.err;
+        return;
+      }
+      toast('✅ ' + t('Xin chào ', 'Welcome ') + res.user.fullName + '!');
+      if (isAdmin()) { modalTab = 'admin'; renderModal(); }
+      else closeModal();
+    };
+    if (loginBtn) loginBtn.onclick = doLogin;
+    if (pinInp) pinInp.onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
+
+    const logoutBtn = m.querySelector('#tvc-logout-btn');
+    if (logoutBtn) logoutBtn.onclick = function () { logout(); renderModal(); };
+
+    const myPinToggle = m.querySelector('#tvc-my-pin-toggle');
+    if (myPinToggle) {
+      myPinToggle.onclick = function () {
+        const box = m.querySelector('#tvc-my-pin-box');
+        if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      };
+    }
+    const myPinSave = m.querySelector('#tvc-my-pin-save');
+    if (myPinSave) {
+      myPinSave.onclick = async function () {
+        const val = (m.querySelector('#tvc-my-new-pin').value || '').trim();
+        if (val.length < 4) { toast(t('Mã PIN mới cần tối thiểu 4 ký tự.', 'New PIN must be at least 4 chars.')); return; }
+        const cur = getCurrentUser();
+        const idx = users.findIndex(function (u) { return u.username === cur.username; });
+        if (idx >= 0) {
+          users[idx].pinHash = hashPin(val);
+          saveUsersLocal(users);
+          try { localStorage.setItem(LS_SESSION, JSON.stringify({ username: users[idx].username, pinHash: users[idx].pinHash, at: Date.now() })); } catch (e) {}
+          await pushUsers([]);
+          toast('🔑 ' + t('Đã đổi mã PIN thành công!', 'PIN changed successfully!'));
+          renderModal();
+        }
+      };
+    }
+
+    // Admin list bindings
+    const searchEl = m.querySelector('#tvc-adm-search');
+    if (searchEl) {
+      searchEl.oninput = function () {
+        adminSearch = searchEl.value;
+        const pos = searchEl.selectionStart;
+        renderModal();
+        const nextEl = m.querySelector('#tvc-adm-search');
+        if (nextEl) { nextEl.focus(); try { nextEl.setSelectionRange(pos, pos); } catch (e) {} }
+      };
+    }
+
+    const addBtn = m.querySelector('#tvc-add-user-btn');
+    if (addBtn) {
+      addBtn.onclick = function () {
+        editingUser = {
+          isNew: true,
+          newPin: '',
+          data: {
+            username: '',
+            fullName: '',
+            role: 'operator',
+            active: true,
+            perms: Object.assign({}, ROLE_PRESETS.operator.perms)
+          }
+        };
+        renderModal();
+      };
+    }
+
+    const pushAllBtn = m.querySelector('#tvc-push-all-btn');
+    if (pushAllBtn) {
+      pushAllBtn.onclick = async function () {
+        pushAllBtn.disabled = true;
+        await pushUsers([]);
+        renderModal();
+      };
+    }
+
+    const pullBtn = m.querySelector('#tvc-sync-pull');
+    if (pullBtn) {
+      pullBtn.onclick = async function () {
+        pullBtn.disabled = true;
+        await pullUsers(false);
+        renderModal();
+      };
+    }
+
+    m.querySelectorAll('[data-edit-user]').forEach(function (b) {
+      b.onclick = function () {
+        const uname = b.getAttribute('data-edit-user');
+        const found = users.find(function (u) { return u.username === uname; });
+        if (!found) return;
+        editingUser = {
+          isNew: false,
+          newPin: '',
+          data: JSON.parse(JSON.stringify(found))
+        };
+        renderModal();
+      };
+    });
+
+    m.querySelectorAll('[data-toggle-lock]').forEach(function (b) {
+      b.onclick = async function () {
+        const uname = b.getAttribute('data-toggle-lock');
+        const idx = users.findIndex(function (u) { return u.username === uname; });
+        if (idx < 0 || uname === 'admin') return;
+        users[idx].active = !users[idx].active;
+        saveUsersLocal(users);
+        renderModal();
+        await pushUsers([]);
+      };
+    });
+
+    m.querySelectorAll('[data-del-user]').forEach(function (b) {
+      b.onclick = async function () {
+        const uname = b.getAttribute('data-del-user');
+        if (!uname || uname === 'admin') return;
+        if (!window.confirm(t('Xóa tài khoản @' + uname + ' khỏi toàn hệ thống?', 'Delete account @' + uname + ' from the system?'))) return;
+        users = users.filter(function (u) { return u.username !== uname; });
+        saveUsersLocal(users);
+        renderModal();
+        await pushUsers([uname]);
+      };
+    });
+
+    // Editor bindings
+    const backBtn = m.querySelector('#tvc-ed-back');
+    if (backBtn) backBtn.onclick = function () { editingUser = null; renderModal(); };
+
+    const syncEditorDraft = function () {
+      if (!editingUser) return;
+      const uEl = m.querySelector('#tvc-ed-uname');
+      const nEl = m.querySelector('#tvc-ed-name');
+      const pEl = m.querySelector('#tvc-ed-pin');
+      const aEl = m.querySelector('#tvc-ed-active');
+      if (uEl && editingUser.isNew) editingUser.data.username = uEl.value;
+      if (nEl) editingUser.data.fullName = nEl.value;
+      if (pEl) editingUser.newPin = pEl.value;
+      if (aEl) editingUser.data.active = !!aEl.checked;
+      m.querySelectorAll('[data-perm]').forEach(function (cb) {
+        editingUser.data.perms[cb.getAttribute('data-perm')] = !!cb.checked;
+      });
+    };
+
+    m.querySelectorAll('[data-preset]').forEach(function (b) {
+      b.onclick = function () {
+        syncEditorDraft();
+        const rk = b.getAttribute('data-preset');
+        if (!ROLE_PRESETS[rk]) return;
+        editingUser.data.role = rk;
+        editingUser.data.perms = Object.assign({}, ROLE_PRESETS[rk].perms);
+        if (!editingUser.isNew && editingUser.data.username === 'admin') {
+          editingUser.data.role = 'admin';
+          editingUser.data.perms = Object.assign({}, ROLE_PRESETS.admin.perms);
+        }
+        renderModal();
+      };
+    });
+
+    const saveBtn = m.querySelector('#tvc-ed-save');
+    if (saveBtn) {
+      saveBtn.onclick = async function () {
+        syncEditorDraft();
+        const errEl = m.querySelector('#tvc-ed-err');
+        const uname = String(editingUser.data.username || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+        const fullName = String(editingUser.data.fullName || '').trim() || uname;
+        const rawPin = String(editingUser.newPin || '').trim();
+
+        if (!uname || uname.length < 2) {
+          if (errEl) errEl.textContent = t('Tên đăng nhập cần tối thiểu 2 ký tự (a-z, 0-9).', 'Username must be at least 2 characters (a-z, 0-9).');
+          return;
+        }
+        if (uname === 'guest') {
+          if (errEl) errEl.textContent = t('Không thể dùng tên "guest".', 'Cannot use reserved username "guest".');
+          return;
+        }
+        if (editingUser.isNew) {
+          if (users.some(function (u) { return u.username === uname; })) {
+            if (errEl) errEl.textContent = t('Tài khoản @' + uname + ' đã tồn tại!', 'Username @' + uname + ' already exists!');
+            return;
+          }
+          if (rawPin.length < 4) {
+            if (errEl) errEl.textContent = t('Vui lòng đặt mã PIN ít nhất 4 ký tự cho User mới.', 'Please set a PIN of at least 4 characters for the new user.');
+            return;
+          }
+        } else if (rawPin && rawPin.length < 4) {
+          if (errEl) errEl.textContent = t('Mã PIN mới cần ít nhất 4 ký tự (hoặc để trống).', 'New PIN must be at least 4 characters (or leave blank).');
+          return;
+        }
+
+        const existing = users.find(function (u) { return u.username === uname; });
+        const pinHash = rawPin ? hashPin(rawPin) : (existing ? existing.pinHash : hashPin('1234'));
+        const finalObj = normalizeUser({
+          username: uname,
+          fullName: fullName,
+          role: editingUser.data.role,
+          pinHash: pinHash,
+          active: uname === 'admin' ? true : editingUser.data.active,
+          perms: editingUser.data.perms
+        });
+
+        const idx = users.findIndex(function (u) { return u.username === uname; });
+        if (idx >= 0) users[idx] = finalObj;
+        else users.push(finalObj);
+
+        saveUsersLocal(users);
+        // Keep current admin session valid if admin changed their own PIN
+        const cur = getCurrentUser();
+        if (cur && cur.username === finalObj.username) {
+          try { localStorage.setItem(LS_SESSION, JSON.stringify({ username: finalObj.username, pinHash: finalObj.pinHash, at: Date.now() })); } catch (e) {}
+        }
+
+        saveBtn.disabled = true;
+        await pushUsers([]);
+        editingUser = null;
+        applyUi();
+        renderModal();
+      };
+    }
+  }
+
+  // Expose public API
+  window.tvcRbac = {
+    can: can,
+    isAdmin: isAdmin,
+    checkFn: checkFn,
+    canPush: canPush,
+    getUser: getCurrentUser,
+    getUsers: function () { return users.slice(); },
+    openModal: openModal,
+    closeModal: closeModal,
+    applyUi: applyUi,
+    pullUsers: pullUsers,
+    pushUsers: pushUsers,
+    logout: logout
+  };
+
+  function boot() {
+    installExtraGuards();
+    applyUi();
+    // Re-bind chip after PRO 143 boot finishes and on language changes
+    setTimeout(function () { installExtraGuards(); applyUi(); }, 500);
+    setTimeout(function () { installExtraGuards(); applyUi(); pullUsers(true); }, 1800);
+    window.addEventListener('tfg:langchange', function () { applyUi(); renderModalIfOpen(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- TVC_RBAC_ADMIN_V1_END -->`;
+
+// 5. Inject right before </body>
+const bodyEndIdx = html.lastIndexOf('</body>');
+if (bodyEndIdx === -1) {
+  console.error('Could not find </body> tag!');
+  process.exit(1);
+}
+html = html.slice(0, bodyEndIdx) + '\n' + rbacBlock + '\n' + html.slice(bodyEndIdx);
+
+// 6. Verify ALL <script> blocks compile cleanly with vm.Script!
+const scriptMatches = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+let checked = 0;
+for (let i = 0; i < scriptMatches.length; i++) {
+  const code = scriptMatches[i][1].trim();
+  if (!code) continue;
+  try {
+    new vm.Script(code);
+    checked++;
+  } catch (err) {
+    console.error(`Syntax error in <script> #${i}:`, err.message);
+    process.exit(1);
+  }
+}
+
+fs.writeFileSync(targetPath, html, 'utf8');
+console.log(`[RBAC] Patched ${targetPath} successfully! Verified ${checked}/${scriptMatches.length} <script> blocks cleanly.`);

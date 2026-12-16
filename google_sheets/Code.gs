@@ -1,11 +1,12 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY (v7)
- * =====================================================================================
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + RBAC USERS (v9)
+ * ===================================================================================================
  * 1. Đồng bộ 2 chiều Downtime (17 cột song ngữ chuẩn TVC, ngày dd/MM/yyyy không GMT) & Spare Stock.
- * 2. AI Proxy bảo mật (action: 'ai_ask' | 'ai_parse_downtime'):
+ * 2. Quản trị Phân quyền đa tài khoản (tab Users): Admin thêm/sửa/xóa User & bật/tắt 10 quyền chi tiết từ điện thoại.
+ * 3. AI Proxy bảo mật (action: 'ai_ask' | 'ai_parse_downtime'):
  *    - Đọc GEMINI_API_KEY từ Project Settings -> Script Properties (không lộ key trong APK/GitHub)
  *      hoặc nhận key trực tiếp tùy chọn từ thiết bị.
- *    - Gọi Gemini Interactions API v1 (model: gemini-4-hydrogen).
+ *    - Gọi Gemini Interactions API v1 (model: gemini-4-hydrogen / gemini-4-neon).
  */
 
 const SECRET_KEY = 'TFG_TW1_SYNC_2026';
@@ -39,6 +40,167 @@ const CLI_SPARE_HEADERS = [
   'sku', 'part_name', 'brand', 'category', 'spec',
   'stock_qty', 'min_stock', 'unit', 'location_bin', 'compatible_feeders', 'updated_at'
 ];
+
+const USER_HEADERS = [
+  'Username\nTài khoản',
+  'Full Name\nHọ và tên',
+  'Role\nVai trò',
+  'PIN Hash\nMã PIN',
+  'Status\nTrạng thái',
+  'DT Add\nGhi sự cố',
+  'DT Edit\nSửa sự cố',
+  'DT Del\nXóa sự cố',
+  'Spare\nKho phụ tùng',
+  'Ops\nĐóng cắt MDB/3D',
+  'Machine\nSổ máy / 3D',
+  'Audit\nKiểm tra Audit',
+  'AI\nTrợ lý AI',
+  'Sheets\nCấu hình Sync',
+  'Admin\nQuản trị User',
+  'Updated At\nCập nhật'
+];
+
+function hashPinServer(pin) {
+  let h = 2166136261;
+  const s = 'TFG_P143_' + String(pin || '');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'h1:' + (h >>> 0).toString(16);
+}
+
+function yesNo(v) {
+  if (v === true) return 'Yes';
+  if (v === false) return 'No';
+  return /^(yes|true|1|có|co|on)$/i.test(String(v || '').trim()) ? 'Yes' : 'No';
+}
+
+function isYes(v) {
+  if (v === true) return true;
+  return /^(yes|true|1|có|co|on)$/i.test(String(v || '').trim());
+}
+
+function ensureUsersSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('Users');
+  if (!sh) {
+    sh = ss.insertSheet('Users');
+    sh.getRange(1, 1, 1, USER_HEADERS.length).setValues([USER_HEADERS]);
+  } else if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, USER_HEADERS.length).setValues([USER_HEADERS]);
+  }
+  if (sh.getLastRow() <= 1) {
+    const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
+    const defaults = [
+      ['admin', 'Quản trị viên (Admin)', 'admin', hashPinServer('8888'), 'Active', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', now],
+      ['operator', 'Vận hành Ca trực', 'operator', hashPinServer('1234'), 'Active', 'Yes', 'Yes', 'No', 'No', 'No', 'No', 'No', 'Yes', 'No', 'No', now]
+    ];
+    sh.getRange(2, 1, defaults.length, USER_HEADERS.length).setValues(defaults);
+  }
+  return sh;
+}
+
+function styleUsersSheet(sh) {
+  const numCols = USER_HEADERS.length;
+  sh.getRange(1, 1, 1, numCols)
+    .setValues([USER_HEADERS])
+    .setBackground('#1B365D').setFontColor('#FFFFFF').setFontWeight('bold')
+    .setFontFamily('Arial').setFontSize(9).setHorizontalAlignment('center')
+    .setVerticalAlignment('middle').setWrap(true);
+  sh.setRowHeight(1, 38);
+  sh.setFrozenRows(1);
+
+  const lastRow = sh.getLastRow();
+  if (lastRow <= 1) return;
+  sh.getRange(2, 1, lastRow - 1, numCols)
+    .setFontFamily('Arial').setFontSize(9.5).setVerticalAlignment('middle')
+    .setBorder(true, true, true, true, true, true, '#E2E8F0', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange(2, 4, lastRow - 1, 1).setNumberFormat('@');
+  sh.getRange(2, 3, lastRow - 1, 13).setHorizontalAlignment('center');
+
+  for (let r = 2; r <= lastRow; r++) {
+    sh.getRange(r, 1, 1, numCols).setBackground(r % 2 === 0 ? '#FFFFFF' : '#F8FAFC');
+    const roleCell = sh.getRange(r, 3);
+    const roleVal = String(roleCell.getValue() || '').toLowerCase();
+    if (roleVal === 'admin') roleCell.setBackground('#FEF3C7').setFontColor('#B45309').setFontWeight('bold');
+    else if (roleVal === 'engineer') roleCell.setBackground('#DBEAFE').setFontColor('#1D4ED8').setFontWeight('bold');
+    else if (roleVal === 'operator') roleCell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold');
+    else roleCell.setBackground('#F1F5F9').setFontColor('#475569').setFontWeight('bold');
+
+    const stCell = sh.getRange(r, 5);
+    const stVal = String(stCell.getValue() || '');
+    if (/lock|khóa|inactive|no/i.test(stVal)) {
+      stCell.setBackground('#FEE2E2').setFontColor('#B91C1C').setFontWeight('bold');
+    } else {
+      stCell.setBackground('#DCFCE7').setFontColor('#15803D').setFontWeight('bold');
+    }
+
+    for (let c = 6; c <= 15; c++) {
+      const pc = sh.getRange(r, c);
+      if (isYes(pc.getValue())) pc.setFontColor('#15803D').setFontWeight('bold');
+      else pc.setFontColor('#94A3B8');
+    }
+    sh.setRowHeight(r, 28);
+  }
+  const widths = [115, 165, 95, 125, 90, 75, 75, 75, 85, 95, 85, 85, 75, 85, 85, 130];
+  widths.forEach((w, i) => sh.setColumnWidth(i + 1, w));
+}
+
+function rowToUserObj(r) {
+  const uname = String(r[0] || '').trim().toLowerCase();
+  const role = String(r[2] || 'operator').trim().toLowerCase();
+  const st = String(r[4] || 'Active').trim();
+  const active = !/lock|khóa|inactive|false|no/i.test(st);
+  return {
+    username: uname,
+    fullName: String(r[1] || uname),
+    role: role,
+    pinHash: String(r[3] || '').trim(),
+    active: active,
+    perms: {
+      perm_dt_add: isYes(r[5]),
+      perm_dt_edit: isYes(r[6]),
+      perm_dt_del: isYes(r[7]),
+      perm_spare: isYes(r[8]),
+      perm_ops: isYes(r[9]),
+      perm_machine: isYes(r[10]),
+      perm_audit: isYes(r[11]),
+      perm_ai: isYes(r[12]),
+      perm_sheets: isYes(r[13]),
+      perm_admin: isYes(r[14])
+    },
+    updatedAt: String(r[15] || '')
+  };
+}
+
+function objToUserRow(u) {
+  const uname = String(u.username || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  const role = String(u.role || 'operator').trim().toLowerCase();
+  const rawPin = String(u.pinHash || u.pin || '').trim();
+  const pinHash = rawPin ? (rawPin.indexOf('h1:') === 0 ? rawPin : hashPinServer(rawPin)) : hashPinServer('1234');
+  const p = u.perms || {};
+  const isAdm = role === 'admin' || !!p.perm_admin;
+  const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
+  return [
+    uname,
+    String(u.fullName || uname).trim(),
+    role,
+    pinHash,
+    u.active === false ? 'Locked' : 'Active',
+    yesNo(isAdm ? true : p.perm_dt_add),
+    yesNo(isAdm ? true : p.perm_dt_edit),
+    yesNo(isAdm ? true : p.perm_dt_del),
+    yesNo(isAdm ? true : p.perm_spare),
+    yesNo(isAdm ? true : p.perm_ops),
+    yesNo(isAdm ? true : p.perm_machine),
+    yesNo(isAdm ? true : p.perm_audit),
+    yesNo(isAdm ? true : p.perm_ai),
+    yesNo(isAdm ? true : p.perm_sheets),
+    yesNo(p.perm_admin || role === 'admin'),
+    now
+  ];
+}
 
 function jsonOut(obj) {
   return ContentService
@@ -304,6 +466,9 @@ function formatAllSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const cliSp = ss.getSheetByName('spare_parts');
   if (cliSp) styleGenericSheet(cliSp, Math.max(cliSp.getLastColumn(), CLI_SPARE_HEADERS.length), 0);
+
+  const usrSh = ensureUsersSheet();
+  styleUsersSheet(usrSh);
 }
 
 function normalizeShift(v) {
@@ -464,11 +629,18 @@ function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const cliSpSh = ss.getSheetByName('spare_parts');
 
+  const usrSh = ensureUsersSheet();
+  const usrRows = usrSh.getLastRow() > 1
+    ? usrSh.getRange(2, 1, usrSh.getLastRow() - 1, USER_HEADERS.length).getValues()
+    : [];
+  const users = usrRows.filter(r => String(r[0] || '').trim() !== '').map(rowToUserObj);
+
   return jsonOut({
     ok: true,
     updatedAt: new Date().toISOString(),
     downtime: downtime,
     spare: spare,
+    users: users,
     downtime_logs: downtime,
     spare_parts: cliSpSh ? sheetToObjects(cliSpSh) : []
   });
@@ -601,6 +773,45 @@ function doPost(e) {
     const now = new Date().toISOString();
     let pushedDt = 0;
     let pushedSp = 0;
+    let pushedUsers = 0;
+
+    if (Array.isArray(body.users) || Array.isArray(body.deletedUsers)) {
+      const sh = ensureUsersSheet();
+      const map = {};
+      if (sh.getLastRow() > 1) {
+        sh.getRange(2, 1, sh.getLastRow() - 1, USER_HEADERS.length).getValues().forEach(r => {
+          const uname = String(r[0] || '').trim().toLowerCase();
+          if (uname) map[uname] = r;
+        });
+      }
+      (body.deletedUsers || []).forEach(u => {
+        const k = String(u || '').trim().toLowerCase();
+        if (k && k !== 'admin') delete map[k];
+      });
+      (body.users || []).forEach(u => {
+        if (!u || !u.username) return;
+        const row = objToUserRow(u);
+        if (!row[0]) return;
+        // Preserve existing PIN hash if client sent empty pinHash on edit
+        if (!u.pin && !u.pinHash && map[row[0]]) {
+          row[3] = map[row[0]][3];
+        }
+        map[row[0]] = row;
+        pushedUsers++;
+      });
+      // Always guarantee at least one active admin exists
+      if (!map['admin']) {
+        map['admin'] = objToUserRow({ username: 'admin', fullName: 'Quản trị viên (Admin)', role: 'admin', pinHash: hashPinServer('8888'), active: true, perms: { perm_admin: true } });
+      }
+      const outRows = Object.values(map);
+      if (sh.getLastRow() > 1) {
+        sh.getRange(2, 1, sh.getLastRow() - 1, USER_HEADERS.length).clearContent();
+      }
+      if (outRows.length > 0) {
+        sh.getRange(2, 1, outRows.length, USER_HEADERS.length).setValues(outRows);
+      }
+      styleUsersSheet(sh);
+    }
 
     const incomingDt = [].concat(
       Array.isArray(body.downtime) ? body.downtime : [],
@@ -677,7 +888,8 @@ function doPost(e) {
       ok: true,
       updatedAt: now,
       pushed_downtime: pushedDt,
-      pushed_spares: pushedSp
+      pushed_spares: pushedSp,
+      pushed_users: pushedUsers
     });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });
