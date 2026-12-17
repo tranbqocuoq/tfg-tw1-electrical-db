@@ -1,0 +1,30 @@
+{
+  "name": "Thai Viet Equipment",
+  "short_name": "Thai Viet",
+  "description": "Thai Viet Corporation — TFG Vietnam TW1 & TW2 Electrical SCADA 3D, Downtime 17-Col, Boiler 20T/h & RBAC",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F6F9",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

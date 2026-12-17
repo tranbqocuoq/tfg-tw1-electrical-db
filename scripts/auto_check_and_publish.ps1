@@ -71,6 +71,8 @@ node "$dbRoot\scripts\patch_tvc_mobile_gfx.mjs" $targetHtml
 Write-Host "2/4 Importing PRO $newVer into SQLite + JSON + CSV..."
 node "$dbRoot\scripts\import_pro_html.mjs" $targetHtml
 Copy-Item $targetHtml "$appRoot\app\src\main\assets\scada\pro130.html" -Force
+Copy-Item $targetHtml "$dbRoot\app\index.html" -Force
+node "$dbRoot\scripts\patch_tvc_ios_pwa.mjs" "$dbRoot\app\index.html"
 
 $tag = "pro$newVer"
 $assetName = "pro$newVer.html"
