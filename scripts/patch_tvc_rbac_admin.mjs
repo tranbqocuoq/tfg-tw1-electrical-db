@@ -11,13 +11,28 @@
  */
 
 import fs from 'fs';
+import path from 'path';
 import vm from 'vm';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
 
 const targetPath = process.argv[2];
 if (!targetPath) {
   console.error('Usage: node patch_tvc_rbac_admin.mjs <path-to-pro-html>');
   process.exit(1);
 }
+
+// Embed Smart Feed Mill Login hero backdrop & official Thai Viet logo as data URIs (100% offline-ready on Android & iOS)
+const bgPath = path.join(repoRoot, 'assets', 'login_bg.jpg');
+const logoPath = path.join(repoRoot, 'app', 'apple-touch-icon.png');
+const loginBgDataUri = fs.existsSync(bgPath)
+  ? 'data:image/jpeg;base64,' + fs.readFileSync(bgPath).toString('base64')
+  : '';
+const loginLogoDataUri = fs.existsSync(logoPath)
+  ? 'data:image/png;base64,' + fs.readFileSync(logoPath).toString('base64')
+  : '';
 
 let html = fs.readFileSync(targetPath, 'utf8');
 
@@ -116,7 +131,147 @@ body.tvc-guest.vm-phone #p84-mob-dock {
   box-shadow: 0 4px 14px rgba(0,0,0,0.22); cursor: pointer; white-space: nowrap;
   max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
 }
-body.tvc-guest #tvc-guest-banner { display: inline-flex; align-items: center; gap: 6px; }
+body.tvc-guest #tvc-guest-banner { display: none !important; }
+
+/* Mandatory Full-Screen Smart Feed Mill Login Gate */
+body.tvc-must-login { overflow: hidden !important; }
+#tvc-login-gate {
+  position: fixed; inset: 0; z-index: 250000;
+  display: none; flex-direction: column; justify-content: space-between;
+  background-color: #164982;
+  background-image: linear-gradient(180deg, rgba(215, 236, 255, 0.24) 0%, rgba(16, 46, 88, 0.42) 100%), url("${loginBgDataUri}");
+  background-size: cover;
+  background-position: 34% center;
+  background-repeat: no-repeat;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body.tvc-must-login #tvc-login-gate { display: flex !important; }
+
+.tvc-gate-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px 0; gap: 10px; position: relative; z-index: 2;
+}
+.tvc-gate-brand-mini {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.92); padding: 5px 12px 5px 7px;
+  border-radius: 999px; box-shadow: 0 4px 14px rgba(15, 42, 82, 0.16);
+}
+.tvc-gate-brand-mini img { width: 28px; height: 28px; border-radius: 50%; object-fit: contain; }
+.tvc-gate-brand-mini span { font-size: 12px; font-weight: 800; color: #102A54; letter-spacing: 0.2px; }
+.tvc-gate-lang {
+  display: inline-flex; background: rgba(255,255,255,0.92);
+  border-radius: 999px; padding: 3px; gap: 2px;
+  box-shadow: 0 4px 14px rgba(15, 42, 82, 0.16);
+}
+.tvc-gate-lang button {
+  border: none; background: transparent; color: #475569;
+  font-size: 11.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+}
+.tvc-gate-lang button.on { background: #165B9E; color: #FFFFFF; }
+
+.tvc-gate-main {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 18px 16px; position: relative; z-index: 2;
+}
+.tvc-gate-card {
+  width: min(390px, 100%);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  padding: 24px 22px 20px;
+  box-shadow: 0 22px 55px rgba(10, 34, 68, 0.30);
+  display: flex; flex-direction: column; gap: 13px;
+  color: #1E293B;
+}
+.tvc-gate-logo {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+}
+.tvc-gate-logo img {
+  width: 82px; height: 82px; object-fit: contain; border-radius: 16px;
+}
+.tvc-gate-logo h1 {
+  margin: 4px 0 0; font-size: 20px; font-weight: 800; color: #102A54; line-height: 1.2;
+}
+.tvc-gate-logo p {
+  margin: 0; font-size: 12.5px; color: #52657D; font-weight: 500;
+}
+
+.tvc-gate-field {
+  position: relative; display: flex; align-items: center;
+}
+.tvc-gate-field .ic {
+  position: absolute; left: 13px; font-size: 16px; color: #64748B; pointer-events: none;
+}
+.tvc-gate-field input {
+  width: 100%; box-sizing: border-box; height: 48px;
+  padding: 0 44px 0 40px; border-radius: 11px;
+  border: 1.5px solid #CBD5E1; background: #FFFFFF;
+  color: #0F172A; font-size: 16px; font-weight: 500; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.tvc-gate-field input:focus {
+  border-color: #165B9E; box-shadow: 0 0 0 3px rgba(22, 91, 158, 0.16);
+}
+.tvc-gate-eye {
+  position: absolute; right: 8px; width: 34px; height: 34px;
+  border: none; background: transparent; color: #64748B;
+  font-size: 17px; cursor: pointer; display: grid; place-items: center; border-radius: 8px;
+}
+.tvc-gate-opts {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 13px; color: #334155;
+}
+.tvc-gate-rem {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600;
+}
+.tvc-gate-rem input { width: 17px; height: 17px; accent-color: #165B9E; margin: 0; }
+.tvc-gate-forgot {
+  background: none; border: none; padding: 0; color: #165B9E;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.tvc-gate-err {
+  min-height: 18px; font-size: 12.5px; font-weight: 700; color: #DC2626; text-align: center;
+}
+.tvc-gate-btn {
+  height: 48px; width: 100%; border: none; border-radius: 11px;
+  background: linear-gradient(135deg, #1761A8 0%, #103A6E 100%);
+  color: #FFFFFF; font-size: 15.5px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 8px 20px rgba(16, 58, 110, 0.30);
+  transition: transform .12s, opacity .15s;
+}
+.tvc-gate-btn:active { transform: scale(0.985); }
+.tvc-gate-btn:disabled { opacity: 0.65; cursor: wait; }
+.tvc-gate-motto {
+  text-align: center; font-size: 11.5px; color: #64748B; font-weight: 600;
+  border-top: 1px solid #E2E8F0; padding-top: 10px; margin-top: 2px;
+}
+.tvc-gate-ribbon {
+  background: linear-gradient(90deg, #0D3566 0%, #15518E 55%, #0B2A52 100%);
+  color: #E2EEFA; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px;
+  position: relative; z-index: 2;
+}
+.tvc-gate-ribbon span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Desktop / Landscape Tablet: align frosted card seamlessly on the right matching the Smart Feed Mill hero artwork */
+@media (min-width: 860px) {
+  #tvc-login-gate {
+    background-image: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(16,46,88,0.12) 100%), url("${loginBgDataUri}");
+    background-position: center center;
+  }
+  .tvc-gate-brand-mini { display: none; }
+  .tvc-gate-top { justify-content: flex-end; }
+  .tvc-gate-main { justify-content: flex-end; padding-right: clamp(28px, 4.8vw, 76px); }
+  .tvc-gate-card { width: min(375px, 34vw); min-width: 320px; }
+}
 
 #p70-chip { display: none !important; }`;
   html = html.slice(0, sIdx) + replacementCss + html.slice(eIdx);
@@ -320,8 +475,10 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   const LS_USERS = 'tvc_rbac_users_v2';
   const LS_USERS_LEGACY = 'tvc_rbac_users_v1';
   const LS_SESSION = 'tvc_rbac_session_v1';
+  const SS_SESSION = 'tvc_rbac_session_temp_v1';
   const LS_SHEETS = 'tfg_tw1_pro130_gsheets_v1';
   const LS_ADMIN_HASH = 'tfg_p143_admin_pin_v1';
+  const LOGIN_LOGO_URI = ${JSON.stringify(loginLogoDataUri)};
 
   const PAGE_DEFS = [
     { key: '3d',        icon: '🏭', vi: '3D Nhà Máy & Lò hơi CN7',              en: '3D Plant & CN7 Boiler' },
@@ -549,17 +706,42 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     };
   }
 
-  function getCurrentUser() {
+  function readStoredSession() {
     try {
-      const sess = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
-      if (sess && sess.username) {
-        const found = users.find(function (u) { return u.username === sess.username; });
-        if (found && found.active && (!sess.pinHash || found.pinHash === sess.pinHash)) {
-          return found;
-        }
-        localStorage.removeItem(LS_SESSION);
-      }
+      const s1 = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
+      if (s1 && s1.username) return { data: s1, store: 'local' };
     } catch (e) {}
+    try {
+      const s2 = JSON.parse(sessionStorage.getItem(SS_SESSION) || 'null');
+      if (s2 && s2.username) return { data: s2, store: 'session' };
+    } catch (e) {}
+    return null;
+  }
+
+  function clearStoredSession() {
+    try { localStorage.removeItem(LS_SESSION); } catch (e) {}
+    try { sessionStorage.removeItem(SS_SESSION); } catch (e) {}
+  }
+
+  function saveStoredSession(userObj, remember) {
+    const payload = JSON.stringify({ username: userObj.username, pinHash: userObj.pinHash, at: Date.now() });
+    clearStoredSession();
+    if (remember === false) {
+      try { sessionStorage.setItem(SS_SESSION, payload); } catch (e) {}
+    } else {
+      try { localStorage.setItem(LS_SESSION, payload); } catch (e) {}
+    }
+  }
+
+  function getCurrentUser() {
+    const rec = readStoredSession();
+    if (rec && rec.data && rec.data.username) {
+      const found = users.find(function (u) { return u.username === rec.data.username; });
+      if (found && found.active && (!rec.data.pinHash || found.pinHash === rec.data.pinHash)) {
+        return found;
+      }
+      clearStoredSession();
+    }
     return getGuestUser();
   }
 
@@ -642,10 +824,148 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     syncingP146 = false;
   }
 
+  function ensureLoginGate() {
+    let gate = document.getElementById('tvc-login-gate');
+    if (!gate && document.body) {
+      gate = document.createElement('div');
+      gate.id = 'tvc-login-gate';
+      gate.setAttribute('role', 'dialog');
+      gate.setAttribute('aria-modal', 'true');
+      document.body.appendChild(gate);
+    }
+    return gate;
+  }
+
+  function renderLoginGate() {
+    const gate = ensureLoginGate();
+    if (!gate) return;
+    const prevUser = (gate.querySelector('#tvc-gate-user') && gate.querySelector('#tvc-gate-user').value) || '';
+    const prevRem = gate.querySelector('#tvc-gate-rem') ? gate.querySelector('#tvc-gate-rem').checked : true;
+    const en = isEn();
+    const logoImg = LOGIN_LOGO_URI ? '<img src="' + LOGIN_LOGO_URI + '" alt="Thai Viet Corporation">' : '';
+
+    gate.innerHTML =
+      '<div class="tvc-gate-top">' +
+        '<div class="tvc-gate-brand-mini">' + logoImg + '<span>Smart Feed Mill</span></div>' +
+        '<div class="tvc-gate-lang" role="group">' +
+          '<button type="button" data-glang="vi" class="' + (!en ? 'on' : '') + '">VI</button>' +
+          '<button type="button" data-glang="en" class="' + (en ? 'on' : '') + '">EN</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tvc-gate-main">' +
+        '<form class="tvc-gate-card" id="tvc-gate-form" autocomplete="on">' +
+          '<div class="tvc-gate-logo">' +
+            logoImg +
+            '<h1>' + t('Đăng nhập Smart Feed Mill', 'Login to Smart Feed Mill') + '</h1>' +
+            '<p>' + t('Hệ thống Quản lý Thiết bị Thai Viet Corporation', 'Manage your equipment smarter') + '</p>' +
+          '</div>' +
+          '<div class="tvc-gate-field">' +
+            '<span class="ic">👤</span>' +
+            '<input id="tvc-gate-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="' + esc(prevUser) + '" placeholder="' + t('Tên đăng nhập (Username)', 'Username') + '" required>' +
+          '</div>' +
+          '<div class="tvc-gate-field">' +
+            '<span class="ic">🔒</span>' +
+            '<input id="tvc-gate-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="' + t('Mật khẩu / Mã PIN', 'Password / PIN') + '" required>' +
+            '<button type="button" class="tvc-gate-eye" id="tvc-gate-eye" aria-label="Toggle password">👁️</button>' +
+          '</div>' +
+          '<div class="tvc-gate-opts">' +
+            '<label class="tvc-gate-rem"><input type="checkbox" id="tvc-gate-rem"' + (prevRem ? ' checked' : '') + '> ' + t('Ghi nhớ đăng nhập', 'Remember me') + '</label>' +
+            '<button type="button" class="tvc-gate-forgot" id="tvc-gate-forgot">' + t('Quên mật khẩu?', 'Forgot password?') + '</button>' +
+          '</div>' +
+          '<div class="tvc-gate-err" id="tvc-gate-err"></div>' +
+          '<button type="submit" class="tvc-gate-btn" id="tvc-gate-submit">➡️ ' + t('Đăng nhập', 'Login') + '</button>' +
+          '<div class="tvc-gate-motto">Together for a Smarter Feed Mill • Thai Viet Corporation</div>' +
+        '</form>' +
+      '</div>' +
+      '<div class="tvc-gate-ribbon">' +
+        '<span>🏭 Feed Mill</span>' +
+        '<span>🛡️ Reliable Operation</span>' +
+        '<span>🌱 Green Future</span>' +
+      '</div>';
+
+    gate.querySelectorAll('[data-glang]').forEach(function (b) {
+      b.onclick = function () {
+        const lang = b.getAttribute('data-glang');
+        try {
+          if (window.p144I18n && typeof window.p144I18n.setLang === 'function') window.p144I18n.setLang(lang, true);
+          else localStorage.setItem('tvc_app_lang_v1', lang);
+        } catch (e) {}
+        renderLoginGate();
+      };
+    });
+
+    const eyeBtn = gate.querySelector('#tvc-gate-eye');
+    const pinEl = gate.querySelector('#tvc-gate-pin');
+    if (eyeBtn && pinEl) {
+      eyeBtn.onclick = function () {
+        const isPwd = pinEl.type === 'password';
+        pinEl.type = isPwd ? 'text' : 'password';
+        eyeBtn.textContent = isPwd ? '🙈' : '👁️';
+      };
+    }
+
+    const forgotBtn = gate.querySelector('#tvc-gate-forgot');
+    if (forgotBtn) {
+      forgotBtn.onclick = function () {
+        const err = gate.querySelector('#tvc-gate-err');
+        if (err) {
+          err.style.color = '#165B9E';
+          err.textContent = t('Vui lòng liên hệ Admin để cấp tài khoản hoặc đặt lại mã PIN.', 'Please contact Admin to create an account or reset your PIN.');
+        }
+      };
+    }
+
+    const form = gate.querySelector('#tvc-gate-form');
+    if (form) {
+      form.onsubmit = async function (ev) {
+        ev.preventDefault();
+        const uEl = gate.querySelector('#tvc-gate-user');
+        const pEl = gate.querySelector('#tvc-gate-pin');
+        const rEl = gate.querySelector('#tvc-gate-rem');
+        const errEl = gate.querySelector('#tvc-gate-err');
+        const btnEl = gate.querySelector('#tvc-gate-submit');
+        const uname = (uEl && uEl.value || '').trim();
+        const pin = (pEl && pEl.value || '').trim();
+        const remember = rEl ? !!rEl.checked : true;
+
+        if (errEl) { errEl.style.color = '#DC2626'; errEl.textContent = ''; }
+        if (!uname || !pin) {
+          if (errEl) errEl.textContent = t('Vui lòng nhập đầy đủ Tên đăng nhập và Mã PIN.', 'Please enter both Username and Password/PIN.');
+          return;
+        }
+
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = '⏳ ' + t('Đang kiểm tra tài khoản...', 'Signing in...');
+        }
+
+        // First try local cache; if not matched, silently pull latest Hidden Vault from server and retry!
+        let res = loginWith(uname, pin, remember);
+        if (!res.ok) {
+          await pullUsers(true);
+          res = loginWith(uname, pin, remember);
+        }
+
+        if (!res.ok) {
+          if (errEl) errEl.textContent = res.err;
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = '➡️ ' + t('Đăng nhập', 'Login');
+          }
+          if (pEl) { pEl.value = ''; pEl.focus(); }
+          return;
+        }
+
+        toast('✅ ' + t('Xin chào ', 'Welcome ') + res.user.fullName + '!');
+      };
+    }
+  }
+
   function applyUi() {
     const u = getCurrentUser();
     const adm = isAdmin();
     const guest = !!u.isGuest;
+    document.body.classList.toggle('tvc-must-login', guest);
     document.body.classList.toggle('tvc-guest', guest);
     document.body.classList.toggle('p143-role-admin', adm);
     document.body.classList.toggle('p143-role-user', !adm);
@@ -662,28 +982,21 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 
     syncToPro146Pages(u);
 
-    // If Guest somehow landed on a non-3D tab or open drawer, force cleanly back to 3D read-only
     if (guest) {
+      const gate = ensureLoginGate();
+      if (gate && !gate.innerHTML) renderLoginGate();
       try {
-        if (typeof window.currentTab !== 'undefined' && window.currentTab !== '3d' && typeof window.switchTab === 'function') {
-          window.switchTab('3d');
-        }
         document.body.classList.remove('p143-ai-open');
         const aiDr = document.getElementById('tvc-ai-drawer');
         if (aiDr) aiDr.classList.remove('open', 'on');
+        closeModal();
       } catch (e) {}
-    }
-
-    // Crisp unobtrusive Guest read-only banner (tap to sign in)
-    let gb = document.getElementById('tvc-guest-banner');
-    if (!gb && document.body) {
-      gb = document.createElement('div');
-      gb.id = 'tvc-guest-banner';
-      gb.onclick = function () { openModal('account'); };
-      document.body.appendChild(gb);
-    }
-    if (gb) {
-      gb.textContent = t('👁️ Chế độ tham khảo 3D • Chạm để Đăng nhập', '👁️ 3D View Only • Tap to Sign In');
+    } else {
+      const gate = document.getElementById('tvc-login-gate');
+      if (gate) {
+        const btn = gate.querySelector('#tvc-gate-submit');
+        if (btn) { btn.disabled = false; btn.textContent = '➡️ ' + t('Đăng nhập', 'Login'); }
+      }
     }
 
     const chip = document.getElementById('p143-role-chip');
@@ -857,15 +1170,13 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     return userObj.pinHash === hashPin(raw) || userObj.pinHash === raw;
   }
 
-  function loginWith(username, pin) {
+  function loginWith(username, pin, remember) {
     const uname = String(username || '').trim().toLowerCase();
     const found = users.find(function (u) { return u.username === uname; });
     if (!found) return { ok: false, err: t('Không tìm thấy tài khoản "' + uname + '".', 'Account "' + uname + '" not found.') };
     if (!found.active) return { ok: false, err: t('Tài khoản này đang bị Admin khóa.', 'This account is locked by Admin.') };
-    if (!verifyPin(found, pin)) return { ok: false, err: t('Mã PIN không chính xác.', 'Incorrect PIN.') };
-    try {
-      localStorage.setItem(LS_SESSION, JSON.stringify({ username: found.username, pinHash: found.pinHash, at: Date.now() }));
-    } catch (e) {}
+    if (!verifyPin(found, pin)) return { ok: false, err: t('Mật khẩu / Mã PIN không chính xác.', 'Incorrect Password / PIN.') };
+    saveStoredSession(found, remember !== false);
     applyUi();
     // Immediately pull full plant data from Google Sheets for logged-in authorized user
     setTimeout(function () {
@@ -877,11 +1188,13 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   }
 
   function logout() {
-    try { localStorage.removeItem(LS_SESSION); } catch (e) {}
+    clearStoredSession();
     editingUser = null;
     modalTab = 'account';
+    closeModal();
+    renderLoginGate();
     applyUi();
-    toast(t('Đã đăng xuất về chế độ Người xem (Chỉ 3D).', 'Signed out to Guest Viewer (3D Only).'));
+    toast(t('Đã đăng xuất. Vui lòng đăng nhập lại để tiếp tục.', 'Signed out. Please sign in to continue.'));
   }
 
   function ensureModal() {
@@ -1185,7 +1498,7 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     if (pinInp) pinInp.onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
 
     const logoutBtn = m.querySelector('#tvc-logout-btn');
-    if (logoutBtn) logoutBtn.onclick = function () { logout(); renderModal(); };
+    if (logoutBtn) logoutBtn.onclick = function () { logout(); };
 
     const myPinToggle = m.querySelector('#tvc-my-pin-toggle');
     if (myPinToggle) {

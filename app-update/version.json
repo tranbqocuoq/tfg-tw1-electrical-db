@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 19,
-  "apkVersionName": "1.57.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.57.0/ThaiVietEquipment-v1.57.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.57.0 (Đồng bộ PRO 155 v3 mới nhất từ Gemini/NotebookLM cho cả Android & iOS) — Sửa chuẩn thứ tự Sàng trống ID1113/1208/1308 không va chạm trên TW1 & TW2, đảo cân phối trộn SCALE 4-3-2-1 và cập nhật đủ 30 vít tải TW1 + 30 vít tải TW2, bổ sung chi tiết 3D 1:1 Tháp 2 (CN3.2: phễu cân Mettler Toledo, lọc bụi, nam châm, 5 phễu SUS304, 2 băng tải bao 25m vào kho CN2.1), menu Cài đặt chung mobile p153-, cùng chế độ Chưa đăng nhập chỉ xem 3D & Kho User ẩn v10.",
-  "htmlVersion": 157,
-  "htmlLabel": "PRO 157 (PRO 155 v3: TW1/TW2 Drum Sieve + Scale 4-3-2-1 + Tower 2 3D 1:1)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.57.0/TFG_TW1_TW2_PRO155_v3_FULL.html",
-  "htmlNotes": "Đồng bộ PRO 155 v3 mới nhất (TW1/TW2 Sàng trống + Cân phối trộn 4-3-2-1 + 3D 1:1 Tháp 2 CN3.2 + Menu mobile p153-) cho cả Android & iOS, tích hợp đầy đủ Chế độ Guest chỉ 3D, Kho User ẩn v10, Giao diện BI Sáng, Đồ họa 90/120Hz an toàn, Downtime 17 cột & AI v2 VI/EN."
+  "apkVersionCode": 20,
+  "apkVersionName": "1.58.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.58.0/ThaiVietEquipment-v1.58.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.58.0 (Màn hình Đăng nhập bắt buộc Smart Feed Mill cho cả Android & iOS) — Khi mở app bắt buộc phải đăng nhập tài khoản User/Admin mới có thể vào thao tác (giao diện đăng nhập chuẩn Thai Viet Corporation Smart Feed Mill kèm nút Hiện/Ẩn mật khẩu, Ghi nhớ đăng nhập, chọn VI/EN, tự động đồng bộ Kho User ẩn v10 để User mới tạo đăng nhập được ngay).",
+  "htmlVersion": 158,
+  "htmlLabel": "PRO 158 (Mandatory Smart Feed Mill Login Gate + PRO 155 v3)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.58.0/TFG_TW1_TW2_PRO158_LOGIN_GATE.html",
+  "htmlNotes": "Tích hợp màn hình Đăng nhập bắt buộc Smart Feed Mill (Thai Viet Corporation) khi mở app trên cả Android & iOS + PRO 155 v3 + Kho User ẩn v10 + Giao diện BI Sáng + Đồ họa 90/120Hz an toàn."
 }
