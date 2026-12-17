@@ -1,5 +1,5 @@
-/* Thai Viet Equipment — Network-First iOS/Web PWA Service Worker (v1.56.0) */
-const CACHE_NAME = 'tvc-equip-pwa-v156';
+/* Thai Viet Equipment — Network-First iOS/Web PWA Service Worker (v1.57.0) */
+const CACHE_NAME = 'tvc-equip-pwa-v157';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png'];
 
 self.addEventListener('install', (event) => {

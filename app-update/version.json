@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 18,
-  "apkVersionName": "1.56.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.56.0/ThaiVietEquipment-v1.56.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.56.0 (Khóa tuyệt đối chế độ Chưa đăng nhập chỉ tham khảo 3D + User do Admin cấp quyền đồng bộ toàn bộ) — Khi chưa đăng nhập: ẩn & khóa hoàn toàn mọi trang/chức năng (AI, Downtime, Spare, Tìm kiếm, MDB/E-STOP, Xuất/Đồng bộ), chỉ cho xoay/xem 3D Nhà Máy. User do Admin cấp quyền sẽ tự động đồng bộ toàn bộ dữ liệu 2 chiều ngay khi đăng nhập và mỗi lần mở lại app.",
-  "htmlVersion": 156,
-  "htmlLabel": "PRO 156 (Strict 3D-Only Guest + Full User Sync + PRO 155)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.56.0/TFG_TW1_TW2_PRO156_STRICT_GUEST_3D.html",
-  "htmlNotes": "Chế độ chưa đăng nhập chỉ tham khảo 3D (khóa 100% thao tác khác); User do Admin tạo & cấp quyền được đồng bộ toàn bộ 2 chiều tự động; giữ trọn PRO 155 (Bầu trời & 42 mây 3D, Lò hơi 20T/h, Giao diện Sáng BI, Kho User ẩn v10)."
+  "apkVersionCode": 19,
+  "apkVersionName": "1.57.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.57.0/ThaiVietEquipment-v1.57.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.57.0 (Đồng bộ PRO 155 v3 mới nhất từ Gemini/NotebookLM cho cả Android & iOS) — Sửa chuẩn thứ tự Sàng trống ID1113/1208/1308 không va chạm trên TW1 & TW2, đảo cân phối trộn SCALE 4-3-2-1 và cập nhật đủ 30 vít tải TW1 + 30 vít tải TW2, bổ sung chi tiết 3D 1:1 Tháp 2 (CN3.2: phễu cân Mettler Toledo, lọc bụi, nam châm, 5 phễu SUS304, 2 băng tải bao 25m vào kho CN2.1), menu Cài đặt chung mobile p153-, cùng chế độ Chưa đăng nhập chỉ xem 3D & Kho User ẩn v10.",
+  "htmlVersion": 157,
+  "htmlLabel": "PRO 157 (PRO 155 v3: TW1/TW2 Drum Sieve + Scale 4-3-2-1 + Tower 2 3D 1:1)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.57.0/TFG_TW1_TW2_PRO155_v3_FULL.html",
+  "htmlNotes": "Đồng bộ PRO 155 v3 mới nhất (TW1/TW2 Sàng trống + Cân phối trộn 4-3-2-1 + 3D 1:1 Tháp 2 CN3.2 + Menu mobile p153-) cho cả Android & iOS, tích hợp đầy đủ Chế độ Guest chỉ 3D, Kho User ẩn v10, Giao diện BI Sáng, Đồ họa 90/120Hz an toàn, Downtime 17 cột & AI v2 VI/EN."
 }

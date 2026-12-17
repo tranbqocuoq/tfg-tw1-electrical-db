@@ -10,7 +10,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Không mua nguyên bộ ACB 5000A/2500A; dự phòng cuộn cắt MX để đảm bảo cắt E-Stop & bảo vệ MBA TR1/TR2",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-02",
@@ -23,7 +23,7 @@
     "unit": "Bộ",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Mất tín hiệu trạng thái ACB về PLC/SCADA khi tiếp điểm bị oxy hóa",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-03",
@@ -36,7 +36,7 @@
     "unit": "Bộ",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Phụ kiện đặc chủng cho bảo vệ chạm đất (Earth Fault) trên ACB tổng",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-04",
@@ -49,7 +49,7 @@
     "unit": "Cái",
     "location_bin": "MDB2 F1–F4 (GH*), MDB3 F1–F5 (PM*)",
     "compatible_feeders": "Lộ máy nghiền 315kW & ép viên 350–450kW; dừng máy kéo dài nếu kẹt cơ cấu đóng cắt",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-05",
@@ -62,7 +62,7 @@
     "unit": "Cái",
     "location_bin": "MDB2 F5–F9 (EX*, EH*, GPV1510)",
     "compatible_feeders": "Bảo vệ lộ Extruder 160–200kW và Hammer Mill Extruder",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-06",
@@ -75,7 +75,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3 (Lộ 18.5–75kW)",
     "compatible_feeders": "Dự phòng 2–3 cái dải 100AT & 200AT cho quạt hút 75kW, Mixer BM1106 và gầu tải chính",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-07",
@@ -88,7 +88,7 @@
     "unit": "Cái",
     "location_bin": "MDB2 F1–F4, MDB3 F3–F5",
     "compatible_feeders": "Đóng cắt Sao-Tam giác dòng cực lớn 24/7; cháy rỗ tiếp điểm chính nếu kẹt tải",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-08",
@@ -101,7 +101,7 @@
     "unit": "Cái",
     "location_bin": "MDB2 F5–F9, MDB3 F6–F7 (BM1106)",
     "compatible_feeders": "Mạch Y-D & Đảo chiều F/R (EH105/205, EX123/223, BM1106)",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-09",
@@ -114,7 +114,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3 (Type G/H/N)",
     "compatible_feeders": "Cuộn coil 220VAC ngậm liên tục 24/7; tiếp điểm phụ 53-54 dễ mòn gây mất feedback RUN",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-10",
@@ -127,7 +127,7 @@
     "unit": "Cái",
     "location_bin": "MDB1 (SC125–SC265 Type C), MDB3",
     "compatible_feeders": "Số lượng lắp đặt rất lớn cho các băng tải xích và vít tải chạy liên tục",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-11",
@@ -140,7 +140,7 @@
     "unit": "Cái",
     "location_bin": "MDB2 (GH*, EX*, EH*), MDB3 (PM*)",
     "compatible_feeders": "Bảo vệ quá tải động cơ chính; lỗi điện tử khiến không reset được mạch",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-12",
@@ -153,7 +153,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Môi trường nhiệt độ tủ cao 24/7 dễ làm trôi ngưỡng dòng tác động",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-13",
@@ -166,7 +166,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3 (Toàn bộ DOL & VSD nhỏ)",
     "compatible_feeders": "Tần suất trip cao nhất khi kẹt vít tải/băng tải cục bộ; cần đổi nhanh plug-and-play",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-14",
@@ -179,7 +179,7 @@
     "unit": "Bộ",
     "location_bin": "MDB3 F105/F113 (Type O), F127–131 (PS1x13), MDB2",
     "compatible_feeders": "Gồm 2× ACS580-01-05A7-4 + 1× ACS580-01-07A3-4 (khớp 100% Sheet 4); kéo 16 vít Micro & 5 vít cấp Pellet",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-15",
@@ -192,7 +192,7 @@
     "unit": "Bộ",
     "location_bin": "MDB1 F34 (SC105), MDB3 F22–F50 (Type F/P/T)",
     "compatible_feeders": "Gồm 1× 025A-4 + 1× 032A-4 (khớp Sheet 4); kéo 5 Hygienizer PH1x15 & VSD 1:9/1:6 vít cân BS1023–1046",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-16",
@@ -205,7 +205,7 @@
     "unit": "Bộ",
     "location_bin": "MDB2 F10 (GD1513), F18/19 (ED129/229)",
     "compatible_feeders": "Dự phòng 1× 062A-4 (30kW); lộ 45kW dùng phương án hoán đổi từ bộ 75kW dự phòng khi khẩn cấp",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-17",
@@ -218,7 +218,7 @@
     "unit": "Bộ",
     "location_bin": "MDB3 F8–F12 (Quạt Cooler PD1124–1524)",
     "compatible_feeders": "Dùng chung mã cho cả 5 dây chuyền Ép viên; dự phòng 1 bộ lắp thay ngay trong 30 phút",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-18",
@@ -231,7 +231,7 @@
     "unit": "Bộ",
     "location_bin": "MDB3 F1–F2 (PM1117, PM1217 Type M)",
     "compatible_feeders": "Chi phí tủ 450kW rất cao → dự phòng 1 bộ Quạt làm mát tủ, cầu chì bán dẫn & bo điều khiển ZCU (khớp Sheet 4)",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-19",
@@ -244,7 +244,7 @@
     "unit": "Bộ",
     "location_bin": "MDB1–3, PCCB1, RTU1–3, SILO",
     "compatible_feeders": "Sập nguồn 24VDC làm mất toàn bộ điều khiển PLC, van điện từ và bộ bảo vệ Micrologic",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-20",
@@ -257,7 +257,7 @@
     "unit": "Cái",
     "location_bin": "MDB1–3, PCCB1, RTU1–3",
     "compatible_feeders": "Ngậm điện 24/7 cho lệnh PLC Start/Stop, Run/OL và mạch liên động van điện từ",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-21",
@@ -270,7 +270,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Chuyển mạch Sao–Tam giác; hỏng timer gây nhảy quá tải hoặc không chuyển Tam giác",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-22",
@@ -283,7 +283,7 @@
     "unit": "Cái",
     "location_bin": "MDB1–3 (Lộ tổng & F1–F9)",
     "compatible_feeders": "Lỗi cổng RS485 gây mất dữ liệu dòng tải máy nghiền/ép viên trên SCADA",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-23",
@@ -296,7 +296,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Bảo vệ mất pha/ngược pha thanh cái tổng; dễ lỗi linh kiện sau sốc áp lưới",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-24",
@@ -309,7 +309,7 @@
     "unit": "Module",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Thay ngay khi cửa sổ chỉ thị chuyển màu đỏ sau đợt giông sét",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-25",
@@ -322,7 +322,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Tiêu hao cao nhất do đèn sáng 24/7 và cầu chì đứt khi chập dây hiện trường",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-26",
@@ -335,7 +335,7 @@
     "unit": "Cái",
     "location_bin": "MDB1, MDB2, MDB3",
     "compatible_feeders": "Độ bền cao; chỉ dự phòng ít cho các lộ động cơ tải nặng PM2230",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-27",
@@ -348,7 +348,7 @@
     "unit": "Module",
     "location_bin": "PCCB1, RTU1–3, SILO_PCCB1",
     "compatible_feeders": "Số lượng lớn nhất hệ thống; chập nguồn 24VDC hiện trường dễ cháy nhóm chân DI",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-28",
@@ -361,7 +361,7 @@
     "unit": "Module",
     "location_bin": "PCCB1, RTU1–3, SILO_PCCB1",
     "compatible_feeders": "Đóng cắt cuộn relay SLR cho 365 van & 200+ motor; rủi ro cháy transistor khi ngắn mạch",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-29",
@@ -374,7 +374,7 @@
     "unit": "Module",
     "location_bin": "PCCB1, SILO_PCCB1",
     "compatible_feeders": "Đọc PT100, dòng CT, áp suất và xuất tốc độ 4–20mA cho biến tần ABB ACS580",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-30",
@@ -387,7 +387,7 @@
     "unit": "Module",
     "location_bin": "PCCB1, RTU1–3, SILO_PCCB1",
     "compatible_feeders": "Đứt cầu nối CC-Link IE làm tê liệt cả 1 tầng RTU; RJ71C24-R4 giao tiếp 11 đầu cân",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-31",
@@ -400,7 +400,7 @@
     "unit": "Bộ",
     "location_bin": "PCCB1 (R32CPU), SILO_PCCB1 (R16CPU)",
     "compatible_feeders": "Dự phòng 1 bộ nguồn R61P & thẻ SD sao lưu chương trình chuẩn để phục hồi nhanh",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-32",
@@ -413,7 +413,7 @@
     "unit": "Bộ",
     "location_bin": "PCCB1 Card 3–8 (Scale 1–7, PX1, LQ, Loadout 1–2)",
     "compatible_feeders": "Hỏng 1 đầu cân Scale 1–4 làm dừng hoàn toàn mẻ trộn 8T BM1106",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-33",
@@ -426,7 +426,7 @@
     "unit": "Cái",
     "location_bin": "7× Batch Scale, PX1, LQ, 2× Loadout, 5× Fat Spray",
     "compatible_feeders": "Dễ hỏng do quá tải cơ khí, ẩm ướt (Liquid/Fat Spray) hoặc hàn điện gần phễu cân",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-34",
@@ -439,7 +439,7 @@
     "unit": "Cái",
     "location_bin": "82× Chain Conveyor (SC*, IC*, BC*, OC*, EC*)",
     "compatible_feeders": "Lắp ở vùng nhiều bụi cám & rung động cao; hỏng cảm biến gây báo lỗi đứt xích giả dừng chuyền",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-35",
@@ -452,7 +452,7 @@
     "unit": "Cái",
     "location_bin": "35× Bucket Elevator (IB*, GB*, BB*, PB*, SB*)",
     "compatible_feeders": "Bắt buộc để phát hiện trượt dây gầu chống cháy nổ bụi; cần luôn có sẵn trong kho",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-36",
@@ -465,7 +465,7 @@
     "unit": "Cái",
     "location_bin": "365 van khí nén (328 VLV + 36 TWV + 1 3WV SW115 • 2 cái/van)",
     "compatible_feeders": "Số lượng lớn nhất nhà máy (2 cái Mở/Đóng mỗi van); dễ đứt dây hoặc gãy kẹp do rung",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-37",
@@ -478,7 +478,7 @@
     "unit": "Cái",
     "location_bin": "Batch Mixer 8T BM1106 (Cửa Bomb-bay)",
     "compatible_feeders": "Không có tín hiệu ĐÓNG cửa Bomb-bay thì PLC khóa không cho cân xả mẻ trộn mới",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-38",
@@ -491,7 +491,7 @@
     "unit": "Cái",
     "location_bin": "22× Bag Filter (110m², 68m², 45m², 30m²)",
     "compatible_feeders": "Giám sát áp suất khí giũ túi 0.7 MPa; lỗi cảm biến gây mất giũ bụi nghẹt túi lọc",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-39",
@@ -504,7 +504,7 @@
     "unit": "Bộ",
     "location_bin": "22× Bag Filter & 77× Dust Collector",
     "compatible_feeders": "Nước/dầu trong khí nén làm hỏng auto-drain & tắc lõi lọc nếu không thay định kỳ",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-40",
@@ -517,7 +517,7 @@
     "unit": "Cái",
     "location_bin": "Hệ thống khí nén & Bag Filter toàn nhà máy",
     "compatible_feeders": "Hỏng kim rung hoặc mờ mặt kính do bụi cám",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-41",
@@ -530,7 +530,7 @@
     "unit": "Cái",
     "location_bin": "4× Hammer Mill, 5× Pellet Mill, 5× Hygienizer, 2× Extruder, MBA",
     "compatible_feeders": "Bảo vệ cháy ổ bi SKF SNL & kiểm soát nhiệt ép viên/đùn; hỏng đầu dò gây trip máy chính",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-42",
@@ -543,7 +543,7 @@
     "unit": "Cái",
     "location_bin": "Batching(97), Packing(86), Pellet(65), Grinding(58), Silo(22), Ext(10), Pre(3), Liq(2)",
     "compatible_feeders": "Khớp đủ 343 cảm biến mức trong P2_REG; mòn hộp số cánh xoay 24/7; tối quan trọng cho ILK-EX223-STEAM",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-43",
@@ -556,7 +556,7 @@
     "unit": "Bộ",
     "location_bin": "Batch Mixer 8T BM1106 (EL.+5.40m)",
     "compatible_feeders": "Cửa Bomb-bay đóng mở mỗi 3–4 phút (24/7); xì khí phớt làm hở cửa lọt bột trộn",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-44",
@@ -569,7 +569,7 @@
     "unit": "Cái",
     "location_bin": "Batch Mixer 8T BM1106",
     "compatible_feeders": "Thiết bị đơn lẻ trọng yếu (single point of failure); dự phòng 1 cây thay thế khẩn cấp",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-45",
@@ -582,7 +582,7 @@
     "unit": "Bộ",
     "location_bin": "328× Slide Valve + 36× Two-Way + 1× Three-Way (SW115)",
     "compatible_feeders": "Chi phí thấp, phục hồi nhanh xi lanh xì hơi tại xưởng mà không cần thay cả thân",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-46",
@@ -595,7 +595,7 @@
     "unit": "Cái",
     "location_bin": "GP1101–1122, BP1101–1702, PP1109–1512, OP1101–1140, SW115",
     "compatible_feeders": "Dự phòng 2–3 cây cho mỗi đường kính bore tiêu chuẩn (ưu tiên loại chịu nhiệt gần Cooler)",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-47",
@@ -608,7 +608,7 @@
     "unit": "Cái",
     "location_bin": "Mixer 2000L PM1107, Mixer 8T, 365 van trượt/chia ngả (gồm SW115)",
     "compatible_feeders": "Kẹt lõi trượt do dầu/ẩm khí nén hoặc cháy cuộn coil 24VDC do đóng cắt liên tục",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-48",
@@ -621,7 +621,7 @@
     "unit": "Bộ",
     "location_bin": "22× Bag Filter (110m², 68m², 45m², 30m²) & 77× DC",
     "compatible_feeders": "Màng Continental Nitrile tuổi thọ 1 triệu xung (~1–3 năm); rách 1 màng gây tụt áp cả bình góp",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-49",
@@ -634,7 +634,7 @@
     "unit": "Bộ",
     "location_bin": "22× Bag Filter toàn nhà máy",
     "compatible_feeders": "Hỏng bo timer làm ngừng giũ bụi dẫn tới nghẹt túi, giảm lực hút máy nghiền",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-50",
@@ -647,7 +647,7 @@
     "unit": "Cái",
     "location_bin": "22× Turn Head (IT*, GT*, BT*, PT* — 4 đến 10 cổng/bộ)",
     "compatible_feeders": "Tiếp điểm tác động liên tục mỗi lần chuyển bin; lỗi công tắc làm Turn Head quay quá điểm",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-51",
@@ -660,7 +660,7 @@
     "unit": "Cái",
     "location_bin": "Cửa bảo trì 4× Hammer Mill, 5× Pellet Mill, Mixer",
     "compatible_feeders": "Liên động an toàn mở cửa; hỏng công tắc khiến không thể khởi động máy nghiền/ép viên",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-52",
@@ -673,7 +673,7 @@
     "unit": "Cái",
     "location_bin": "Cửa kiểm tra Batch Mixer 8T BM1106 & vùng ẩm",
     "compatible_feeders": "Chuyên dùng vùng kín nước/bụi nặng; thời gian nhập hàng chính hãng lâu",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-53",
@@ -686,7 +686,7 @@
     "unit": "Bộ",
     "location_bin": "PM1107, BFC1111, ED129/229, Gầu tải 37kW",
     "compatible_feeders": "Dự phòng tối thiểu 1 motor đại diện cho nhóm 11kW, 18.5kW và 37kW để thay nhanh",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-54",
@@ -699,7 +699,7 @@
     "unit": "Bộ",
     "location_bin": "BM1106/1106.1 (×2) & Quạt Cooler PD1124–1524 (×5)",
     "compatible_feeders": "Dùng chung đúng 1 mã cho 7 vị trí trọng yếu — dự phòng 1 bộ giúp cứu nguy cả Mixing & Pelleting",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-55",
@@ -712,7 +712,7 @@
     "unit": "Bộ",
     "location_bin": "GH1110–1410 (315kW), PM1117–1517 (355kW), EX123/223, EH105/205",
     "compatible_feeders": "Không trữ nguyên động cơ 1.6 tấn; dự phòng phụ kiện & vòng bi cách điện đầu trục",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-56",
@@ -725,7 +725,7 @@
     "unit": "Bộ",
     "location_bin": "PS1x13, PP1x16, PM1x17.2, Cooler XGC",
     "compatible_feeders": "Dùng lặp lại trên cả 5 dây chuyền Ép viên; dự phòng mỗi mã 1 bộ giúp thay nóng ngay",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-57",
@@ -738,7 +738,7 @@
     "unit": "Bộ",
     "location_bin": "Toàn bộ hộp giảm tốc SEW, Bonfiglioli A55/F41, Rossi R3EB",
     "compatible_feeders": "Rò phớt hộp số dưới môi trường bụi cám nóng làm khô dầu cháy bánh răng",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-58",
@@ -751,7 +751,7 @@
     "unit": "Cái",
     "location_bin": "Các cụm có phanh từ (Gầu tải, Băng tải nghiêng, DRN..BE2)",
     "compatible_feeders": "Linh kiện điện tử dễ hỏng; cháy BG1.5 làm bó phanh dẫn đến quá tải cháy motor",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-59",
@@ -764,7 +764,7 @@
     "unit": "Bộ",
     "location_bin": "22× Turn Head (IT*, GT*, BT*, PT*)",
     "compatible_feeders": "Dự phòng 2 bộ kích thước phổ biến (6075/6095) cho cụm phân phối đỉnh tháp",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-60",
@@ -777,7 +777,7 @@
     "unit": "Bộ",
     "location_bin": "48× Screw Feeder BS1023–1616 & Premix PS1101/1104",
     "compatible_feeders": "Chạy dừng biến tần liên tục từng giây khi cân phối trộn; dự phòng 1 bộ mỗi cỡ công suất",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-61",
@@ -790,7 +790,7 @@
     "unit": "Bộ",
     "location_bin": "GF1109–1509 & Rotary Feeder Extruder/Cooler",
     "compatible_feeders": "Hoạt động liên tục ở nhiệt độ cao trên đầu máy nghiền",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-62",
@@ -803,7 +803,7 @@
     "unit": "Cái",
     "location_bin": "5× Pellet Sieve PV1134–1530 (2 motor/sàng)",
     "compatible_feeders": "Tải rung ly tâm cực lớn 24/7; hỏng 1 motor làm mất cân bằng gãy khung sàng → trữ tối thiểu 1 cặp (2 cái)",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-63",
@@ -816,7 +816,7 @@
     "unit": "Bộ",
     "location_bin": "4× Hammer Mill 1500-1200, 2× EH105/205, 5× Pellet Mill, Gầu 49m",
     "compatible_feeders": "Vật tư hao mòn trọng yếu số 1; chạy 1500rpm 24/7 dưới tải va đập lớn",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-64",
@@ -829,7 +829,7 @@
     "unit": "Bộ",
     "location_bin": "35× Bucket Elevator, 5× Hygienizer (SNL 526), 2× Crumbler 40-180",
     "compatible_feeders": "Phớt TSN & vòng bi dễ hỏng do bụi mịn xâm nhập gối đỡ",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-65",
@@ -842,7 +842,7 @@
     "unit": "Bộ",
     "location_bin": "48× Screw Feeder, Mixer 2000L, Cooler XGC, 22× Turn Head",
     "compatible_feeders": "Số lượng lắp đặt cực lớn, chi phí thấp; thay dự phòng theo kế hoạch bảo trì định kỳ",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-66",
@@ -855,7 +855,7 @@
     "unit": "Thùng/Bộ",
     "location_bin": "Toàn bộ gối bi SNL, Hammer Mill, Pellet Mill (Bơm mỡ CP-36)",
     "compatible_feeders": "Bơm mỡ định kỳ 24/7 tránh khô mỡ cháy vòng bi",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-67",
@@ -868,7 +868,7 @@
     "unit": "Cái",
     "location_bin": "GH1110–1410 (800 búa) & EH105/205 (272 búa)",
     "compatible_feeders": "Vật tư tiêu hao cơ khí lớn nhất nhà máy; cần trữ sẵn tối thiểu 50% để đảo/thay theo ca",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-68",
@@ -881,7 +881,7 @@
     "unit": "Bộ",
     "location_bin": "GH1110–1410 & EH105/205 (giữa Motor ABB 315/160kW và Rotor)",
     "compatible_feeders": "Hấp thụ xung lực va đập trục búa; đứt lưới gây dừng máy nghiền đột ngột",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-69",
@@ -894,7 +894,7 @@
     "unit": "Bộ",
     "location_bin": "5× Pellet Mill PM1117–1517",
     "compatible_feeders": "Tiêu hao trực tiếp theo sản lượng tấn cám; Shear Pin cần trữ 20–30 cây thay ngay khi kẹt khuôn",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-70",
@@ -907,7 +907,7 @@
     "unit": "Cái",
     "location_bin": "22× Bag Filter & 77× Dust Collector",
     "compatible_feeders": "Rách túi gây phát tán bụi cám & giảm áp suất hút tại máy nghiền/nhập liệu",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-71",
@@ -920,7 +920,7 @@
     "unit": "Sợi",
     "location_bin": "5× Pellet Mill, 2× Extruder XS215, 2× Crumbler 40-180",
     "compatible_feeders": "Giãn/đứt đai do nhiệt độ cao & tải nặng 24/7; phải thay đồng bộ theo bộ (matched set)",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-72",
@@ -933,7 +933,7 @@
     "unit": "Bộ",
     "location_bin": "82× Chain Conveyor (SC*, IC*, BC*, OC*, EC*)",
     "compatible_feeders": "Mài mòn đáy máng & đứt chốt xích ở các tuyến bắp/nguyên liệu cứng (SC105, BC1107)",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-73",
@@ -946,7 +946,7 @@
     "unit": "Bộ",
     "location_bin": "Cyclone 1250, Bag Filter, Cooler XGC 24x24/28x28",
     "compatible_feeders": "Mòn cánh Teflon gây lọt khí giả vào Cyclone/Bag Filter làm giảm hiệu suất hút bụi",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-74",
@@ -959,7 +959,7 @@
     "unit": "Bộ",
     "location_bin": "35× Bucket Elevator (IB*, GB*, BB*, PB*, SB*)",
     "compatible_feeders": "Rách/gãy gầu khi gặp dị vật kim loại hoặc kẹt chân gầu",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-75",
@@ -972,7 +972,7 @@
     "unit": "Bộ",
     "location_bin": "EX123 (Pop Corn 8T) & EX223 (Full Fat Soya 10T)",
     "compatible_feeders": "Mòn khe hở trục vít làm tụt công suất & giảm chất lượng chín hồ hóa nguyên liệu",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   },
   {
     "sku": "SP-76",
@@ -985,6 +985,6 @@
     "unit": "Bộ",
     "location_bin": "Hệ thống hút bụi Bag Filter & 5× Quạt Cooler PD1124–1524",
     "compatible_feeders": "Mòn cánh do bụi cám gây rung động mạnh hỏng vòng bi trục quạt",
-    "updated_at": "2026-12-17 07:31:09"
+    "updated_at": "2026-12-17 09:02:03"
   }
 ]
