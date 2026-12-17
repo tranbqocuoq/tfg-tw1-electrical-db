@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 15,
-  "apkVersionName": "1.49.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.49.0/ThaiVietEquipment-v1.49.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.49.0 (Đồ họa Sắc nét + Tần số quét cao 90/120Hz) — App tự yêu cầu Android bật chế độ tần số quét cao nhất của màn hình; độ phân giải 3D trên điện thoại nâng từ ~1.0x lên tới 2.0x–2.5x (sắc nét hơn rõ rệt); 3 mức đồ họa đổi nhanh trong menu Thêm: Sắc nét + Mượt (mặc định, bám theo Hz của máy), Siêu nét 60 FPS, Tiết kiệm pin; hiển thị Hz đo thực tế.",
-  "htmlVersion": 149,
-  "htmlLabel": "PRO 149 (Mobile Sharp + High-Refresh Graphics)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.49.0/TFG_TW1_TW2_PRO149_MOBILE_GFX.html",
-  "htmlNotes": "Nâng độ nét 3D trên điện thoại (DPR tới 2.0–2.5), tự bám tần số quét 90/120Hz, 3 mức đồ họa, đo Hz thực tế + Giao diện BI Sáng + Kho User ẩn + Lò hơi 20T/h + AI v2 + VI/EN."
+  "apkVersionCode": 16,
+  "apkVersionName": "1.50.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.50.0/ThaiVietEquipment-v1.50.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.50.0 (Sửa triệt để lỗi không mở được app trên điện thoại ở v1.49.0 + Đồ họa Sắc nét an toàn 90/120Hz + Giao diện Sáng BI) — Sửa lỗi gọi WindowInsetsController/RefreshRate trước khi gắn cửa sổ gây văng app khi mở, khôi phục vị trí <meta charset=UTF-8>, hạ mức tiêu thụ VRAM GPU WebView tránh tràn bộ nhớ, tự động dọn cache OTA cũ và phục hồi đồ họa 3D tự động.",
+  "htmlVersion": 150,
+  "htmlLabel": "PRO 150 (Hotfix Crash + Safe Sharp 120Hz + BI Light)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.50.0/TFG_TW1_TW2_PRO150_FIXED_MOBILE.html",
+  "htmlNotes": "Bản sửa lỗi triệt để mở app trên điện thoại: giữ <meta charset=UTF-8> đầu file, tối ưu VRAM GPU 3D an toàn (1.35x–1.65x mượt 90/120Hz, 2.0x ở mức Siêu nét 60 FPS), giữ nguyên giao diện Sáng BI, Kho User ẩn v10, Lò hơi 20T/h & AI v2."
 }
