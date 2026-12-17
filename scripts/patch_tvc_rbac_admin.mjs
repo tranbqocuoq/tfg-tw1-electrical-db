@@ -135,142 +135,143 @@ body.tvc-guest #tvc-guest-banner { display: none !important; }
 
 /* Mandatory Full-Screen Smart Feed Mill Login Gate */
 body.tvc-must-login { overflow: hidden !important; }
+#tvc-login-gate, #tvc-login-gate * { box-sizing: border-box !important; }
 #tvc-login-gate {
-  position: fixed; inset: 0; z-index: 250000;
+  position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: 250000 !important;
   display: none; flex-direction: column; justify-content: space-between;
-  background-color: #164982;
-  background-image: linear-gradient(180deg, rgba(215, 236, 255, 0.24) 0%, rgba(16, 46, 88, 0.42) 100%), url("${loginBgDataUri}");
-  background-size: cover;
-  background-position: 34% center;
-  background-repeat: no-repeat;
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) 0;
-  box-sizing: border-box;
-  overflow-y: auto;
+  width: auto !important; max-width: 100% !important; overflow-x: hidden !important; overflow-y: auto !important;
+  background-color: #164982 !important;
+  background-image: linear-gradient(180deg, rgba(16, 56, 108, 0.28) 0%, rgba(12, 38, 76, 0.52) 100%), url("${loginBgDataUri}") !important;
+  background-size: cover !important;
+  background-position: 50% 45% !important;
+  background-repeat: no-repeat !important;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif !important;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) 0 !important;
   -webkit-overflow-scrolling: touch;
 }
 body.tvc-must-login #tvc-login-gate { display: flex !important; }
 
-.tvc-gate-top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 18px 0; gap: 10px; position: relative; z-index: 2;
+#tvc-login-gate .tvc-gate-top {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  padding: 12px 14px 0 !important; gap: 8px !important; width: 100% !important; position: relative; z-index: 2;
 }
-.tvc-gate-brand-mini {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,0.92); padding: 5px 12px 5px 7px;
-  border-radius: 999px; box-shadow: 0 4px 14px rgba(15, 42, 82, 0.16);
+#tvc-login-gate .tvc-gate-brand-mini {
+  display: inline-flex !important; align-items: center !important; gap: 7px !important;
+  background: rgba(255,255,255,0.94) !important; padding: 4px 12px 4px 6px !important;
+  border-radius: 999px !important; box-shadow: 0 4px 14px rgba(15, 42, 82, 0.18) !important;
 }
-.tvc-gate-brand-mini img { width: 28px; height: 28px; border-radius: 50%; object-fit: contain; }
-.tvc-gate-brand-mini span { font-size: 12px; font-weight: 800; color: #102A54; letter-spacing: 0.2px; }
-.tvc-gate-lang {
-  display: inline-flex; background: rgba(255,255,255,0.92);
-  border-radius: 999px; padding: 3px; gap: 2px;
-  box-shadow: 0 4px 14px rgba(15, 42, 82, 0.16);
+#tvc-login-gate .tvc-gate-brand-mini img { width: 26px !important; height: 26px !important; border-radius: 50% !important; object-fit: contain !important; }
+#tvc-login-gate .tvc-gate-brand-mini span { font-size: 12px !important; font-weight: 800 !important; color: #102A54 !important; }
+#tvc-login-gate .tvc-gate-lang {
+  display: inline-flex !important; background: rgba(255,255,255,0.94) !important;
+  border-radius: 999px !important; padding: 3px !important; gap: 2px !important;
+  box-shadow: 0 4px 14px rgba(15, 42, 82, 0.18) !important;
 }
-.tvc-gate-lang button {
-  border: none; background: transparent; color: #475569;
-  font-size: 11.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+#tvc-login-gate .tvc-gate-lang button {
+  border: none !important; background: transparent !important; color: #475569 !important;
+  font-size: 11.5px !important; font-weight: 800 !important; padding: 5px 11px !important;
+  min-height: 28px !important; border-radius: 999px !important; cursor: pointer !important;
 }
-.tvc-gate-lang button.on { background: #165B9E; color: #FFFFFF; }
+#tvc-login-gate .tvc-gate-lang button.on { background: #165B9E !important; color: #FFFFFF !important; }
 
-.tvc-gate-main {
-  flex: 1; display: flex; align-items: center; justify-content: center;
-  padding: 18px 16px; position: relative; z-index: 2;
+#tvc-login-gate .tvc-gate-main {
+  flex: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  padding: 16px 14px !important; width: 100% !important; position: relative; z-index: 2;
 }
-.tvc-gate-card {
-  width: min(390px, 100%);
-  background: rgba(255, 255, 255, 0.96);
+#tvc-login-gate .tvc-gate-card {
+  width: 100% !important;
+  max-width: 356px !important;
+  margin: 0 auto !important;
+  background: rgba(255, 255, 255, 0.96) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 22px;
-  padding: 24px 22px 20px;
-  box-shadow: 0 22px 55px rgba(10, 34, 68, 0.30);
-  display: flex; flex-direction: column; gap: 13px;
-  color: #1E293B;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 20px !important;
+  padding: 22px 18px 18px !important;
+  box-shadow: 0 20px 50px rgba(10, 34, 68, 0.34) !important;
+  display: flex !important; flex-direction: column !important; gap: 12px !important;
+  color: #1E293B !important;
 }
-.tvc-gate-logo {
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+#tvc-login-gate .tvc-gate-logo {
+  display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 4px !important;
 }
-.tvc-gate-logo img {
-  width: 82px; height: 82px; object-fit: contain; border-radius: 16px;
+#tvc-login-gate .tvc-gate-logo img {
+  width: 74px !important; height: 74px !important; object-fit: contain !important; border-radius: 14px !important;
 }
-.tvc-gate-logo h1 {
-  margin: 4px 0 0; font-size: 20px; font-weight: 800; color: #102A54; line-height: 1.2;
+#tvc-login-gate .tvc-gate-logo h1 {
+  margin: 4px 0 0 !important; font-size: 19px !important; font-weight: 800 !important; color: #102A54 !important; line-height: 1.25 !important;
 }
-.tvc-gate-logo p {
-  margin: 0; font-size: 12.5px; color: #52657D; font-weight: 500;
+#tvc-login-gate .tvc-gate-logo p {
+  margin: 0 !important; font-size: 12.5px !important; color: #52657D !important; font-weight: 500 !important;
 }
 
-.tvc-gate-field {
-  position: relative; display: flex; align-items: center;
+#tvc-login-gate .tvc-gate-field {
+  position: relative !important; display: flex !important; align-items: center !important; width: 100% !important;
 }
-.tvc-gate-field .ic {
-  position: absolute; left: 13px; font-size: 16px; color: #64748B; pointer-events: none;
+#tvc-login-gate .tvc-gate-field .ic {
+  position: absolute !important; left: 13px !important; font-size: 16px !important; color: #64748B !important; pointer-events: none !important; z-index: 2;
 }
-.tvc-gate-field input {
-  width: 100%; box-sizing: border-box; height: 48px;
-  padding: 0 44px 0 40px; border-radius: 11px;
-  border: 1.5px solid #CBD5E1; background: #FFFFFF;
-  color: #0F172A; font-size: 16px; font-weight: 500; outline: none;
-  transition: border-color .15s, box-shadow .15s;
+#tvc-login-gate .tvc-gate-field input {
+  width: 100% !important; height: 48px !important; min-height: 48px !important;
+  padding: 0 44px 0 42px !important; border-radius: 11px !important;
+  border: 1.5px solid #CBD5E1 !important; background: #FFFFFF !important;
+  color: #0F172A !important; font-size: 15.5px !important; font-weight: 500 !important; outline: none !important;
 }
-.tvc-gate-field input:focus {
-  border-color: #165B9E; box-shadow: 0 0 0 3px rgba(22, 91, 158, 0.16);
+#tvc-login-gate .tvc-gate-field input:focus {
+  border-color: #165B9E !important; box-shadow: 0 0 0 3px rgba(22, 91, 158, 0.16) !important;
 }
-.tvc-gate-eye {
-  position: absolute; right: 8px; width: 34px; height: 34px;
-  border: none; background: transparent; color: #64748B;
-  font-size: 17px; cursor: pointer; display: grid; place-items: center; border-radius: 8px;
+#tvc-login-gate .tvc-gate-eye {
+  position: absolute !important; right: 6px !important; width: 36px !important; height: 36px !important; min-height: 36px !important;
+  border: none !important; background: transparent !important; color: #64748B !important; padding: 0 !important;
+  font-size: 17px !important; cursor: pointer !important; display: grid !important; place-items: center !important; border-radius: 8px !important;
 }
-.tvc-gate-opts {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 13px; color: #334155;
+#tvc-login-gate .tvc-gate-opts {
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important;
+  font-size: 12.5px !important; color: #334155 !important; width: 100% !important;
 }
-.tvc-gate-rem {
-  display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600;
+#tvc-login-gate .tvc-gate-rem {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important; cursor: pointer !important; font-weight: 600 !important;
 }
-.tvc-gate-rem input { width: 17px; height: 17px; accent-color: #165B9E; margin: 0; }
-.tvc-gate-forgot {
-  background: none; border: none; padding: 0; color: #165B9E;
-  font-size: 12.5px; font-weight: 700; cursor: pointer;
+#tvc-login-gate .tvc-gate-rem input { width: 17px !important; height: 17px !important; accent-color: #165B9E !important; margin: 0 !important; }
+#tvc-login-gate .tvc-gate-forgot {
+  background: transparent !important; border: none !important; padding: 0 !important; min-height: auto !important;
+  color: #165B9E !important; font-size: 12.5px !important; font-weight: 700 !important; cursor: pointer !important;
 }
-.tvc-gate-err {
-  min-height: 18px; font-size: 12.5px; font-weight: 700; color: #DC2626; text-align: center;
+#tvc-login-gate .tvc-gate-err {
+  min-height: 16px !important; font-size: 12.5px !important; font-weight: 700 !important; color: #DC2626 !important; text-align: center !important;
 }
-.tvc-gate-btn {
-  height: 48px; width: 100%; border: none; border-radius: 11px;
-  background: linear-gradient(135deg, #1761A8 0%, #103A6E 100%);
-  color: #FFFFFF; font-size: 15.5px; font-weight: 800; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  box-shadow: 0 8px 20px rgba(16, 58, 110, 0.30);
-  transition: transform .12s, opacity .15s;
+#tvc-login-gate .tvc-gate-btn {
+  height: 48px !important; min-height: 48px !important; width: 100% !important;
+  border: none !important; border-radius: 11px !important;
+  background: linear-gradient(135deg, #1761A8 0%, #103A6E 100%) !important;
+  color: #FFFFFF !important; font-size: 15.5px !important; font-weight: 800 !important; cursor: pointer !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important;
+  box-shadow: 0 8px 20px rgba(16, 58, 110, 0.32) !important;
 }
-.tvc-gate-btn:active { transform: scale(0.985); }
-.tvc-gate-btn:disabled { opacity: 0.65; cursor: wait; }
-.tvc-gate-motto {
-  text-align: center; font-size: 11.5px; color: #64748B; font-weight: 600;
-  border-top: 1px solid #E2E8F0; padding-top: 10px; margin-top: 2px;
+#tvc-login-gate .tvc-gate-btn:active { transform: scale(0.985); }
+#tvc-login-gate .tvc-gate-btn:disabled { opacity: 0.7 !important; cursor: wait !important; }
+#tvc-login-gate .tvc-gate-motto {
+  text-align: center !important; font-size: 11px !important; color: #64748B !important; font-weight: 600 !important;
+  border-top: 1px solid #E2E8F0 !important; padding-top: 10px !important; margin-top: 2px !important;
 }
-.tvc-gate-ribbon {
-  background: linear-gradient(90deg, #0D3566 0%, #15518E 55%, #0B2A52 100%);
-  color: #E2EEFA; padding: 10px 14px;
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px;
-  position: relative; z-index: 2;
+#tvc-login-gate .tvc-gate-ribbon {
+  background: linear-gradient(90deg, #0D3566 0%, #15518E 55%, #0B2A52 100%) !important;
+  color: #E2EEFA !important; padding: 10px 12px !important; width: 100% !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; flex-wrap: wrap !important; gap: 12px !important;
+  font-size: 11.5px !important; font-weight: 700 !important; position: relative; z-index: 2;
 }
-.tvc-gate-ribbon span { display: inline-flex; align-items: center; gap: 5px; }
+#tvc-login-gate .tvc-gate-ribbon span { display: inline-flex !important; align-items: center !important; gap: 4px !important; color: #E2EEFA !important; }
 
 /* Desktop / Landscape Tablet: align frosted card seamlessly on the right matching the Smart Feed Mill hero artwork */
 @media (min-width: 860px) {
   #tvc-login-gate {
-    background-image: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(16,46,88,0.12) 100%), url("${loginBgDataUri}");
-    background-position: center center;
+    background-image: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(16,46,88,0.12) 100%), url("${loginBgDataUri}") !important;
+    background-position: center center !important;
   }
-  .tvc-gate-brand-mini { display: none; }
-  .tvc-gate-top { justify-content: flex-end; }
-  .tvc-gate-main { justify-content: flex-end; padding-right: clamp(28px, 4.8vw, 76px); }
-  .tvc-gate-card { width: min(375px, 34vw); min-width: 320px; }
+  #tvc-login-gate .tvc-gate-brand-mini { display: none !important; }
+  #tvc-login-gate .tvc-gate-top { justify-content: flex-end !important; }
+  #tvc-login-gate .tvc-gate-main { justify-content: flex-end !important; padding-right: clamp(28px, 4.8vw, 76px) !important; }
+  #tvc-login-gate .tvc-gate-card { width: min(375px, 34vw) !important; min-width: 320px !important; margin: 0 !important; }
 }
 
 #p70-chip { display: none !important; }`;
@@ -474,8 +475,9 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 
   const LS_USERS = 'tvc_rbac_users_v2';
   const LS_USERS_LEGACY = 'tvc_rbac_users_v1';
-  const LS_SESSION = 'tvc_rbac_session_v1';
-  const SS_SESSION = 'tvc_rbac_session_temp_v1';
+  const LS_SESSION = 'tvc_rbac_session_v2';
+  const SS_SESSION = 'tvc_rbac_session_temp_v2';
+  const LS_LAST_USER = 'tvc_rbac_last_uname_v1';
   const LS_SHEETS = 'tfg_tw1_pro130_gsheets_v1';
   const LS_ADMIN_HASH = 'tfg_p143_admin_pin_v1';
   const LOGIN_LOGO_URI = ${JSON.stringify(loginLogoDataUri)};
@@ -839,8 +841,10 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   function renderLoginGate() {
     const gate = ensureLoginGate();
     if (!gate) return;
-    const prevUser = (gate.querySelector('#tvc-gate-user') && gate.querySelector('#tvc-gate-user').value) || '';
-    const prevRem = gate.querySelector('#tvc-gate-rem') ? gate.querySelector('#tvc-gate-rem').checked : true;
+    let savedUname = '';
+    try { savedUname = localStorage.getItem(LS_LAST_USER) || ''; } catch (e) {}
+    const prevUser = (gate.querySelector('#tvc-gate-user') && gate.querySelector('#tvc-gate-user').value) || savedUname;
+    const prevRem = gate.querySelector('#tvc-gate-rem') ? gate.querySelector('#tvc-gate-rem').checked : false;
     const en = isEn();
     const logoImg = LOGIN_LOGO_URI ? '<img src="' + LOGIN_LOGO_URI + '" alt="Thai Viet Corporation">' : '';
 
@@ -1176,7 +1180,8 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     if (!found) return { ok: false, err: t('Không tìm thấy tài khoản "' + uname + '".', 'Account "' + uname + '" not found.') };
     if (!found.active) return { ok: false, err: t('Tài khoản này đang bị Admin khóa.', 'This account is locked by Admin.') };
     if (!verifyPin(found, pin)) return { ok: false, err: t('Mật khẩu / Mã PIN không chính xác.', 'Incorrect Password / PIN.') };
-    saveStoredSession(found, remember !== false);
+    try { localStorage.setItem(LS_LAST_USER, found.username); } catch (e) {}
+    saveStoredSession(found, remember === true);
     applyUi();
     // Immediately pull full plant data from Google Sheets for logged-in authorized user
     setTimeout(function () {

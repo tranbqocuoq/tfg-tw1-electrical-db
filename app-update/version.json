@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 20,
-  "apkVersionName": "1.58.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.58.0/ThaiVietEquipment-v1.58.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.58.0 (Màn hình Đăng nhập bắt buộc Smart Feed Mill cho cả Android & iOS) — Khi mở app bắt buộc phải đăng nhập tài khoản User/Admin mới có thể vào thao tác (giao diện đăng nhập chuẩn Thai Viet Corporation Smart Feed Mill kèm nút Hiện/Ẩn mật khẩu, Ghi nhớ đăng nhập, chọn VI/EN, tự động đồng bộ Kho User ẩn v10 để User mới tạo đăng nhập được ngay).",
-  "htmlVersion": 158,
-  "htmlLabel": "PRO 158 (Mandatory Smart Feed Mill Login Gate + PRO 155 v3)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.58.0/TFG_TW1_TW2_PRO158_LOGIN_GATE.html",
-  "htmlNotes": "Tích hợp màn hình Đăng nhập bắt buộc Smart Feed Mill (Thai Viet Corporation) khi mở app trên cả Android & iOS + PRO 155 v3 + Kho User ẩn v10 + Giao diện BI Sáng + Đồ họa 90/120Hz an toàn."
+  "apkVersionCode": 21,
+  "apkVersionName": "1.59.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.59.0/ThaiVietEquipment-v1.59.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.59.0 (Bắt buộc hiện màn hình Đăng nhập Smart Feed Mill ngay khi mở app + sửa bố cục di động sắc nét) — Làm mới phiên đăng nhập (v2) để 100% máy cập nhật lập tức hiện màn hình Đăng nhập Smart Feed Mill; mặc định hỏi đăng nhập mỗi lần mở app (trừ khi tick Ghi nhớ đăng nhập); sửa căn giữa hoàn hảo trên mọi màn hình điện thoại & nút Đăng nhập xanh đậm nổi bật.",
+  "htmlVersion": 159,
+  "htmlLabel": "PRO 159 (Smart Feed Mill Login Gate — Mobile Pixel-Perfect)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.59.0/TFG_TW1_TW2_PRO159_LOGIN_GATE.html",
+  "htmlNotes": "Bắt buộc hiện màn hình Đăng nhập Smart Feed Mill khi mở app (làm mới phiên cũ, mặc định yêu cầu đăng nhập mỗi lần mở), căn giữa sắc nét trên mọi điện thoại Android & iOS + PRO 155 v3 + Kho User ẩn v10."
 }

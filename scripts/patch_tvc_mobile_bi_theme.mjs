@@ -332,7 +332,7 @@ body.light-mode #p84-more-sheet button:active {
 
 /* Touch-Friendly Mobile Form Controls & Stacked Layouts */
 @media (max-width: 768px) {
-  body.light-mode input:not([type="checkbox"]):not([type="radio"]),
+  body.light-mode input:not([type="checkbox"]):not([type="radio"]):not([id^="tvc-gate-"]),
   body.light-mode select,
   body.light-mode textarea {
     min-height: 44px !important;
