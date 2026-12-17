@@ -1,15 +1,15 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + HIDDEN RBAC VAULT (v10)
- * ==========================================================================================================
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + ENTERPRISE AUTH (v11)
+ * ========================================================================================================
  * 1. Đồng bộ 2 chiều Downtime (17 cột song ngữ chuẩn TVC, ngày dd/MM/yyyy không GMT) & Spare Stock.
- * 2. Kho User TÀNG HÌNH (ScriptProperties):
- *    - Không hiện tab `Users` trên Google Sheets (tự động di trú & xóa tab Users cũ nếu có).
- *    - Lưu kín 100% danh sách User, 12 quyền xem trang (PRO 146) + 10 quyền thao tác.
- *    - Xác thực quyền Admin ở phía Server trước khi cho phép thêm/sửa/khóa/xóa User.
+ * 2. Chuẩn Đăng nhập / Đăng xuất Doanh nghiệp (OWASP / Industrial SCADA):
+ *    - Lưu kín Kho User trong ScriptProperties (KHÔNG lộ tab Users trên Sheets, KHÔNG trả danh sách User qua doGet).
+ *    - Băm mật khẩu Salted SHA-256 (s2:<salt>:<hex>, tự động nâng cấp từ h1: cũ khi đăng nhập).
+ *    - Cấp Session Token ngẫu nhiên phía Server (12 giờ theo ca / 7 ngày nếu Ghi nhớ), thu hồi Token ngay khi Đăng xuất.
+ *    - Chống dò mật khẩu (Brute-force lockout: sai 5 lần khóa tạm 5 phút).
+ *    - Admin có thể Buộc đăng xuất thiết bị của User & xem Nhật ký Đăng nhập (Audit Log).
  * 3. AI Proxy bảo mật (action: 'ai_ask' | 'ai_parse_downtime'):
- *    - Đọc GEMINI_API_KEY từ Project Settings -> Script Properties (không lộ key trong APK/GitHub)
- *      hoặc nhận key trực tiếp tùy chọn từ thiết bị.
- *    - Gọi Gemini Interactions API v1 (model: gemini-4-hydrogen / gemini-4-neon).
+ *    - Gemini Interactions API v1 (gemini-4-hydrogen / gemini-4-neon).
  */
 
 const SECRET_KEY = 'TFG_TW1_SYNC_2026';
@@ -45,6 +45,13 @@ const CLI_SPARE_HEADERS = [
 ];
 
 const USER_VAULT_PROP = 'TVC_RBAC_USERS_VAULT_V1';
+const AUTH_SESSIONS_PROP = 'TVC_AUTH_SESSIONS_V1';
+const AUTH_FAILS_PROP = 'TVC_AUTH_FAILS_V1';
+const AUTH_AUDIT_PROP = 'TVC_AUTH_AUDIT_V1';
+const MAX_LOGIN_FAILS = 5;
+const LOCKOUT_MS = 5 * 60 * 1000;
+const SHIFT_SESSION_MS = 12 * 60 * 60 * 1000;
+const REMEMBER_SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 
 const ALL_PAGES_ON = {
   '3d': true, 'elookup': true, 'downtime': true, 'elec_eng': true,
@@ -69,12 +76,21 @@ const ROLE_DEFAULT_PAGES = {
 
 const ROLE_DEFAULT_PERMS = {
   admin: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: true, perm_spare: true, perm_ops: true, perm_machine: true, perm_audit: true, perm_ai: true, perm_sheets: true, perm_admin: true },
-  engineer: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: false, perm_spare: true, perm_ops: true, perm_machine: true, perm_audit: true, perm_ai: true, perm_sheets: false, perm_admin: false },
-  operator: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: false, perm_spare: false, perm_ops: false, perm_machine: false, perm_audit: false, perm_ai: true, perm_sheets: false, perm_admin: false },
+  engineer: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: false, perm_spare: true, perm_ops: true, perm_machine: true, perm_audit: true, perm_ai: true, perm_sheets: true, perm_admin: false },
+  operator: { perm_dt_add: true, perm_dt_edit: true, perm_dt_del: false, perm_spare: false, perm_ops: false, perm_machine: false, perm_audit: false, perm_ai: true, perm_sheets: true, perm_admin: false },
   viewer: { perm_dt_add: false, perm_dt_edit: false, perm_dt_del: false, perm_spare: false, perm_ops: false, perm_machine: false, perm_audit: false, perm_ai: false, perm_sheets: false, perm_admin: false }
 };
 
-function hashPinServer(pin) {
+function bytesToHex(bytes) {
+  return bytes.map(b => ('0' + ((b < 0 ? b + 256 : b) & 0xff).toString(16)).slice(-2)).join('');
+}
+
+function sha256Hex(str) {
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(str || ''), Utilities.Charset.UTF_8);
+  return bytesToHex(digest);
+}
+
+function hashPinLegacy(pin) {
   let h = 2166136261;
   const s = 'TFG_P143_' + String(pin || '');
   for (let i = 0; i < s.length; i++) {
@@ -82,6 +98,207 @@ function hashPinServer(pin) {
     h = Math.imul(h, 16777619);
   }
   return 'h1:' + (h >>> 0).toString(16);
+}
+
+function hashPasswordV2(rawPassword, existingSalt) {
+  const salt = existingSalt || sha256Hex(Utilities.getUuid() + ':' + new Date().getTime()).slice(0, 16);
+  const digest = sha256Hex('TVC_S2_' + salt + ':' + String(rawPassword || ''));
+  return 's2:' + salt + ':' + digest;
+}
+
+function verifyPasswordHash(storedHash, rawInput) {
+  const st = String(storedHash || '').trim();
+  const inp = String(rawInput || '').trim();
+  if (!st || !inp) return { ok: false, needsUpgrade: false };
+  if (st.indexOf('s2:') === 0) {
+    const parts = st.split(':');
+    if (parts.length !== 3) return { ok: false, needsUpgrade: false };
+    const expected = hashPasswordV2(inp, parts[1]);
+    return { ok: expected === st, needsUpgrade: false };
+  }
+  if (st.indexOf('h1:') === 0) {
+    const match = (st === hashPinLegacy(inp)) || (st === inp);
+    return { ok: match, needsUpgrade: match };
+  }
+  const plainMatch = st === inp;
+  return { ok: plainMatch, needsUpgrade: plainMatch };
+}
+
+function sanitizeUserPublic(u, sessionCount) {
+  return {
+    username: u.username,
+    fullName: u.fullName,
+    role: u.role,
+    active: u.active !== false,
+    perms: u.perms || {},
+    pages: u.pages || {},
+    updatedAt: u.updatedAt || '',
+    lastLoginAt: u.lastLoginAt || '',
+    activeSessions: typeof sessionCount === 'number' ? sessionCount : 0
+  };
+}
+
+function appendAuthAudit(eventType, username, actor, detail) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const raw = props.getProperty(AUTH_AUDIT_PROP);
+    let list = [];
+    if (raw) {
+      try { list = JSON.parse(raw); } catch (e) { list = []; }
+    }
+    if (!Array.isArray(list)) list = [];
+    list.unshift({
+      at: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'),
+      event: String(eventType || ''),
+      username: String(username || ''),
+      actor: String(actor || username || ''),
+      detail: String(detail || '')
+    });
+    if (list.length > 120) list = list.slice(0, 120);
+    props.setProperty(AUTH_AUDIT_PROP, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function loadAuthAudit() {
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty(AUTH_AUDIT_PROP);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (e) { return []; }
+}
+
+function loadSessionsMap() {
+  const props = PropertiesService.getScriptProperties();
+  const raw = props.getProperty(AUTH_SESSIONS_PROP);
+  let map = {};
+  if (raw) { try { map = JSON.parse(raw) || {}; } catch (e) { map = {}; } }
+  const now = Date.now();
+  let changed = false;
+  Object.keys(map).forEach(tok => {
+    if (!map[tok] || !map[tok].expiresAt || map[tok].expiresAt <= now) {
+      delete map[tok];
+      changed = true;
+    }
+  });
+  if (changed) props.setProperty(AUTH_SESSIONS_PROP, JSON.stringify(map));
+  return map;
+}
+
+function saveSessionsMap(map) {
+  PropertiesService.getScriptProperties().setProperty(AUTH_SESSIONS_PROP, JSON.stringify(map || {}));
+}
+
+function issueSessionToken(username, remember, deviceLabel) {
+  const map = loadSessionsMap();
+  const uname = String(username || '').toLowerCase();
+  // Keep at most 5 active sessions per user (evict oldest if needed)
+  const userTokens = Object.keys(map).filter(t => map[t].username === uname)
+    .sort((a, b) => (map[a].createdAt || 0) - (map[b].createdAt || 0));
+  while (userTokens.length >= 5) {
+    delete map[userTokens.shift()];
+  }
+  const now = Date.now();
+  const ttl = remember ? REMEMBER_SESSION_MS : SHIFT_SESSION_MS;
+  const token = 'tvc_' + sha256Hex(Utilities.getUuid() + ':' + now + ':' + Math.random()).slice(0, 48);
+  map[token] = {
+    username: uname,
+    createdAt: now,
+    lastSeenAt: now,
+    expiresAt: now + ttl,
+    remember: !!remember,
+    device: String(deviceLabel || 'Mobile').slice(0, 60)
+  };
+  saveSessionsMap(map);
+  return { token: token, expiresAt: now + ttl };
+}
+
+function revokeSessionToken(token) {
+  if (!token) return false;
+  const map = loadSessionsMap();
+  if (map[token]) {
+    const uname = map[token].username;
+    delete map[token];
+    saveSessionsMap(map);
+    return uname;
+  }
+  return false;
+}
+
+function revokeAllUserSessions(username, exceptToken) {
+  const map = loadSessionsMap();
+  const uname = String(username || '').toLowerCase();
+  let count = 0;
+  Object.keys(map).forEach(tok => {
+    if (map[tok] && map[tok].username === uname && tok !== exceptToken) {
+      delete map[tok];
+      count++;
+    }
+  });
+  if (count > 0) saveSessionsMap(map);
+  return count;
+}
+
+function verifySessionToken(token, usersList, requireAdmin) {
+  if (!token) return null;
+  const map = loadSessionsMap();
+  const sess = map[token];
+  if (!sess || sess.expiresAt <= Date.now()) return null;
+  const user = usersList.find(u => u.username === sess.username);
+  if (!user || !user.active) {
+    delete map[token];
+    saveSessionsMap(map);
+    return null;
+  }
+  if (requireAdmin && !(user.role === 'admin' || (user.perms && user.perms.perm_admin))) {
+    return null;
+  }
+  // Sliding expiration refresh
+  const now = Date.now();
+  sess.lastSeenAt = now;
+  sess.expiresAt = now + (sess.remember ? REMEMBER_SESSION_MS : SHIFT_SESSION_MS);
+  map[token] = sess;
+  saveSessionsMap(map);
+  return { user: user, session: sess };
+}
+
+function checkAndUpdateBruteForce(username, isFailure, resetNow) {
+  const props = PropertiesService.getScriptProperties();
+  const raw = props.getProperty(AUTH_FAILS_PROP);
+  let map = {};
+  if (raw) { try { map = JSON.parse(raw) || {}; } catch (e) { map = {}; } }
+  const uname = String(username || '').toLowerCase();
+  const now = Date.now();
+  const rec = map[uname] || { count: 0, lockedUntil: 0 };
+
+  if (resetNow) {
+    if (map[uname]) { delete map[uname]; props.setProperty(AUTH_FAILS_PROP, JSON.stringify(map)); }
+    return { locked: false, remainingSec: 0, attemptsLeft: MAX_LOGIN_FAILS };
+  }
+  if (rec.lockedUntil && rec.lockedUntil > now) {
+    return { locked: true, remainingSec: Math.ceil((rec.lockedUntil - now) / 1000), attemptsLeft: 0 };
+  }
+  if (rec.lockedUntil && rec.lockedUntil <= now) {
+    rec.count = 0;
+    rec.lockedUntil = 0;
+  }
+  if (isFailure) {
+    rec.count = (rec.count || 0) + 1;
+    if (rec.count >= MAX_LOGIN_FAILS) {
+      rec.lockedUntil = now + LOCKOUT_MS;
+    }
+    map[uname] = rec;
+    props.setProperty(AUTH_FAILS_PROP, JSON.stringify(map));
+    return {
+      locked: rec.lockedUntil > now,
+      remainingSec: rec.lockedUntil > now ? Math.ceil((rec.lockedUntil - now) / 1000) : 0,
+      attemptsLeft: Math.max(0, MAX_LOGIN_FAILS - rec.count)
+    };
+  }
+  return { locked: false, remainingSec: 0, attemptsLeft: Math.max(0, MAX_LOGIN_FAILS - (rec.count || 0)) };
+}
+
+function hashPinServer(pin) {
+  return hashPasswordV2(pin);
 }
 
 function isYes(v) {
@@ -94,10 +311,10 @@ function normalizeUserServer(u, existing) {
   if (!uname || uname === 'guest') return null;
   const roleRaw = String((u && u.role) || (existing && existing.role) || 'operator').trim().toLowerCase();
   const role = ROLE_DEFAULT_PERMS[roleRaw] ? roleRaw : 'operator';
-  const rawPin = String((u && (u.pinHash || u.pin)) || '').trim();
+  const rawPin = String((u && (u.password || u.pin || u.pinHash)) || '').trim();
   const pinHash = rawPin
-    ? (rawPin.indexOf('h1:') === 0 ? rawPin : hashPinServer(rawPin))
-    : ((existing && existing.pinHash) ? existing.pinHash : hashPinServer('1234'));
+    ? ((rawPin.indexOf('s2:') === 0 || rawPin.indexOf('h1:') === 0) ? rawPin : hashPasswordV2(rawPin))
+    : ((existing && existing.pinHash) ? existing.pinHash : hashPasswordV2('1234'));
 
   const basePerms = ROLE_DEFAULT_PERMS[role];
   const inPerms = (u && u.perms) || {};
@@ -137,6 +354,7 @@ function normalizeUserServer(u, existing) {
     active: uname === 'admin' ? true : (u && u.active === false ? false : true),
     perms: perms,
     pages: pages,
+    lastLoginAt: (u && u.lastLoginAt) || (existing && existing.lastLoginAt) || '',
     updatedAt: now
   };
 }
@@ -678,15 +896,14 @@ function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const cliSpSh = ss.getSheetByName('spare_parts');
 
-  const users = loadUsersVault();
-
+  // Zero-leak: doGet NEVER exposes user accounts or password hashes!
   return jsonOut({
     ok: true,
+    authVersion: 'v11_token_sha256',
     vault: 'hidden_script_properties',
     updatedAt: new Date().toISOString(),
     downtime: downtime,
     spare: spare,
-    users: users,
     downtime_logs: downtime,
     spare_parts: cliSpSh ? sheetToObjects(cliSpSh) : []
   });
@@ -821,48 +1038,191 @@ function doPost(e) {
     let pushedSp = 0;
     let pushedUsers = 0;
 
-    if (body.action === 'self_change_pin') {
+    // =========================================================================
+    // ENTERPRISE STANDARD AUTH & SESSION ENDPOINTS (v11 — Token + SHA-256 + Lockout)
+    // =========================================================================
+    if (body.action === 'auth_login') {
+      const uname = String(body.username || '').trim().toLowerCase();
+      const rawPass = String(body.password || body.pin || '').trim();
+      const remember = !!body.remember;
+      const device = String(body.device || 'Mobile');
+      if (!uname || !rawPass) {
+        return jsonOut({ ok: false, error: 'Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu / Mã PIN.' });
+      }
+
+      const bfCheck = checkAndUpdateBruteForce(uname, false, false);
+      if (bfCheck.locked) {
+        appendAuthAudit('LOCKED_OUT', uname, uname, 'Bị chặn ' + bfCheck.remainingSec + 's');
+        return jsonOut({
+          ok: false,
+          locked: true,
+          remainingSec: bfCheck.remainingSec,
+          error: 'Tài khoản tạm khóa do nhập sai nhiều lần. Vui lòng thử lại sau ' + Math.ceil(bfCheck.remainingSec / 60) + ' phút.'
+        });
+      }
+
       const vault = loadUsersVault();
-      const verified = verifyServerUserAuth(body.auth, vault, false);
-      if (!verified) {
-        return jsonOut({ ok: false, error: 'Xác thực tài khoản không hợp lệ (sai mật khẩu hiện tại hoặc tài khoản đã bị khóa).' });
+      const idx = vault.findIndex(u => u.username === uname);
+      const found = idx >= 0 ? vault[idx] : null;
+      const pwRes = found ? verifyPasswordHash(found.pinHash, rawPass) : { ok: false, needsUpgrade: false };
+
+      if (!found || !pwRes.ok) {
+        const bf = checkAndUpdateBruteForce(uname, true, false);
+        appendAuthAudit('LOGIN_FAIL', uname, uname, 'Sai thông tin (còn ' + bf.attemptsLeft + ' lần)');
+        return jsonOut({
+          ok: false,
+          attemptsLeft: bf.attemptsLeft,
+          locked: bf.locked,
+          remainingSec: bf.remainingSec,
+          error: bf.locked
+            ? 'Nhập sai quá 5 lần. Tài khoản tạm khóa 5 phút!'
+            : ('Tên đăng nhập hoặc mật khẩu không đúng (còn ' + bf.attemptsLeft + ' lần thử).')
+        });
       }
-      const newPinHash = String(body.newPinHash || '').trim();
-      if (!newPinHash || newPinHash.indexOf('h1:') !== 0) {
-        return jsonOut({ ok: false, error: 'Mã PIN mới không hợp lệ.' });
+      if (!found.active) {
+        appendAuthAudit('LOGIN_BLOCKED', uname, uname, 'Tài khoản đã bị Admin khóa');
+        return jsonOut({ ok: false, error: 'Tài khoản này đang bị Admin khóa. Vui lòng liên hệ quản trị viên.' });
       }
-      const updated = vault.map(u => {
-        if (u.username !== verified.username) return u;
-        return Object.assign({}, u, { pinHash: newPinHash, updatedAt: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm') });
+
+      // Reset brute-force counter, auto-upgrade legacy h1: hash to salted SHA-256 s2:, update lastLoginAt
+      checkAndUpdateBruteForce(uname, false, true);
+      vault[idx].lastLoginAt = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
+      if (pwRes.needsUpgrade) {
+        vault[idx].pinHash = hashPasswordV2(rawPass);
+      }
+      saveUsersVault(vault);
+
+      const issued = issueSessionToken(found.username, remember, device);
+      appendAuthAudit('LOGIN_OK', found.username, found.username, (remember ? 'Ghi nhớ 7 ngày' : 'Phiên ca 12 giờ') + ' • ' + device);
+      return jsonOut({
+        ok: true,
+        token: issued.token,
+        expiresAt: issued.expiresAt,
+        remember: remember,
+        user: sanitizeUserPublic(vault[idx])
       });
-      saveUsersVault(updated);
-      return jsonOut({ ok: true, updatedAt: now, pushed_users: 1, vault: 'hidden_script_properties' });
     }
 
-    if (Array.isArray(body.users) || Array.isArray(body.deletedUsers)) {
+    if (body.action === 'auth_me') {
       const vault = loadUsersVault();
-      const adminUser = verifyServerUserAuth(body.auth, vault, true);
-      if (!adminUser) {
-        return jsonOut({ ok: false, error: 'Truy cập bị từ chối: Chỉ tài khoản Admin hợp lệ mới được thay đổi User & Phân quyền!' });
+      const verified = verifySessionToken(String(body.token || ''), vault, false);
+      if (!verified) {
+        return jsonOut({ ok: false, expired: true, error: 'Phiên đăng nhập đã hết hạn hoặc bị thu hồi. Vui lòng đăng nhập lại.' });
       }
-      const map = {};
-      vault.forEach(u => { map[u.username] = u; });
+      return jsonOut({
+        ok: true,
+        expiresAt: verified.session.expiresAt,
+        remember: !!verified.session.remember,
+        user: sanitizeUserPublic(verified.user)
+      });
+    }
 
-      (body.deletedUsers || []).forEach(u => {
-        const k = String(u || '').trim().toLowerCase();
-        if (k && k !== 'admin') delete map[k];
+    if (body.action === 'auth_logout') {
+      const tok = String(body.token || '');
+      const uname = revokeSessionToken(tok);
+      if (uname) appendAuthAudit('LOGOUT', uname, uname, 'Đăng xuất chủ động');
+      return jsonOut({ ok: true, revoked: !!uname });
+    }
+
+    if (body.action === 'auth_change_password') {
+      const vault = loadUsersVault();
+      const tok = String(body.token || '');
+      const verified = verifySessionToken(tok, vault, false);
+      if (!verified) {
+        return jsonOut({ ok: false, expired: true, error: 'Phiên đăng nhập không hợp lệ.' });
+      }
+      const curPwd = String(body.currentPassword || '').trim();
+      const newPwd = String(body.newPassword || '').trim();
+      if (newPwd.length < 4) {
+        return jsonOut({ ok: false, error: 'Mật khẩu / Mã PIN mới cần tối thiểu 4 ký tự.' });
+      }
+      if (!verifyPasswordHash(verified.user.pinHash, curPwd).ok) {
+        return jsonOut({ ok: false, error: 'Mật khẩu hiện tại không chính xác.' });
+      }
+      const idx = vault.findIndex(u => u.username === verified.user.username);
+      vault[idx].pinHash = hashPasswordV2(newPwd);
+      vault[idx].updatedAt = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
+      saveUsersVault(vault);
+      // Revoke all other sessions on password change (OWASP standard)
+      revokeAllUserSessions(verified.user.username, tok);
+      appendAuthAudit('CHANGE_PWD', verified.user.username, verified.user.username, 'Đổi mật khẩu thành công & thu hồi phiên khác');
+      return jsonOut({ ok: true, user: sanitizeUserPublic(vault[idx]) });
+    }
+
+    if (body.action === 'admin_list_users') {
+      const vault = loadUsersVault();
+      const adm = verifySessionToken(String(body.token || ''), vault, true);
+      if (!adm) return jsonOut({ ok: false, error: 'Chỉ Admin đã đăng nhập mới được xem danh sách tài khoản.' });
+      const sessMap = loadSessionsMap();
+      const countByUser = {};
+      Object.keys(sessMap).forEach(t => {
+        const un = sessMap[t].username;
+        countByUser[un] = (countByUser[un] || 0) + 1;
       });
-      (body.users || []).forEach(u => {
-        if (!u || !u.username) return;
-        const uname = String(u.username).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
-        if (!uname || uname === 'guest') return;
-        const normalized = normalizeUserServer(u, map[uname] || null);
-        if (!normalized) return;
-        map[normalized.username] = normalized;
-        pushedUsers++;
+      return jsonOut({
+        ok: true,
+        users: vault.map(u => sanitizeUserPublic(u, countByUser[u.username] || 0)),
+        audit: loadAuthAudit().slice(0, 60)
       });
-      saveUsersVault(Object.values(map));
-      removeVisibleUsersSheet();
+    }
+
+    if (body.action === 'admin_save_user') {
+      const vault = loadUsersVault();
+      const adm = verifySessionToken(String(body.token || ''), vault, true);
+      if (!adm) return jsonOut({ ok: false, error: 'Truy cập bị từ chối: Cần phiên Admin hợp lệ!' });
+      const u = body.user || {};
+      const uname = String(u.username || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+      if (!uname || uname.length < 2 || uname === 'guest') {
+        return jsonOut({ ok: false, error: 'Tên đăng nhập không hợp lệ.' });
+      }
+      const idx = vault.findIndex(x => x.username === uname);
+      const existing = idx >= 0 ? vault[idx] : null;
+      const newRawPass = String(u.password || u.pin || '').trim();
+      if (!existing && newRawPass.length < 4) {
+        return jsonOut({ ok: false, error: 'User mới cần mật khẩu / mã PIN tối thiểu 4 ký tự.' });
+      }
+      const norm = normalizeUserServer({
+        username: uname,
+        fullName: u.fullName,
+        role: u.role,
+        password: newRawPass || undefined,
+        active: u.active,
+        perms: u.perms,
+        pages: u.pages
+      }, existing);
+      if (idx >= 0) vault[idx] = norm;
+      else vault.push(norm);
+      saveUsersVault(vault);
+      checkAndUpdateBruteForce(uname, false, true);
+      // Revoke target user's sessions if locked or password was reset by Admin
+      if (!norm.active || newRawPass) {
+        revokeAllUserSessions(uname, uname === adm.user.username ? String(body.token || '') : '');
+      }
+      appendAuthAudit('ADMIN_SAVE_USER', uname, adm.user.username, existing ? 'Cập nhật quyền/thông tin' : 'Tạo User mới');
+      return jsonOut({ ok: true, user: sanitizeUserPublic(norm) });
+    }
+
+    if (body.action === 'admin_delete_user') {
+      const vault = loadUsersVault();
+      const adm = verifySessionToken(String(body.token || ''), vault, true);
+      if (!adm) return jsonOut({ ok: false, error: 'Truy cập bị từ chối: Cần phiên Admin hợp lệ!' });
+      const uname = String(body.username || '').trim().toLowerCase();
+      if (!uname || uname === 'admin') return jsonOut({ ok: false, error: 'Không thể xóa tài khoản Admin gốc.' });
+      const next = vault.filter(u => u.username !== uname);
+      saveUsersVault(next);
+      revokeAllUserSessions(uname, '');
+      appendAuthAudit('ADMIN_DELETE_USER', uname, adm.user.username, 'Xóa tài khoản & thu hồi toàn bộ phiên');
+      return jsonOut({ ok: true, deleted: uname });
+    }
+
+    if (body.action === 'admin_force_logout') {
+      const vault = loadUsersVault();
+      const adm = verifySessionToken(String(body.token || ''), vault, true);
+      if (!adm) return jsonOut({ ok: false, error: 'Truy cập bị từ chối: Cần phiên Admin hợp lệ!' });
+      const uname = String(body.username || '').trim().toLowerCase();
+      const revokedCount = revokeAllUserSessions(uname, uname === adm.user.username ? String(body.token || '') : '');
+      appendAuthAudit('ADMIN_FORCE_LOGOUT', uname, adm.user.username, 'Thu hồi ' + revokedCount + ' phiên đăng nhập');
+      return jsonOut({ ok: true, revokedCount: revokedCount });
     }
 
     const incomingDt = [].concat(

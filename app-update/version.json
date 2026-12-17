@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 21,
-  "apkVersionName": "1.59.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.59.0/ThaiVietEquipment-v1.59.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.59.0 (Bắt buộc hiện màn hình Đăng nhập Smart Feed Mill ngay khi mở app + sửa bố cục di động sắc nét) — Làm mới phiên đăng nhập (v2) để 100% máy cập nhật lập tức hiện màn hình Đăng nhập Smart Feed Mill; mặc định hỏi đăng nhập mỗi lần mở app (trừ khi tick Ghi nhớ đăng nhập); sửa căn giữa hoàn hảo trên mọi màn hình điện thoại & nút Đăng nhập xanh đậm nổi bật.",
-  "htmlVersion": 159,
-  "htmlLabel": "PRO 159 (Smart Feed Mill Login Gate — Mobile Pixel-Perfect)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.59.0/TFG_TW1_TW2_PRO159_LOGIN_GATE.html",
-  "htmlNotes": "Bắt buộc hiện màn hình Đăng nhập Smart Feed Mill khi mở app (làm mới phiên cũ, mặc định yêu cầu đăng nhập mỗi lần mở), căn giữa sắc nét trên mọi điện thoại Android & iOS + PRO 155 v3 + Kho User ẩn v10."
+  "apkVersionCode": 22,
+  "apkVersionName": "1.60.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.60.0/ThaiVietEquipment-v1.60.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.60.0 (Hệ thống Login / Logout chuẩn Enterprise OWASP & SCADA) — Xác thực Server Token (tvc_...), mã hóa mật khẩu Salted SHA-256, khóa chống dò mật khẩu (5 lần sai -> khóa 5 phút), thu hồi token trên server ngay khi Đăng xuất (2 chạm bàn giao ca), tự khóa phiên sau 30 phút không thao tác, Đổi mật khẩu 3 bước tự đăng xuất thiết bị khác, Admin buộc đăng xuất từ xa & Nhật ký đăng nhập Audit Log.",
+  "htmlVersion": 160,
+  "htmlLabel": "PRO 160 (Enterprise Token Auth Login/Logout Standard + PRO 155 v3)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.60.0/TFG_TW1_TW2_PRO160_ENTERPRISE_AUTH.html",
+  "htmlNotes": "Nâng cấp toàn bộ Login/Logout theo chuẩn Enterprise SCADA & OWASP: Server Token Auth (Apps Script v11), Salted SHA-256, không rò rỉ danh sách user qua API, chống dò mật khẩu 5 lần, thu hồi phiên trên server khi đăng xuất, tự khóa phiên ca 30 phút, Đổi mật khẩu 3 bước, Admin buộc đăng xuất thiết bị & Nhật ký đăng nhập."
 }
