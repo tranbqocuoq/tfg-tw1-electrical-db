@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 23,
-  "apkVersionName": "1.61.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.61.0/ThaiVietEquipment-v1.61.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.61.0 (Đồng bộ PRO 159 — AI Phân Tích Kỹ Thuật 14 Trục & 23 Sổ Tay TVC + Bản đồ 5 tầng 16,060 kVA + Enterprise Token Auth) — Tích hợp toàn bộ PRO 156–159 từ NotebookLM/Gemini: Sức khỏe Nhà máy (0–100), Mô phỏng What-If TR-5/MDB/Lò hơi CN7, RCA 5-Why & Fishbone, Cơ cấu phụ tải kW, 23 Sổ tay TVC (ABB ACS580, hiệu chuẩn IND320, Bản đồ 5 tầng 16,060 kVA, LED PLC iQ-R), Kho Học Thuộc AI & sửa 28 lỗi xuống dòng chuỗi JS trong bản gốc.",
-  "htmlVersion": 161,
-  "htmlLabel": "PRO 161 (PRO 159 Analytical AI 14 Axes & 23 Playbooks + Enterprise Token Auth)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.61.0/TFG_TW1_TW2_PRO161_ANALYTICAL_AI_AUTH.html",
-  "htmlNotes": "Đồng bộ PRO 159 từ Gemini/NotebookLM (AI Phân Tích 14 trục, 23 Sổ tay TVC, Bản đồ 5 tầng 16,060 kVA, What-If TR-5, RCA 5-Why, ABB ACS580, IND320, Kho Học Thuộc AI + sửa 28 lỗi cú pháp chuỗi JS) kết hợp đầy đủ Login/Logout chuẩn Enterprise Token v11, Downtime 17 cột, BI Light Theme & iOS PWA."
+  "apkVersionCode": 24,
+  "apkVersionName": "1.64.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.64.0/ThaiVietEquipment-v1.64.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.64.0 (Đồng bộ PRO 164 — HEXIE Daylight 3D • Dòng liệu 1 Draw Call • Cutaway 5 Máy Excel Entech • Vision AI 20 Trục & 31 Sổ Tay TVC) — Chế độ chuyển đổi tức thì HEXIE Daylight <-> CAD Tối, dòng nguyên liệu 3D cho cả TW1 & TW2, cắt lớp 3D lõi cơ khí 5 máy chủ lực, Vision AI đọc ảnh hiện trường, rơ-le Mikro/Micrologic/PM2230, khí nén FRL & GEN/ATS/PCCC, sửa 68 lỗi cú pháp xuống dòng trong file gốc, giữ trọn Login/Logout chuẩn Enterprise Token v11.",
+  "htmlVersion": 164,
+  "htmlLabel": "PRO 164 (HEXIE Daylight • Dòng Liệu 3D • Cutaway 5 Máy • Vision AI 31 Sổ Tay + Enterprise Auth)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.64.0/TFG_TW1_TW2_PRO164_HEXIE_DAYLIGHT_AUTH.html",
+  "htmlNotes": "Đồng bộ trọn gói PRO 160–164 từ NotebookLM/Gemini (HEXIE Daylight <-> CAD Tối, Dòng liệu 3D 1 Draw Call, Cutaway 5 Máy Excel Entech TW1 & TW2, Vision AI 20 trục & 31 Sổ tay TVC, sửa 68 lỗi cú pháp JS + đóng gói 26 bản vẽ offline) tích hợp Enterprise Token Auth v11, Downtime 17 cột, BI Light Theme & iOS PWA."
 }

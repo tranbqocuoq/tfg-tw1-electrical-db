@@ -194,7 +194,7 @@ body.tvc-must-login #tvc-login-gate { display: flex !important; }
   #tvc-login-gate .tvc-gate-card { width: min(375px, 34vw) !important; min-width: 320px !important; margin: 0 !important; }
 }
 
-#p70-chip { display: none !important; }`;
+#p70-chip, #p162-auth-bar, #p163-idle-pill { display: none !important; }`;
   html = html.slice(0, sIdx) + replacementCss + html.slice(eIdx);
   console.log('[RBAC v5] Upgraded PRO 143 CSS to Enterprise Login Gate + Granular RBAC.');
 }
@@ -228,6 +228,10 @@ const p143Replacements = [
   [
     "function openAdminRbacModal() {",
     "function openAdminRbacModal() { if (window.tvcRbac) { window.tvcRbac.openModal(); return; }"
+  ],
+  [
+    "function tickIdleWatchdog() {",
+    "function tickIdleWatchdog() { if (window.tvcRbac) return;"
   ]
 ];
 
