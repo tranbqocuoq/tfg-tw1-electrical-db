@@ -46,21 +46,40 @@ const oldCssEnd = '#p70-chip { display: none !important; }';
 if (html.includes(oldCssMarker) && html.includes(oldCssEnd)) {
   const sIdx = html.indexOf(oldCssMarker);
   const eIdx = html.indexOf(oldCssEnd, sIdx) + oldCssEnd.length;
-  const replacementCss = `/* 3. TVC Enterprise RBAC & Mandatory Login Gate */
+  const replacementCss = `/* 3. TVC Enterprise RBAC (v6 Strict Mobile+Desktop) & Mandatory Login Gate */
+body.light-mode .p146-hidden,
+#p84-mob-dock .p146-hidden,
+#p84-more-sheet .p146-hidden,
+#p84-tablet-rail .p146-hidden { display: none !important; }
+
 body.tvc-no-ops #btn-estop,
 body.tvc-no-ops [id^="sw-mdb"],
 body.tvc-no-ops #pro-btn-sim,
 body.tvc-no-ops .pro-lines,
 body.tvc-no-ops #p84-grp-ops,
-body.tvc-no-ops #p84-m-ops { display: none !important; }
+body.tvc-no-ops #p84-m-ops,
+body.tvc-no-ops #p84-ctx-pop button[onclick*="'ops'"],
+body.tvc-no-ops button[onclick*="p148Toggle"],
+body.tvc-no-ops button[onclick*="p148Trigger"],
+body.tvc-no-ops button[onclick*="p148Reset"],
+body.tvc-no-ops button[onclick*="p148SetMode"],
+body.tvc-no-ops button[onclick*="p146SetValveMode"],
+body.tvc-no-ops button[onclick*="p149Ack"],
+body.tvc-no-ops button[onclick*="p149Clear"] { display: none !important; }
+body.tvc-no-ops input[oninput*="p148SetSlider"],
+body.tvc-no-ops input[onchange*="p148SetSlider"] { pointer-events: none !important; opacity: 0.5 !important; }
 
 body.tvc-no-machine button[onclick*="p8EditToggle"],
 body.tvc-no-machine .p18a,
 body.tvc-no-machine #p18add,
 body.tvc-no-machine button[onclick*="p18Import"],
-body.tvc-no-machine button[onclick*="p18Reset"] { display: none !important; }
+body.tvc-no-machine button[onclick*="p18Reset"],
+body.tvc-no-machine button[onclick*="p151ToggleDragMode"],
+body.tvc-no-machine button[onclick*="p150ApplyBoilerAutoLayout"] { display: none !important; }
 
 body.tvc-no-spare button[onclick*="p48ResetSpareStock"],
+body.tvc-no-spare button[onclick*="p48SaveSpare"],
+body.tvc-no-spare button[onclick*="p48DelSpare"],
 body.tvc-no-spare #view-spare button[onclick*="p130PushNow"] { display: none !important; }
 body.tvc-no-spare #spare-body input,
 body.tvc-no-spare #spare-body select { pointer-events: none !important; opacity: 0.65 !important; }
@@ -70,10 +89,18 @@ body.tvc-no-audit #audit-body input[type="text"],
 body.tvc-no-audit #audit-body textarea { pointer-events: none !important; opacity: 0.65 !important; }
 
 body.tvc-no-sheets button[data-p130-badge],
-body.tvc-no-sheets button[onclick*="downloadSelfHTML"] { display: none !important; }
+body.tvc-no-sheets button[onclick*="downloadSelfHTML"],
+body.tvc-no-sheets button[onclick*="takeScreenshot"],
+body.tvc-no-sheets button[onclick*="p149Export"],
+body.tvc-no-sheets button[onclick*="p150Export"],
+body.tvc-no-sheets button[onclick*="p151DownloadLayout"],
+body.tvc-no-sheets #view-downtime button[onclick*="p130PullNow"] { display: none !important; }
+
+body.tvc-no-dt-push #view-downtime button[onclick*="p130PushNow"] { display: none !important; }
 
 body.tvc-no-dt-add #p48-dt-add-btn,
-body.tvc-no-dt-add button[onclick*="p48AddDowntime"] { display: none !important; }
+body.tvc-no-dt-add button[onclick*="p48AddDowntime"],
+body.tvc-no-dt-add #view-downtime .tvc-dt-form { display: none !important; }
 body.tvc-no-dt-del button[onclick*="p48DelDt"] { display: none !important; }
 body.tvc-no-dt-edit button[onclick*="p48ToggleDtStatus"] { display: none !important; }
 
@@ -81,8 +108,12 @@ body.tvc-no-ai #tvc-ai-fab,
 body.tvc-no-ai #p143-ai-btn-top,
 body.tvc-no-ai #tvc-ai-drawer,
 body.tvc-no-ai #p143-ai-drawer,
+body.tvc-no-ai #p143-ai-backdrop,
 body.tvc-no-ai #p84-mob-dock button[data-mact="ai"],
 body.tvc-no-ai #p84-tablet-rail button[data-ract="ai"] { display: none !important; }
+
+body.vm-phone.p143-role-user #p18-views button[data-m="desk"],
+body.vm-phone.p143-role-user #p18-views button[data-m="tablet"] { display: none !important; }
 
 /* Mandatory Full-Screen Smart Feed Mill Login Gate */
 body.tvc-must-login { overflow: hidden !important; }
@@ -232,6 +263,26 @@ const p143Replacements = [
   [
     "function tickIdleWatchdog() {",
     "function tickIdleWatchdog() { if (window.tvcRbac) return;"
+  ],
+  [
+    "  var P153_GROUPS = [\n    { id: 'A', short: 'A. Camera',    title: 'A. Góc nhìn & Camera' },",
+    "  var P153_GROUPS = [\n    { id: 'ACC', short: '👤 Tài khoản', title: 'Tài khoản, Thiết bị & Phân quyền' },\n    { id: 'A', short: 'A. Camera',    title: 'A. Góc nhìn & Camera' },"
+  ],
+  [
+    "    built: false,\n    open: false,\n    group: 'A',",
+    "    built: false,\n    open: false,\n    group: 'ACC',"
+  ],
+  [
+    "    if (st.cloudsAvail) {\n      items.push({\n        g: 'B', id: 'dsp-cloud', name: 'Mây & Bầu trời', kw: 'may bau troi sky clouds pro155',\n        badge: st.cloudsOn ? 'BẬT' : 'TẮT', state: st.cloudsOn ? 'on' : 'off',\n        run: function () { p153Call('p155ToggleClouds'); }\n      });\n    }\n    return items;",
+    "    if (st.cloudsAvail) {\n      items.push({\n        g: 'B', id: 'dsp-cloud', name: 'Mây & Bầu trời', kw: 'may bau troi sky clouds pro155',\n        badge: st.cloudsOn ? 'BẬT' : 'TẮT', state: st.cloudsOn ? 'on' : 'off',\n        run: function () { p153Call('p155ToggleClouds'); }\n      });\n    }\n    if (window.tvcRbac && typeof window.tvcRbac.filterP153Items === 'function') {\n      items = window.tvcRbac.filterP153Items(items, p153Close);\n    }\n    return items;"
+  ],
+  [
+    "      var showClip = (gr.id === 'A') && (!q || p153Norm('cat mat phang clip truc x cao do y').indexOf(q) !== -1);\n      if (!matched.length && !showClip) return;",
+    "      var isAcc = (gr.id === 'ACC') && (!q || p153Norm('tai khoan account phan quyen rbac user admin thiet bi dang nhap device logout mat khau').indexOf(q) !== -1);\n      var showClip = (gr.id === 'A') && (!q || p153Norm('cat mat phang clip truc x cao do y').indexOf(q) !== -1);\n      if (!matched.length && !showClip && !isAcc) return;"
+  ],
+  [
+    "      if (showClip) {",
+    "      if (isAcc && window.tvcRbac && typeof window.tvcRbac.renderSettingsAccountSection === 'function') {\n        count++;\n        var accHost = document.createElement('div');\n        accHost.className = 'tvc-p153-acc-wrap';\n        sec.appendChild(accHost);\n        window.tvcRbac.renderSettingsAccountSection(accHost, p153Close);\n      }\n      if (showClip) {"
   ]
 ];
 
@@ -353,6 +404,36 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 .tvc-user-card.is-locked { opacity: 0.72; border-color: #7f1d1d; }
 .tvc-audit-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.18); font-size: 12px; }
 .tvc-audit-row:last-child { border-bottom: none; }
+.tvc-dev-card {
+  background: #132237; border: 1px solid #22395a; border-radius: 12px;
+  padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
+}
+.tvc-dev-card.is-cur { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,0.3); }
+.tvc-dev-cur-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.45);
+}
+.tvc-p153-acc-wrap { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 6px; }
+.tvc-p153-card {
+  background: rgba(15, 27, 45, 0.92); color: #e2e8f0; border: 1px solid #253d60;
+  border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+}
+body.light-mode .tvc-p153-card {
+  background: #FFFFFF !important; color: #1E293B !important; border: 1px solid #D5DFEC !important;
+  box-shadow: 0 2px 10px rgba(27, 58, 107, 0.06) !important;
+}
+body.light-mode .tvc-p153-card .tvc-dev-card {
+  background: #F8FAFC !important; border-color: #DCE3EC !important; color: #1E293B !important;
+}
+body.light-mode .tvc-p153-card .tvc-dev-card.is-cur {
+  background: #F0FDF4 !important; border-color: #22C55E !important;
+}
+body.light-mode .tvc-p153-card .tvc-dev-cur-pill {
+  background: #DCFCE7 !important; color: #15803D !important; border-color: #86EFAC !important;
+}
+body.light-mode .tvc-p153-card .tvc-perm-chip.yes { background: #DCFCE7 !important; color: #15803D !important; border-color: #86EFAC !important; }
+body.light-mode .tvc-p153-card .tvc-perm-chip.pg { background: #E0F2FE !important; color: #0369A1 !important; border-color: #7DD3FC !important; }
+body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !important; color: #94A3B8 !important; border-color: #E2E8F0 !important; }
 #p143-role-chip.is-engineer i { background: rgba(59,130,246,0.18); color: #3b82f6; border: 1px solid #3b82f6; }
 #p143-role-chip.is-operator i { background: rgba(34,197,94,0.18); color: #16a34a; border: 1px solid #16a34a; }
 #p143-role-chip.is-viewer i { background: rgba(148,163,184,0.2); color: #64748b; border: 1px solid #64748b; }
@@ -432,14 +513,37 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 
   const FN_TO_PERM = {
     toggleMDB: 'perm_ops', toggleEstop: 'perm_ops', proToggleSim: 'perm_ops', proToggleLine: 'perm_ops', p84SafetyExecute: 'perm_ops',
+    p146SetValveMode: 'perm_ops', p148ToggleRun: 'perm_ops', p148ToggleAuto: 'perm_ops', p148SetMode: 'perm_ops',
+    p148SetSlider: 'perm_ops', p148ToggleValve: 'perm_ops', p148ToggleFault: 'perm_ops', p148TriggerBlowdown: 'perm_ops',
+    p148ResetNormal: 'perm_ops', p149AckOne: 'perm_ops', p149AckAll: 'perm_ops', p149ClearAlarms: 'perm_ops',
     p8EditToggle: 'perm_machine', p18Edit: 'perm_machine', p18SaveRow: 'perm_machine', p18Del: 'perm_machine', p18Import: 'perm_machine', p18Reset: 'perm_machine',
-    p48SetSpareStock: 'perm_spare', p48SetSpareStatus: 'perm_spare', p48ResetSpareStock: 'perm_spare',
+    p151ToggleDragMode: 'perm_machine', p150ApplyBoilerAutoLayout: 'perm_machine',
+    p48SetSpareStock: 'perm_spare', p48SetSpareStatus: 'perm_spare', p48ResetSpareStock: 'perm_spare', p48SaveSpare: 'perm_spare', p48DelSpare: 'perm_spare',
     toggleAuditCheck: 'perm_audit', setAuditNote: 'perm_audit',
     p130OpenConfig: 'perm_admin', p130SaveConfig: 'perm_admin',
     downloadSelfHTML: 'perm_sheets', takeScreenshot: 'perm_sheets',
+    p149ExportTrendCSV: 'perm_sheets', p149ExportAlarmCSV: 'perm_sheets', p150ExportLayoutCSV: 'perm_sheets', p151DownloadLayoutSvg: 'perm_sheets',
     p48AddDowntime: 'perm_dt_add', p48ToggleDtStatus: 'perm_dt_edit', p48DelDt: 'perm_dt_del',
     tvcAiToggle: 'perm_ai'
   };
+
+  function tabToPageKey(tab) {
+    const k = String(tab || '').trim().toLowerCase();
+    if (!k || k === '3d') return '3d';
+    if (k === 'qa' || k === 'overview' || k === 'audit') return 'audit';
+    if (k.indexOf('ee_') === 0 || k === 'elec_eng' || k === 'summary') return 'elec_eng';
+    if (k === 'lookup') return 'elookup';
+    if (k === 'scada') return 'flowchart';
+    return k;
+  }
+
+  function firstAllowedPage() {
+    const order = ['3d', 'elookup', 'downtime', 'elec_eng', 'cabinets', '2d', 'flowchart', 'network', 'spare', 'register', 'audit'];
+    for (let i = 0; i < order.length; i++) {
+      if (canPage(order[i])) return order[i];
+    }
+    return '3d';
+  }
 
   function isEn() {
     try {
@@ -464,10 +568,18 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
 
   function detectDeviceLabel() {
     const ua = navigator.userAgent || '';
-    if (/iPhone/i.test(ua)) return 'iPhone iOS';
-    if (/iPad/i.test(ua)) return 'iPad iOS';
-    if (/Android/i.test(ua)) return 'Android App';
-    return 'Desktop Web';
+    const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!window.navigator.standalone;
+    const isAndroidApp = typeof window.ThaiVietNative !== 'undefined' || /; wv\\)/i.test(ua);
+    const dims = (window.innerWidth && window.innerHeight) ? (' • ' + window.innerWidth + 'x' + window.innerHeight) : '';
+    if (/iPhone/i.test(ua)) return (isStandalone ? 'iPhone (iOS PWA)' : 'iPhone (Safari)') + dims;
+    if (/iPad/i.test(ua)) return (isStandalone ? 'iPad (iOS PWA)' : 'iPad (Safari)') + dims;
+    if (/Android/i.test(ua)) {
+      const m = ua.match(/Android\\s[\\d.]+;\\s([^;)]+)/i);
+      const model = m && m[1] ? m[1].replace(/\\s*Build\\/.*$/i, '').trim().slice(0, 22) : 'Android';
+      return (isAndroidApp ? 'Android App' : 'Android Web') + ' (' + model + ')' + dims;
+    }
+    const br = /Edg\\//i.test(ua) ? 'Edge' : (/Chrome\\//i.test(ua) ? 'Chrome' : (/Firefox\\//i.test(ua) ? 'Firefox' : 'Desktop'));
+    return 'PC ' + br + dims;
   }
 
   async function apiPost(payload) {
@@ -568,14 +680,19 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     return false;
   }
 
-  // Admin state (fetched strictly on-demand via Admin token, never stored unauthenticated)
+  // Admin & active device session state (fetched strictly via verified session token)
   let adminUsers = [];
   let adminAudit = [];
   let adminLoading = false;
-  let modalTab = 'account'; // 'account' | 'admin' | 'audit'
+  let mySessions = [];
+  let allSessions = [];
+  let devicesLoading = false;
+  let modalTab = 'account'; // 'account' | 'devices' | 'admin' | 'audit'
   let editingUser = null;
   let adminSearch = '';
   let lastActivityAt = Date.now();
+  let lastP153AccHost = null;
+  let lastP153CloseFn = null;
 
   let syncingP146 = false;
   function syncToPro146Pages(u) {
@@ -782,6 +899,8 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     clearSession();
     adminUsers = [];
     adminAudit = [];
+    mySessions = [];
+    allSessions = [];
     editingUser = null;
     modalTab = 'account';
     closeModal();
@@ -801,7 +920,9 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     if (res && res.ok) {
       adminUsers = Array.isArray(res.users) ? res.users : [];
       adminAudit = Array.isArray(res.audit) ? res.audit : [];
+      if (Array.isArray(res.sessions)) allSessions = res.sessions;
       renderModalIfOpen();
+      if (lastP153AccHost && document.body.contains(lastP153AccHost)) renderSettingsAccountSection(lastP153AccHost, lastP153CloseFn, true);
       return true;
     }
     if (res && res.expired) {
@@ -811,6 +932,46 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     }
     renderModalIfOpen();
     return false;
+  }
+
+  async function loadSessions(silent) {
+    const s = readSession();
+    if (!s || !s.token) return false;
+    devicesLoading = true;
+    renderModalIfOpen();
+    const res = await apiPost({ action: 'auth_sessions', token: s.token });
+    devicesLoading = false;
+    if (res && res.ok) {
+      mySessions = Array.isArray(res.mySessions) ? res.mySessions : [];
+      allSessions = Array.isArray(res.allSessions) ? res.allSessions : [];
+      renderModalIfOpen();
+      if (lastP153AccHost && document.body.contains(lastP153AccHost)) renderSettingsAccountSection(lastP153AccHost, lastP153CloseFn, true);
+      return true;
+    }
+    if (res && res.expired) {
+      await logout(true, t('Phiên đăng nhập đã hết hạn hoặc bị thu hồi.', 'Session expired or revoked.'));
+    } else if (!silent) {
+      toast('⚠️ ' + ((res && res.error) || t('Không tải được danh sách thiết bị.', 'Failed to load active devices.')));
+    }
+    renderModalIfOpen();
+    if (lastP153AccHost && document.body.contains(lastP153AccHost)) renderSettingsAccountSection(lastP153AccHost, lastP153CloseFn, true);
+    return false;
+  }
+
+  async function revokeDevice(sid, label, isSelf) {
+    if (!sid) return;
+    if (isSelf) { await logout(false); return; }
+    if (!window.confirm(t('Đăng xuất thiết bị "' + label + '" ngay lập tức?', 'Sign out device "' + label + '" immediately?'))) return;
+    const s = readSession();
+    if (!s || !s.token) return;
+    const res = await apiPost({ action: 'auth_revoke_session', token: s.token, sid: sid });
+    if (res && res.ok) {
+      toast('🔌 ' + t('Đã đăng xuất thiết bị: ' + (res.device || label), 'Signed out device: ' + (res.device || label)));
+      await loadSessions(true);
+      if (isAdmin()) loadAdminData(true);
+    } else {
+      toast('⚠️ ' + ((res && res.error) || t('Không thể đăng xuất thiết bị.', 'Failed to revoke device.')));
+    }
   }
 
   function applyUi() {
@@ -827,12 +988,38 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     document.body.classList.toggle('tvc-no-spare', guest || !can('perm_spare'));
     document.body.classList.toggle('tvc-no-audit', guest || !can('perm_audit'));
     document.body.classList.toggle('tvc-no-sheets', guest || !can('perm_sheets'));
+    document.body.classList.toggle('tvc-no-dt-push', guest || !canPush('downtime'));
     document.body.classList.toggle('tvc-no-dt-add', guest || !can('perm_dt_add'));
     document.body.classList.toggle('tvc-no-dt-edit', guest || !can('perm_dt_edit'));
     document.body.classList.toggle('tvc-no-dt-del', guest || !can('perm_dt_del'));
     document.body.classList.toggle('tvc-no-ai', guest || !(can('perm_ai') && canPage('ai')));
 
     syncToPro146Pages(u);
+
+    // Direct DOM sync on Mobile Dock, More Sheet & Tablet Rail (in case PRO 146 has not booted yet)
+    try {
+      const md = document.getElementById('p84-mob-dock');
+      if (md) {
+        md.querySelectorAll('button[data-mtab]').forEach(function (b) {
+          b.classList.toggle('p146-hidden', !canPage(tabToPageKey(b.getAttribute('data-mtab'))));
+        });
+      }
+      const ms = document.getElementById('p84-more-sheet');
+      if (ms) {
+        ms.querySelectorAll('button[data-moretab]').forEach(function (b) {
+          b.classList.toggle('p146-hidden', !canPage(tabToPageKey(b.getAttribute('data-moretab'))));
+        });
+      }
+      if (!adm && !can('perm_ops')) {
+        const pop = document.getElementById('p84-ctx-pop');
+        if (pop && pop.classList.contains('open') && pop.querySelector('button[onclick*="toggleEstop"], button[onclick*="toggleMDB"]')) {
+          if (typeof window.p84CloseCtxPop === 'function') window.p84CloseCtxPop();
+        }
+      }
+      if (window.p153Settings && typeof window.p153Settings.refresh === 'function') {
+        try { window.p153Settings.refresh(); } catch (e) {}
+      }
+    } catch (e) {}
 
     if (guest) {
       const gate = ensureLoginGate();
@@ -869,8 +1056,23 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
         moreAct.insertBefore(mb, moreAct.firstChild);
       }
       mb.textContent = isAdmin()
-        ? t('🛡️ Quản trị User & Nhật ký (Admin)', '🛡️ Manage Users & Audit (Admin)')
-        : t('👤 Hồ sơ: ' + u.fullName + ' (Đổi MK)', '👤 Profile: ' + u.fullName);
+        ? t('🛡️ Phân quyền User & Nhật ký (Admin)', '🛡️ User Permissions & Audit (Admin)')
+        : t('👤 Tài khoản: ' + u.fullName + ' (Đổi MK)', '👤 Account: ' + u.fullName);
+
+      // Direct Active Devices button in Mobile "More" sheet
+      let db = document.getElementById('tvc-more-dev-btn');
+      if (!db) {
+        db = document.createElement('button');
+        db.type = 'button';
+        db.id = 'tvc-more-dev-btn';
+        db.onclick = function () {
+          try { if (typeof window.p18CloseAllDrawers === 'function') window.p18CloseAllDrawers(); } catch (e) {}
+          openModal('devices');
+        };
+        moreAct.insertBefore(db, mb.nextSibling);
+      }
+      db.style.display = guest ? 'none' : '';
+      db.textContent = '📱 ' + t('Thiết bị đang đăng nhập', 'Logged-in Devices');
 
       // Direct 2-tap Shift Handover Logout button in Mobile "More" sheet
       let lb = document.getElementById('tvc-more-logout-btn');
@@ -897,25 +1099,248 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     }
   }
 
+  function filterP153Items(items, closeFn) {
+    const adm = isAdmin();
+    const u = getCurrentUser();
+    const out = (items || []).map(function (it) {
+      const next = Object.assign({}, it);
+      const id = String(it.id || '');
+      if (id === 'ops-estop' || id.indexOf('ops-mdb') === 0 || id === 'ops-sim' || /^ops-l\\d$/.test(id)) {
+        next.disabled = !can('perm_ops');
+      } else if (id === 'sys-push' || id === 'sys-pull' || id === 'sys-html' || id === 'cam-png') {
+        next.disabled = !can('perm_sheets');
+      } else if (id === 'sys-scfg') {
+        next.disabled = !adm;
+      } else if (id === 'sys-dt') {
+        next.disabled = !canPage('downtime');
+      } else if (id === 'sys-flt' || id === 'sys-cmp') {
+        next.disabled = !canPage('elookup');
+      } else if (id === 'sys-ai') {
+        next.disabled = !(can('perm_ai') && canPage('ai'));
+        next.badge = next.disabled ? t('Đã khóa', 'Locked') : t('Mở AI', 'Open AI');
+      } else if (id === 'ui-desk' || id === 'ui-tab') {
+        next.disabled = !adm;
+      }
+      return next;
+    });
+    // Also expose direct quick-launch tiles inside F. Hệ thống
+    out.unshift(
+      {
+        g: 'F', id: 'sys-rbac-acc', name: t('Tài khoản & Đổi MK', 'Account & Password'),
+        kw: 'tai khoan account ho so doi mat khau pin dang xuat',
+        badge: '@' + (u.username || 'user'), state: 'on', close: true,
+        run: function () { if (typeof closeFn === 'function') closeFn(); openModal('account'); }
+      },
+      {
+        g: 'F', id: 'sys-rbac-dev', name: t('Thiết bị đăng nhập', 'Logged-in Devices'),
+        kw: 'thiet bi dang nhap device session phien quan ly',
+        badge: mySessions.length ? (mySessions.length + ' ' + t('máy', 'dev')) : t('Xem', 'View'), state: 'on', close: true,
+        run: function () { if (typeof closeFn === 'function') closeFn(); openModal('devices'); }
+      },
+      {
+        g: 'F', id: 'sys-rbac-perm', name: t('Phân quyền User', 'User Permissions'),
+        kw: 'phan quyen rbac admin user quyen han quan tri',
+        badge: adm ? 'Admin' : t('Chỉ Admin', 'Admin Only'), state: adm ? 'on' : 'off', disabled: !adm, close: true,
+        run: function () { if (typeof closeFn === 'function') closeFn(); openModal('admin'); }
+      }
+    );
+    return out;
+  }
+
+  function renderDeviceCardsHtml(list, showOwner) {
+    if (devicesLoading && !list.length) {
+      return '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:12px;">⏳ ' + t('Đang tải danh sách thiết bị từ máy chủ...', 'Loading active devices...') + '</div>';
+    }
+    if (!list.length) {
+      return '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">' + t('Chưa có phiên thiết bị nào.', 'No active device sessions.') + '</div>';
+    }
+    return list.map(function (d) {
+      const pr = ROLE_PRESETS[d.role] || ROLE_PRESETS.viewer;
+      return (
+        '<div class="tvc-dev-card ' + (d.isCurrent ? 'is-cur' : '') + '">' +
+          '<div class="tvc-rbac-row">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:13px;font-weight:800;">📱 ' + esc(d.device || 'Mobile') + (d.isCurrent ? ' <span class="tvc-dev-cur-pill">🟢 ' + t('Thiết bị này', 'This device') + '</span>' : '') + '</div>' +
+              (showOwner ? '<div style="font-size:11.5px;opacity:0.85;">' + pr.icon + ' <b>' + esc(d.fullName) + '</b> (@' + esc(d.username) + ') • ' + esc(t(pr.vi, pr.en)) + '</div>' : '') +
+              '<div style="font-size:11px;opacity:0.72;">🕒 ' + t('Đăng nhập: ', 'Login: ') + esc(d.createdText || '—') + ' • ' + t('Hoạt động: ', 'Active: ') + esc(d.lastSeenText || '—') + '</div>' +
+              '<div style="font-size:11px;opacity:0.72;">⏳ ' + (d.remember ? t('Ghi nhớ 7 ngày', 'Remember 7d') : t('Phiên ca 12h', 'Shift 12h')) + (d.expiresText ? (' • ' + t('Hết hạn: ', 'Exp: ') + esc(d.expiresText)) : '') + '</div>' +
+            '</div>' +
+            '<button type="button" class="tvc-rbac-btn sm ' + (d.isCurrent ? 'del' : 'warn') + '" data-revoke-sid="' + esc(d.sid) + '" data-revoke-lbl="' + esc(d.device + ' (@' + d.username + ')') + '" data-revoke-self="' + (d.isCurrent ? '1' : '0') + '">🔌 ' + (d.isCurrent ? t('Đăng xuất', 'Sign Out') : t('Đá máy', 'Revoke')) + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderSettingsAccountSection(hostEl, closeFn, skipFetch) {
+    if (!hostEl) return;
+    lastP153AccHost = hostEl;
+    lastP153CloseFn = closeFn || lastP153CloseFn;
+    const cur = getCurrentUser();
+    const adm = isAdmin();
+    const preset = ROLE_PRESETS[cur.role] || ROLE_PRESETS.viewer;
+    const s = readSession();
+    const pageChips = PAGE_DEFS.map(function (p) {
+      const ok = canPage(p.key);
+      return '<span class="tvc-perm-chip ' + (ok ? 'pg' : 'no') + '">' + (ok ? p.icon + ' ' : '🔒 ') + esc(t(p.vi, p.en).split(' (')[0]) + '</span>';
+    }).join('');
+    const permChips = PERM_DEFS.map(function (d) {
+      const ok = can(d.key);
+      return '<span class="tvc-perm-chip ' + (ok ? 'yes' : 'no') + '">' + (ok ? '✓ ' : '🔒 ') + esc(t(d.vi, d.en)) + '</span>';
+    }).join('');
+    const devList = adm ? (allSessions.length ? allSessions : mySessions) : mySessions;
+
+    hostEl.innerHTML =
+      '<div class="tvc-p153-card">' +
+        '<div class="tvc-rbac-row">' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:15px;font-weight:800;">' + preset.icon + ' ' + esc(cur.fullName) + '</div>' +
+            '<div style="font-size:12px;opacity:0.75;">@' + esc(cur.username) + ' • ' + t('Phiên còn: ', 'Left: ') + '<b>' + esc(fmtExpiryRemaining()) + '</b>' + (s && !s.remember ? (' • ' + t('Tự khóa 30p', '30m idle')) : '') + '</div>' +
+          '</div>' +
+          '<span class="tvc-rbac-badge ' + preset.badge + '">' + esc(t(preset.vi, preset.en)) + '</span>' +
+        '</div>' +
+        '<div class="tvc-rbac-row" style="margin-top:2px;">' +
+          '<button type="button" class="tvc-rbac-btn sm pri" id="tvc-p153-open-acc" style="flex:1;">🔑 ' + t('Đổi mật khẩu', 'Password') + '</button>' +
+          '<button type="button" class="tvc-rbac-btn sm del" id="tvc-p153-logout" style="flex:1;">🚪 ' + t('Đăng xuất', 'Sign Out') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tvc-p153-card">' +
+        '<div class="tvc-rbac-row">' +
+          '<b style="font-size:13.5px;">🛡️ ' + t('Phân quyền hệ thống', 'System Permissions (RBAC)') + '</b>' +
+        '</div>' +
+        (adm
+          ? '<div style="font-size:12px;opacity:0.8;">' + t('Quản trị toàn bộ tài khoản User, phân quyền từng trang (12 trang) & thao tác (10 quyền), khóa tài khoản và xem Nhật ký đăng nhập.', 'Manage all accounts, 12 page permissions, 10 action permissions, account lock and Audit Log.') + '</div>' +
+            '<div class="tvc-rbac-row">' +
+              '<button type="button" class="tvc-rbac-btn sm ok" id="tvc-p153-open-admin" style="flex:1;">🛡️ ' + t('Phân quyền User', 'Manage RBAC') + '</button>' +
+              '<button type="button" class="tvc-rbac-btn sm pri" id="tvc-p153-open-audit" style="flex:1;">📜 ' + t('Nhật ký Audit', 'Audit Log') + '</button>' +
+            '</div>'
+          : '<div style="font-size:11.5px;font-weight:700;opacity:0.85;">📱 ' + t('Trang được phép mở:', 'Allowed Pages:') + '</div>' +
+            '<div class="tvc-perm-chips">' + pageChips + '</div>' +
+            '<div style="font-size:11.5px;font-weight:700;opacity:0.85;margin-top:2px;">🔧 ' + t('Quyền thao tác:', 'Allowed Actions:') + '</div>' +
+            '<div class="tvc-perm-chips">' + permChips + '</div>'
+        ) +
+      '</div>' +
+      '<div class="tvc-p153-card">' +
+        '<div class="tvc-rbac-row">' +
+          '<b style="font-size:13.5px;">📱 ' + (adm ? t('Thiết bị đang đăng nhập (Toàn hệ thống: ' + devList.length + ')', 'Active Devices (All Users: ' + devList.length + ')') : t('Thiết bị đang đăng nhập (' + devList.length + ')', 'My Active Devices (' + devList.length + ')')) + '</b>' +
+          '<button type="button" class="tvc-rbac-btn sm" id="tvc-p153-dev-ref">🔄</button>' +
+        '</div>' +
+        renderDeviceCardsHtml(devList, adm) +
+      '</div>';
+
+    const accBtn = hostEl.querySelector('#tvc-p153-open-acc');
+    if (accBtn) accBtn.onclick = function () { if (typeof closeFn === 'function') closeFn(); openModal('account'); };
+    const loBtn = hostEl.querySelector('#tvc-p153-logout');
+    if (loBtn) loBtn.onclick = function () { if (typeof closeFn === 'function') closeFn(); logout(false); };
+    const admBtn = hostEl.querySelector('#tvc-p153-open-admin');
+    if (admBtn) admBtn.onclick = function () { if (typeof closeFn === 'function') closeFn(); openModal('admin'); };
+    const audBtn = hostEl.querySelector('#tvc-p153-open-audit');
+    if (audBtn) audBtn.onclick = function () { if (typeof closeFn === 'function') closeFn(); openModal('audit'); };
+    const refBtn = hostEl.querySelector('#tvc-p153-dev-ref');
+    if (refBtn) refBtn.onclick = function () { loadSessions(false); };
+    hostEl.querySelectorAll('[data-revoke-sid]').forEach(function (b) {
+      b.onclick = function () {
+        revokeDevice(b.getAttribute('data-revoke-sid'), b.getAttribute('data-revoke-lbl'), b.getAttribute('data-revoke-self') === '1');
+      };
+    });
+
+    if (!skipFetch && !devicesLoading) loadSessions(true);
+  }
+
   function installExtraGuards() {
-    [
-      ['p48AddDowntime', 'perm_dt_add', 'Ghi nhận sự cố Downtime'],
-      ['p48ToggleDtStatus', 'perm_dt_edit', 'Sửa / Đổi trạng thái Downtime'],
-      ['p48DelDt', 'perm_dt_del', 'Xóa bản ghi Downtime'],
-      ['takeScreenshot', 'perm_sheets', 'Chụp ảnh màn hình 3D'],
-      ['tvcAiToggle', 'perm_ai', 'Sử dụng Trợ lý AI']
-    ].forEach(function (row) {
-      const fnName = row[0], perm = row[1], lbl = row[2];
+    // 1. Guard ALL operational, editing, boiler, valve, export & AI functions
+    Object.keys(FN_TO_PERM).forEach(function (fnName) {
+      const perm = FN_TO_PERM[fnName];
       const orig = window[fnName];
       if (typeof orig === 'function' && !orig.__tvcRbacGuarded) {
         const w = function () {
-          if (isGuest() || !can(perm)) { deny(lbl, perm); return; }
+          if (isGuest() || !can(perm)) { deny(fnName, perm); return; }
           return orig.apply(this, arguments);
         };
         w.__tvcRbacGuarded = true;
         window[fnName] = w;
       }
     });
+
+    // 2. Guard manual Google Sheets Pull (silent background pulls on login still work)
+    if (typeof window.p130PullNow === 'function' && !window.p130PullNow.__tvcRbacPull) {
+      const origPull = window.p130PullNow;
+      const wPull = function (silent) {
+        if (isGuest()) return;
+        if (!silent && !can('perm_sheets')) { deny('Kéo dữ liệu Google Sheets', 'perm_sheets'); return; }
+        return origPull.apply(this, arguments);
+      };
+      wPull.__tvcRbacPull = true;
+      window.p130PullNow = wPull;
+    }
+
+    // 3. Guard Mobile Context Popover ('ops' group strictly requires perm_ops!)
+    ['p84ToggleCtxGroup', 'p84MobCtxGroup'].forEach(function (fn) {
+      const orig = window[fn];
+      if (typeof orig === 'function' && !orig.__tvcRbacOps) {
+        const w = function (grp) {
+          if (grp === 'ops' && (isGuest() || !can('perm_ops'))) {
+            deny('Vận hành MDB / E-STOP / Mô phỏng', 'perm_ops');
+            return;
+          }
+          return orig.apply(this, arguments);
+        };
+        w.__tvcRbacOps = true;
+        window[fn] = w;
+      }
+    });
+
+    // 4. Guard ALL Tab / Page navigation entrypoints on Mobile & Desktop
+    ['switchTab', 'p84JumpTab'].forEach(function (fn) {
+      const orig = window[fn];
+      if (typeof orig === 'function' && !orig.__tvcRbacTab) {
+        const w = function (tab) {
+          const pk = tabToPageKey(tab);
+          if (!isGuest() && !canPage(pk)) {
+            toast('🔒 ' + t('Tài khoản của bạn chưa được cấp quyền mở trang này.', 'Your account does not have permission to open this page.'));
+            const fb = firstAllowedPage();
+            if (fb !== pk) return orig.call(this, fb);
+            return;
+          }
+          return orig.apply(this, arguments);
+        };
+        w.__tvcRbacTab = true;
+        window[fn] = w;
+      }
+    });
+
+    if (typeof window.p48OpenDowntimeFor === 'function' && !window.p48OpenDowntimeFor.__tvcRbacTab) {
+      const origDt = window.p48OpenDowntimeFor;
+      const wDt = function () {
+        if (isGuest() || !canPage('downtime')) {
+          toast('🔒 ' + t('Tài khoản chưa được cấp quyền xem trang Downtime.', 'No permission for Downtime page.'));
+          return;
+        }
+        return origDt.apply(this, arguments);
+      };
+      wDt.__tvcRbacTab = true;
+      window.p48OpenDowntimeFor = wDt;
+    }
+
+    // 5. Guard PRO 143/159 AI Drawer open/ask
+    if (window.p143AI && typeof window.p143AI.open === 'function' && !window.p143AI.open.__tvcRbacAi) {
+      const oOpen = window.p143AI.open;
+      window.p143AI.open = function () {
+        if (isGuest() || !(can('perm_ai') && canPage('ai'))) { deny('Trợ lý AI Điện', 'perm_ai'); return; }
+        return oOpen.apply(this, arguments);
+      };
+      window.p143AI.open.__tvcRbacAi = true;
+    }
+
+    // 6. Unify legacy PRO 162 local PIN auth wrapper to Enterprise Token Auth
+    if (window.p162Auth && !window.p162Auth.__tvcUnified) {
+      window.p162Auth = {
+        open: function () { openModal(isAdmin() ? 'admin' : 'account'); },
+        logout: function () { logout(false); },
+        isAdmin: isAdmin,
+        __tvcUnified: true
+      };
+    }
   }
 
   function ensureModal() {
@@ -933,11 +1358,13 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     if (isGuest()) { renderLoginGate(); applyUi(); return; }
     if (tab === 'admin' && isAdmin()) modalTab = 'admin';
     else if (tab === 'audit' && isAdmin()) modalTab = 'audit';
+    else if (tab === 'devices') modalTab = 'devices';
     else if (tab === 'account') modalTab = 'account';
     else modalTab = isAdmin() ? 'admin' : 'account';
     editingUser = null;
     ensureModal().classList.add('on');
     renderModal();
+    if (modalTab === 'devices') loadSessions(true);
     if (isAdmin()) loadAdminData(true);
   }
 
@@ -982,6 +1409,11 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
           '<button type="button" class="tvc-rbac-btn" id="tvc-sync-pull">🔄 ' + t('Tải lại', 'Reload') + '</button>' +
           '<button type="button" class="tvc-rbac-btn" id="tvc-rbac-close">' + t('Đóng', 'Close') + '</button>';
       }
+    } else if (modalTab === 'devices') {
+      bodyHtml = renderDevicesTab(cur, adm);
+      footHtml =
+        '<button type="button" class="tvc-rbac-btn" id="tvc-dev-pull">🔄 ' + t('Làm mới thiết bị', 'Refresh Devices') + '</button>' +
+        '<button type="button" class="tvc-rbac-btn" id="tvc-rbac-close">' + t('Đóng', 'Close') + '</button>';
     } else if (modalTab === 'audit' && adm) {
       bodyHtml = renderAuditTab();
       footHtml =
@@ -998,14 +1430,15 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       '<div class="tvc-rbac-sheet">' +
         '<div class="tvc-rbac-hdr">' +
           '<div class="tvc-rbac-hdr-title">' +
-            '<b>🛡️ ' + t('Tài Khoản & Bảo Mật TVC', 'TVC Account & Security') + '</b>' +
-            '<small>' + esc(cur.fullName) + ' • ' + esc(t(preset.vi, preset.en)) + ' • 🔒 Token v11</small>' +
+            '<b>🛡️ ' + t('Tài Khoản, Thiết Bị & Phân Quyền TVC', 'TVC Account, Devices & RBAC') + '</b>' +
+            '<small>' + esc(cur.fullName) + ' • ' + esc(t(preset.vi, preset.en)) + ' • 🔒 Token v12</small>' +
           '</div>' +
           '<button type="button" class="tvc-rbac-x" id="tvc-rbac-x" aria-label="Close">✕</button>' +
         '</div>' +
         '<div class="tvc-rbac-tabs">' +
           '<button type="button" class="tvc-rbac-tab ' + (modalTab === 'account' ? 'on' : '') + '" data-tab="account">👤 ' + t('Tài khoản', 'Account') + '</button>' +
-          (adm ? '<button type="button" class="tvc-rbac-tab ' + (modalTab === 'admin' ? 'on' : '') + '" data-tab="admin">🛡️ ' + t('User (' + adminUsers.length + ')', 'Users (' + adminUsers.length + ')') + '</button>' : '') +
+          '<button type="button" class="tvc-rbac-tab ' + (modalTab === 'devices' ? 'on' : '') + '" data-tab="devices">📱 ' + t('Thiết bị', 'Devices') + '</button>' +
+          (adm ? '<button type="button" class="tvc-rbac-tab ' + (modalTab === 'admin' ? 'on' : '') + '" data-tab="admin">🛡️ ' + t('Phân quyền (' + adminUsers.length + ')', 'RBAC (' + adminUsers.length + ')') + '</button>' : '') +
           (adm ? '<button type="button" class="tvc-rbac-tab ' + (modalTab === 'audit' ? 'on' : '') + '" data-tab="audit">📜 ' + t('Nhật ký', 'Audit') + '</button>' : '') +
         '</div>' +
         '<div class="tvc-rbac-body">' + bodyHtml + '</div>' +
@@ -1013,6 +1446,23 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
       '</div>';
 
     bindModalEvents(m);
+  }
+
+  function renderDevicesTab(cur, adm) {
+    let html =
+      '<div class="tvc-b-vault">📱 ' + t('Danh sách thiết bị đang giữ phiên đăng nhập hợp lệ trên máy chủ. Bạn có thể đăng xuất từ xa bất kỳ thiết bị nào chỉ với 1 chạm.', 'Active device sessions stored on server. You can remotely revoke any device with 1 tap.') + '</div>' +
+      '<div class="tvc-rbac-card">' +
+        '<div style="font-size:13.5px;font-weight:800;color:#7dd3fc;">👤 ' + t('Thiết bị của tài khoản @' + cur.username + ' (' + mySessions.length + ')', 'My Active Devices (' + mySessions.length + ')') + '</div>' +
+        renderDeviceCardsHtml(mySessions, false) +
+      '</div>';
+    if (adm) {
+      html +=
+        '<div class="tvc-rbac-card">' +
+          '<div style="font-size:13.5px;font-weight:800;color:#fbbf24;">🛡️ ' + t('Tất cả thiết bị đang đăng nhập toàn hệ thống (' + allSessions.length + ')', 'All Company Active Devices (' + allSessions.length + ')') + '</div>' +
+          renderDeviceCardsHtml(allSessions, true) +
+        '</div>';
+    }
+    return html;
   }
 
   function renderAccountTab(cur, preset) {
@@ -1166,12 +1616,20 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
     const cBtn = m.querySelector('#tvc-rbac-close'); if (cBtn) cBtn.onclick = closeModal;
     const loBtn = m.querySelector('#tvc-logout-btn'); if (loBtn) loBtn.onclick = function () { logout(false); };
     const pullBtn = m.querySelector('#tvc-sync-pull'); if (pullBtn) pullBtn.onclick = function () { loadAdminData(false); };
+    const devPull = m.querySelector('#tvc-dev-pull'); if (devPull) devPull.onclick = function () { loadSessions(false); };
+
+    m.querySelectorAll('[data-revoke-sid]').forEach(function (b) {
+      b.onclick = function () {
+        revokeDevice(b.getAttribute('data-revoke-sid'), b.getAttribute('data-revoke-lbl'), b.getAttribute('data-revoke-self') === '1');
+      };
+    });
 
     m.querySelectorAll('.tvc-rbac-tab').forEach(function (b) {
       b.onclick = function () {
         modalTab = b.getAttribute('data-tab');
         editingUser = null;
         renderModal();
+        if (modalTab === 'devices') loadSessions(true);
         if ((modalTab === 'admin' || modalTab === 'audit') && !adminUsers.length) loadAdminData(true);
       };
     });
@@ -1343,13 +1801,17 @@ const rbacBlock = `<!-- TVC_RBAC_ADMIN_V1_START -->
   window.tvcRbac = {
     can: can, canPage: canPage, isAdmin: isAdmin, checkFn: checkFn, canPush: canPush,
     getUser: getCurrentUser, openModal: openModal, closeModal: closeModal, applyUi: applyUi,
-    logout: logout, validateSession: validateSessionRemote
+    logout: logout, validateSession: validateSessionRemote,
+    loadSessions: loadSessions, filterP153Items: filterP153Items,
+    renderSettingsAccountSection: renderSettingsAccountSection
   };
 
   function boot() {
     installExtraGuards();
     applyUi();
-    setTimeout(function () { installExtraGuards(); applyUi(); }, 500);
+    setTimeout(function () { installExtraGuards(); applyUi(); }, 350);
+    setTimeout(function () { installExtraGuards(); applyUi(); }, 1000);
+    setTimeout(function () { installExtraGuards(); applyUi(); }, 2200);
     setTimeout(function () { validateSessionRemote(true); }, 1500);
     window.addEventListener('tfg:langchange', function () {
       applyUi();

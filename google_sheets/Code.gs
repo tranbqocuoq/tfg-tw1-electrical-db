@@ -1,13 +1,14 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + ENTERPRISE AUTH (v11)
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + ENTERPRISE AUTH (v12)
  * ========================================================================================================
  * 1. Đồng bộ 2 chiều Downtime (17 cột song ngữ chuẩn TVC, ngày dd/MM/yyyy không GMT) & Spare Stock.
  * 2. Chuẩn Đăng nhập / Đăng xuất Doanh nghiệp (OWASP / Industrial SCADA):
  *    - Lưu kín Kho User trong ScriptProperties (KHÔNG lộ tab Users trên Sheets, KHÔNG trả danh sách User qua doGet).
  *    - Băm mật khẩu Salted SHA-256 (s2:<salt>:<hex>, tự động nâng cấp từ h1: cũ khi đăng nhập).
  *    - Cấp Session Token ngẫu nhiên phía Server (12 giờ theo ca / 7 ngày nếu Ghi nhớ), thu hồi Token ngay khi Đăng xuất.
+ *    - Quản lý Thiết bị đang đăng nhập (auth_sessions & auth_revoke_session: xem & đăng xuất từng thiết bị riêng lẻ).
  *    - Chống dò mật khẩu (Brute-force lockout: sai 5 lần khóa tạm 5 phút).
- *    - Admin có thể Buộc đăng xuất thiết bị của User & xem Nhật ký Đăng nhập (Audit Log).
+ *    - Admin có thể Buộc đăng xuất từng thiết bị hoặc toàn bộ phiên của User & xem Nhật ký Đăng nhập (Audit Log).
  * 3. AI Proxy bảo mật (action: 'ai_ask' | 'ai_parse_downtime'):
  *    - Gemini Interactions API v1 (gemini-4-hydrogen / gemini-4-neon).
  */
@@ -236,6 +237,67 @@ function revokeAllUserSessions(username, exceptToken) {
   });
   if (count > 0) saveSessionsMap(map);
   return count;
+}
+
+function sessionIdForToken(tok) {
+  return 'sid_' + sha256Hex('TVC_SID_' + String(tok || '')).slice(0, 16);
+}
+
+function fmtVnDateTime(ms) {
+  if (!ms) return '';
+  try {
+    return Utilities.formatDate(new Date(Number(ms)), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm');
+  } catch (e) {
+    return '';
+  }
+}
+
+function listSanitizedSessions(sessMap, vault, filterUsername, currentToken) {
+  const userByUname = {};
+  (vault || []).forEach(u => { userByUname[u.username] = u; });
+  const out = [];
+  Object.keys(sessMap || {}).forEach(tok => {
+    const s = sessMap[tok];
+    if (!s || !s.username) return;
+    if (filterUsername && s.username !== filterUsername) return;
+    const u = userByUname[s.username] || {};
+    out.push({
+      sid: sessionIdForToken(tok),
+      username: s.username,
+      fullName: u.fullName || s.username,
+      role: u.role || 'viewer',
+      device: String(s.device || 'Mobile').slice(0, 80),
+      remember: !!s.remember,
+      createdAt: s.createdAt || 0,
+      createdText: fmtVnDateTime(s.createdAt),
+      lastSeenAt: s.lastSeenAt || s.createdAt || 0,
+      lastSeenText: fmtVnDateTime(s.lastSeenAt || s.createdAt),
+      expiresAt: s.expiresAt || 0,
+      expiresText: fmtVnDateTime(s.expiresAt),
+      isCurrent: tok === currentToken
+    });
+  });
+  out.sort((a, b) => (b.isCurrent ? 1 : 0) - (a.isCurrent ? 1 : 0) || (b.lastSeenAt - a.lastSeenAt));
+  return out;
+}
+
+function revokeSessionBySid(sid, callerUser, isCallerAdmin) {
+  if (!sid) return { ok: false, error: 'Thiếu mã thiết bị (sid).' };
+  const map = loadSessionsMap();
+  const keys = Object.keys(map);
+  for (let i = 0; i < keys.length; i++) {
+    const tok = keys[i];
+    if (sessionIdForToken(tok) === sid) {
+      const s = map[tok];
+      if (!isCallerAdmin && s.username !== callerUser.username) {
+        return { ok: false, error: 'Bạn chỉ được đăng xuất thiết bị của chính tài khoản mình.' };
+      }
+      delete map[tok];
+      saveSessionsMap(map);
+      return { ok: true, username: s.username, device: s.device || 'Mobile' };
+    }
+  }
+  return { ok: false, error: 'Phiên thiết bị này đã hết hạn hoặc đã được đăng xuất trước đó.' };
 }
 
 function verifySessionToken(token, usersList, requireAdmin) {
@@ -899,7 +961,7 @@ function doGet(e) {
   // Zero-leak: doGet NEVER exposes user accounts or password hashes!
   return jsonOut({
     ok: true,
-    authVersion: 'v11_token_sha256',
+    authVersion: 'v12_token_devices_sha256',
     vault: 'hidden_script_properties',
     updatedAt: new Date().toISOString(),
     downtime: downtime,
@@ -1105,16 +1167,58 @@ function doPost(e) {
 
     if (body.action === 'auth_me') {
       const vault = loadUsersVault();
-      const verified = verifySessionToken(String(body.token || ''), vault, false);
+      const tok = String(body.token || '');
+      const verified = verifySessionToken(tok, vault, false);
       if (!verified) {
         return jsonOut({ ok: false, expired: true, error: 'Phiên đăng nhập đã hết hạn hoặc bị thu hồi. Vui lòng đăng nhập lại.' });
       }
       return jsonOut({
         ok: true,
+        sid: sessionIdForToken(tok),
         expiresAt: verified.session.expiresAt,
         remember: !!verified.session.remember,
+        device: verified.session.device || 'Mobile',
         user: sanitizeUserPublic(verified.user)
       });
+    }
+
+    if (body.action === 'auth_sessions') {
+      const vault = loadUsersVault();
+      const tok = String(body.token || '');
+      const verified = verifySessionToken(tok, vault, false);
+      if (!verified) {
+        return jsonOut({ ok: false, expired: true, error: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.' });
+      }
+      const sessMap = loadSessionsMap();
+      const callerIsAdmin = verified.user.role === 'admin' || !!(verified.user.perms && verified.user.perms.perm_admin);
+      const mySessions = listSanitizedSessions(sessMap, vault, verified.user.username, tok);
+      const allSessions = callerIsAdmin ? listSanitizedSessions(sessMap, vault, '', tok) : [];
+      return jsonOut({
+        ok: true,
+        isAdmin: callerIsAdmin,
+        mySessions: mySessions,
+        allSessions: allSessions
+      });
+    }
+
+    if (body.action === 'auth_revoke_session') {
+      const vault = loadUsersVault();
+      const tok = String(body.token || '');
+      const verified = verifySessionToken(tok, vault, false);
+      if (!verified) {
+        return jsonOut({ ok: false, expired: true, error: 'Phiên đăng nhập không hợp lệ.' });
+      }
+      const callerIsAdmin = verified.user.role === 'admin' || !!(verified.user.perms && verified.user.perms.perm_admin);
+      const sid = String(body.sid || '').trim();
+      const resRev = revokeSessionBySid(sid, verified.user, callerIsAdmin);
+      if (!resRev.ok) return jsonOut(resRev);
+      appendAuthAudit(
+        'REVOKE_DEVICE',
+        resRev.username,
+        verified.user.username,
+        'Đăng xuất thiết bị: ' + resRev.device
+      );
+      return jsonOut({ ok: true, revokedUsername: resRev.username, device: resRev.device });
     }
 
     if (body.action === 'auth_logout') {
@@ -1151,7 +1255,8 @@ function doPost(e) {
 
     if (body.action === 'admin_list_users') {
       const vault = loadUsersVault();
-      const adm = verifySessionToken(String(body.token || ''), vault, true);
+      const tok = String(body.token || '');
+      const adm = verifySessionToken(tok, vault, true);
       if (!adm) return jsonOut({ ok: false, error: 'Chỉ Admin đã đăng nhập mới được xem danh sách tài khoản.' });
       const sessMap = loadSessionsMap();
       const countByUser = {};
@@ -1162,6 +1267,7 @@ function doPost(e) {
       return jsonOut({
         ok: true,
         users: vault.map(u => sanitizeUserPublic(u, countByUser[u.username] || 0)),
+        sessions: listSanitizedSessions(sessMap, vault, '', tok),
         audit: loadAuthAudit().slice(0, 60)
       });
     }

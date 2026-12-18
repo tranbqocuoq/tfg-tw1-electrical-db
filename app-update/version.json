@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 24,
-  "apkVersionName": "1.64.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.64.0/ThaiVietEquipment-v1.64.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.64.0 (Đồng bộ PRO 164 — HEXIE Daylight 3D • Dòng liệu 1 Draw Call • Cutaway 5 Máy Excel Entech • Vision AI 20 Trục & 31 Sổ Tay TVC) — Chế độ chuyển đổi tức thì HEXIE Daylight <-> CAD Tối, dòng nguyên liệu 3D cho cả TW1 & TW2, cắt lớp 3D lõi cơ khí 5 máy chủ lực, Vision AI đọc ảnh hiện trường, rơ-le Mikro/Micrologic/PM2230, khí nén FRL & GEN/ATS/PCCC, sửa 68 lỗi cú pháp xuống dòng trong file gốc, giữ trọn Login/Logout chuẩn Enterprise Token v11.",
-  "htmlVersion": 164,
-  "htmlLabel": "PRO 164 (HEXIE Daylight • Dòng Liệu 3D • Cutaway 5 Máy • Vision AI 31 Sổ Tay + Enterprise Auth)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.64.0/TFG_TW1_TW2_PRO164_HEXIE_DAYLIGHT_AUTH.html",
-  "htmlNotes": "Đồng bộ trọn gói PRO 160–164 từ NotebookLM/Gemini (HEXIE Daylight <-> CAD Tối, Dòng liệu 3D 1 Draw Call, Cutaway 5 Máy Excel Entech TW1 & TW2, Vision AI 20 trục & 31 Sổ tay TVC, sửa 68 lỗi cú pháp JS + đóng gói 26 bản vẽ offline) tích hợp Enterprise Token Auth v11, Downtime 17 cột, BI Light Theme & iOS PWA."
+  "apkVersionCode": 25,
+  "apkVersionName": "1.65.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.65.0/ThaiVietEquipment-v1.65.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.65.0 (Khóa chặt phân quyền User trên điện thoại + Mục Tài khoản, Thiết bị đang đăng nhập & Phân quyền ngay trong Cài đặt) — Bịt kín toàn bộ lỗ hổng phân quyền Mobile (chặn tab Vận hành trong ngăn ngữ cảnh, chặn chuyển chế độ PC, khóa thao tác Lò hơi/Van/Spare/Downtime/Sheets theo đúng quyền được Admin cấp); thêm tab đầu tiên '👤 Tài khoản' trong ⚙️ Cài đặt hiển thị Tài khoản đang đăng nhập, Phân quyền User (Admin) và Danh sách Thiết bị đang đăng nhập trực tiếp từ Server v12 kèm nút 1 chạm Đá thiết bị từ xa.",
+  "htmlVersion": 165,
+  "htmlLabel": "PRO 165 (Strict Mobile RBAC + Settings Account, Active Devices & RBAC + PRO 164 HEXIE Daylight)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.65.0/TFG_TW1_TW2_PRO165_STRICT_RBAC_DEVICES.html",
+  "htmlNotes": "Khóa chặt 100% phân quyền User trên điện thoại (chặn hoàn toàn các nút Vận hành, Lò hơi, Van, Sửa/Xóa, Xuất/Kéo Sheets, chuyển chế độ PC ngoài quyền được cấp) + tích hợp Tab '👤 Tài khoản' ngay trong Cài đặt chung (Tài khoản + Đổi MK + Phân quyền Admin + Thiết bị đang đăng nhập từ Apps Script v12)."
 }
