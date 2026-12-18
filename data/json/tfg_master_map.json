@@ -1,0 +1,128 @@
+{
+  "version": "PRO 159",
+  "totals": {
+    "mbaCount": 6,
+    "totalKva": 16060,
+    "totalKvar": 7410,
+    "genKva": 110,
+    "mdbCount": 5,
+    "mdbKw": 13251.9,
+    "mePanels": 34,
+    "meKw": 1579.5,
+    "grandTotalKw": 14831.4,
+    "devicesTotal": 2818,
+    "tw1Devices": 1623,
+    "tw2Devices": 1195,
+    "playbooks": 23
+  },
+  "transformers": [
+    {
+      "id": "TR.1",
+      "kva": 4000,
+      "inA": 5774,
+      "msb": "MSB-01",
+      "acb": "ACB 4P 6300A (100kA) + ATS 250A",
+      "kvar": 1950,
+      "loads": "MDB3 TW1 (206 lộ, 3,307.2 kW) + 18 tủ M&E (488.8 kW) + GEN 110 kVA",
+      "kw": 3796,
+      "loadPct": "89.3% (PF0.85) / 79.9% (PF0.95)",
+      "risk": false
+    },
+    {
+      "id": "TR.2",
+      "kva": 3500,
+      "inA": 5052,
+      "msb": "MSB-02",
+      "acb": "ACB 4P 5000A (100kA)",
+      "kvar": 1490,
+      "loads": "MDB2 TW1 + Extruder (192 lộ, gồm 41 lộ Extruder 902.8 kW)",
+      "kw": 2942.1,
+      "loadPct": "79.1% (PF0.85) / 70.8% (PF0.95)",
+      "risk": false
+    },
+    {
+      "id": "TR.3",
+      "kva": 2500,
+      "inA": 3608,
+      "msb": "MSB-03",
+      "acb": "ACB 4P 4000A (100kA)",
+      "kvar": 1200,
+      "loads": "MDB2-TW2 (137 lộ, 2,010.9 kW, bỏ Extruder) + DB-TW2-1 (120 kW)",
+      "kw": 2130.9,
+      "loadPct": "80.2% (PF0.85) / 71.8% (PF0.95)",
+      "risk": false
+    },
+    {
+      "id": "TR.4",
+      "kva": 3500,
+      "inA": 5052,
+      "msb": "MSB-04",
+      "acb": "ACB 4P 5000A (100kA)",
+      "kvar": 1490,
+      "loads": "MDB3-TW2 (205 lộ, 3,306.1 kW đối xứng 1:1 MDB3)",
+      "kw": 3306.1,
+      "loadPct": "88.9% (PF0.85) / 79.5% (PF0.95)",
+      "risk": false
+    },
+    {
+      "id": "TR-5",
+      "kva": 2000,
+      "inA": 2887,
+      "msb": "MSB-05",
+      "acb": "ACB 4P 3200A (100kA)",
+      "kvar": 1000,
+      "loads": "MDB1 Silo CN11 (137 lộ, 1,685.6 kW) + 8 tủ phụ trợ (644.5 kW: MCC-BOL 200, ACP2 150, Hồ ĐH 86, WWT 75...)",
+      "kw": 2330.1,
+      "loadPct": "CẢNH BÁO 109.6% (PF0.85) / 98.1% (PF0.95)",
+      "risk": true
+    },
+    {
+      "id": "TR-6",
+      "kva": 560,
+      "inA": 808,
+      "msb": "MSB-06",
+      "acb": "Kiosk 3 khoang • ACB 3P 1000A (65kA)",
+      "kvar": 280,
+      "loads": "PCCC LP-FF (200 kW, 630AT cáp chống cháy) + DB-UT CN8 (75 kW) + 4 tủ nhỏ",
+      "kw": 326.2,
+      "loadPct": "54.8% (PF0.85) / 49.1% (PF0.95)",
+      "risk": false
+    }
+  ],
+  "plcNetwork": {
+    "vlan": "192.168.10.0/24",
+    "tw1": [
+      "PCCB1 (R32CPU + RJ71EN71 + 6×RJ71C24-R4)",
+      "RTU1+13.20",
+      "RTU2+15.10",
+      "RTU3+37.8"
+    ],
+    "tw2": [
+      "PCCB2 (R32CPU)",
+      "RTU1-TW2 (102 van)",
+      "RTU2-TW2 (22 van/Scale)",
+      "RTU3-TW2 (114 HI/22 TH)"
+    ],
+    "silo": [
+      "SILO_PCCB1 (R16CPU + RJ71EN71 + RJ71GP21-SX quang + 11×CT + 6×PT100)"
+    ],
+    "scales": [
+      "CARD-3: SCALE 1 & 2 (4T)",
+      "CARD-4: SCALE 3 & 4 (2T)",
+      "CARD-5: SCALE 5 (300kg) & Micro 6 (70kg)",
+      "CARD-6: Micro 7 (70kg) & PX1 (1000kg)",
+      "CARD-7: LIQUID 11 (400kg) & LOADOUT 1 (4T)",
+      "CARD-8: LOADOUT 2 (4T)"
+    ]
+  },
+  "boilerCN7": {
+    "model": "Apolytech 20 T/h",
+    "dims": "47.2 × 14.7 m",
+    "supply": "MSB-05 → MCC-BOL (200 kW) & LP-BOL (12.5 kW)",
+    "feedPumpKw": 18.5,
+    "protections": [
+      "PAH mức 1/2",
+      "TIC nhiệt độ cao"
+    ]
+  }
+}
