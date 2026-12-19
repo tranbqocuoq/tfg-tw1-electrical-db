@@ -220,11 +220,13 @@ const copilotBlock = `
     padding: 8px 10px;
     border-top: 1px solid rgba(56, 189, 248, 0.22);
     display: flex;
-    gap: 6px;
+    gap: 5px;
+    align-items: center;
     background: #0b1628;
   }
   .tvc-ai-foot input {
     flex: 1;
+    min-width: 0;
     background: #13243d;
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 8px;
@@ -237,11 +239,37 @@ const copilotBlock = `
     color: #061222;
     border: none;
     border-radius: 8px;
-    padding: 0 14px;
+    padding: 8px 12px;
     font-weight: 800;
     font-size: 12.5px;
     cursor: pointer;
+    flex-shrink: 0;
   }
+  .tvc-ai-foot button.ic-btn {
+    background: #13243d;
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 7px 9px;
+    font-size: 14px;
+  }
+  .tvc-ai-foot button.ic-btn.rec {
+    background: #dc2626;
+    color: #fff;
+    border-color: #f87171;
+  }
+  #tvc-ai-img-prev {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #0f2038;
+    border-top: 1px solid rgba(56, 189, 248, 0.22);
+    font-size: 11.5px;
+    color: #bae6fd;
+  }
+  #tvc-ai-img-prev.on { display: flex; }
+  #tvc-ai-img-prev img { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid #38bdf8; }
+  #tvc-ai-img-prev button { margin-left: auto; background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid #ef4444; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 11px; font-weight: 700; }
   #tvc-ai-cfg {
     display: none;
     padding: 10px;
@@ -270,10 +298,11 @@ const copilotBlock = `
 <div id="tvc-ai-drawer" aria-label="Thai Viet Electrical AI Copilot">
   <div class="tvc-ai-head">
     <div>
-      <strong id="tvc-ai-title">🤖 Trợ lý AI Kỹ thuật Điện Thái Việt</strong>
-      <small id="tvc-ai-sub">RAG 6 nguồn dữ liệu thật • Nhớ hội thoại • VI/EN</small>
+      <strong id="tvc-ai-title">🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3</strong>
+      <small id="tvc-ai-sub">PRO 170 • RAG 9 nguồn • 31 Sổ tay • Vision 📷 &amp; Giọng nói 🎙️</small>
     </div>
     <div style="display:flex;gap:4px;">
+      <button type="button" onclick="tvcAiOpenAnalytical()" title="Mở AI Phân tích 20 trục & Kho học thuộc" style="background:#0f3a60;color:#7dd3fc;border:1px solid rgba(56,189,248,0.45);border-radius:6px;padding:4px 7px;font-size:11px;font-weight:700;cursor:pointer;">📊 20 Trục</button>
       <button type="button" onclick="tvcAiClear()" title="Xóa hội thoại / Clear" style="background:#193152;color:#93c5fd;border:1px solid rgba(56,189,248,0.35);border-radius:6px;padding:4px 7px;font-size:11px;cursor:pointer;">🗑</button>
       <button type="button" onclick="tvcAiToggleCfg()" style="background:#193152;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;">⚙ Key</button>
       <button type="button" onclick="tvcAiToggle()" style="background:#193152;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:12px;cursor:pointer;">✕</button>
@@ -301,8 +330,16 @@ const copilotBlock = `
 
   <div class="tvc-ai-msgs" id="tvc-ai-msgs"></div>
   <div class="tvc-ai-quick" id="tvc-ai-quick"></div>
+  <div id="tvc-ai-img-prev">
+    <img id="tvc-ai-img-thumb" src="" alt="Photo preview">
+    <span id="tvc-ai-img-name">Ảnh chụp hiện trường</span>
+    <button type="button" onclick="tvcAiClearPhoto()">✕ Bỏ ảnh</button>
+  </div>
 
   <div class="tvc-ai-foot">
+    <input id="tvc-ai-photo-in" type="file" accept="image/*" style="display:none" onchange="tvcAiHandlePhoto(this)">
+    <button type="button" class="ic-btn" id="tvc-ai-cam-btn" onclick="document.getElementById('tvc-ai-photo-in').click()" title="Chụp / chọn ảnh tủ điện, biến tần, đèn LED PLC">📷</button>
+    <button type="button" class="ic-btn" id="tvc-ai-mic-btn" onclick="tvcAiToggleVoice()" title="Nhập giọng nói / Voice Input">🎙️</button>
     <input id="tvc-ai-input" type="text" onkeydown="if(event.key==='Enter')tvcAiSend()">
     <button type="button" id="tvc-ai-send-btn" onclick="tvcAiSend()">Gửi</button>
   </div>
@@ -316,6 +353,8 @@ const copilotBlock = `
   let aiBusy = false;
   let aiLang = localStorage.getItem(LANG_STORAGE) === 'en' ? 'en' : 'vi';
   let aiHistory = [];
+  let pendingPhoto = null; // { base64, mime, dataUrl, name }
+  let activeSpeech = null;
   const aiCache = new Map();
 
   const UI_DICT = [
@@ -348,19 +387,22 @@ const copilotBlock = `
     vi: {
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
-      title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt',
-      sub: 'RAG 6 nguồn dữ liệu thật • Nhớ hội thoại • VI/EN',
-      mAsk: '💬 Tra cứu sâu & 3D',
+      title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
+      sub: 'PRO 170 • RAG 9 nguồn • 31 Sổ tay • Vision 📷 & Giọng nói 🎙️',
+      mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
-      phAsk: 'Tra chi tiết BS1034, HM1117, tủ MDB2, lỗi VFD, kho...',
+      phAsk: 'Hỏi thiết bị (BS1034, GH2110), chụp ảnh lỗi VFD/PLC 📷 hoặc nói 🎙️...',
       phDt: 'VD: Ca 1 Quốc báo BS1034 khu trộn quá tải 08:15-08:40 đã thông liệu reset...',
-      welcome: 'Xin chào! Tôi là **Trợ lý AI Kỹ thuật Điện Thái Việt (v2)**.\\n• **Tra cứu sâu 6 nguồn thật:** Tự động tổng hợp Tủ MDB, Ngăn lộ (OUTSIDE/INSIDE), 3D/P2_REG, Kho Phụ Tùng & Lịch sử 59+ Downtime — nhớ ngữ cảnh hỏi nối tiếp.\\n• **Chọn model:** Dùng **⚡ Hydrogen** để tra nhanh hoặc **🧠 Neon** để chẩn đoán lỗi sâu.\\n• **Đổi ngôn ngữ:** Bấm **🇻🇳 VI / 🇬🇧 EN** bất cứ lúc nào!',
+      welcome: 'Xin chào! Tôi là **Trợ lý AI Kỹ thuật Điện Thái Việt (v3 • PRO 170)**.\\n• **RAG 9 nguồn dữ liệu thật:** Liên kết 6 MBA Antaco 16.060 kVA, TW1 (MDB1–3) + **TW2 PRO 170 (342 lộ / 5.126 kW / 507 Loop Check / GĐ 1–5)**, **31 Sổ tay TVC** (ABB ACS580, IND320, Mikro/ACB/PM2230, PLC iQ-R), Kho Spare 76 SKU & Lịch sử Downtime.\\n• **Vision 📷 & Giọng nói 🎙️:** Bấm **📷** chụp màn hình biến tần/đèn LED PLC để AI đọc lỗi ngay, hoặc **🎙️** đọc nhanh báo cáo sự cố.\\n• **Tự hiểu thiết bị 3D đang chọn** và tự động kết nối Gemini 4 Proxy bảo mật!',
       quicksAsk: [
-        ['⚡ Chi tiết BS1034', 'Tra chi tiết OUTSIDE, INSIDE, tủ MDB, phụ tùng và lịch sử sự cố của BS1034'],
-        ['📊 Top Downtime', 'Phân tích Top 5 thiết bị dừng nhiều nhất từ lịch sử Downtime thật và nguyên nhân chính'],
-        ['🔌 Tóm tắt MDB2', 'Tóm tắt cấu trúc tủ MDB2 (số ngăn lộ, tổng công suất, phụ tải chính)'],
-        ['📦 Kho VFD & ACB', 'Liệt kê các phụ tùng biến tần ABB/Siemens và ACB đang có trong kho Spare']
+        ['🏥 Sức khỏe nhà máy', 'Phân tích sức khỏe kỹ thuật nhà máy (6 MBA 16.060 kVA, cảnh báo TR-5, Top Downtime và vật tư ưu tiên Đợt 1)'],
+        ['⚡ What-If TR-5', 'Phân tích kịch bản What-If nếu sự cố mất TR-5 / MSB-05 và phương án sa thải tải ưu tiên'],
+        ['🧭 TW2 (2xxx) GĐ1–5', 'Tóm tắt đồng bộ Tháp 2 PRO 170 (342 lộ, 5.126,27 kW, TR.3/TR.4, 507 điểm Cold Loop Check và 22 van đáy bin RTU2-TW2)'],
+        ['🔧 Mã lỗi ACS580', 'Tra bảng mã lỗi biến tần ABB ACS580 phổ biến (2310, 2330, 3210, 3381, FA81) và quy trình kiểm tra LOTO'],
+        ['⚖️ Hiệu chuẩn IND320', 'Quy trình 4 bước kiểm tra Loadcell và hiệu chuẩn đầu cân Mettler Toledo IND320 về PCCB1'],
+        ['📊 Top Downtime', 'Phân tích Top 5 thiết bị dừng nhiều nhất từ lịch sử Downtime thật và nguyên nhân gốc'],
+        ['📋 Bàn giao ca AI', 'Tổng hợp ngắn gọn biên bản bàn giao ca trực điện từ các sự cố Downtime gần nhất và việc cần theo dõi']
       ],
       quicksDt: [
         ['✨ Mẫu BS1034', 'Ca 1 Quốc báo vít BS1034 khu trộn quá tải nhảy CB lúc 08:15 dừng chuyền đến 08:40 đã thông liệu reset chạy lại, ca 2 theo dõi dòng']
@@ -381,19 +423,22 @@ const copilotBlock = `
     en: {
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
-      title: '🤖 Thai Viet Electrical AI Copilot',
-      sub: '6-Source Plant RAG • Multi-Turn Memory • VI/EN',
-      mAsk: '💬 Deep Lookup & 3D',
+      title: '🤖 Thai Viet Electrical AI Copilot v3',
+      sub: 'PRO 170 • 9-Source RAG • 31 Handbooks • Vision 📷 & Voice 🎙️',
+      mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
-      phAsk: 'Ask about BS1034, HM1117, MDB2, VFD faults, spare stock...',
+      phAsk: 'Ask tags (BS1034, GH2110), attach VFD/PLC photo 📷 or speak 🎙️...',
       phDt: 'e.g. Shift 1 Quoc reported BS1034 mixer overload 08:15-08:40 cleared & reset...',
-      welcome: 'Hello! I am the **Thai Viet Electrical AI Copilot (v2)**.\\n• **Deep 6-Source Plant RAG:** Cross-references 537 MDB1–MDB3 feeders (OUTSIDE/INSIDE), 1,623 devices, 76 Spare SKUs, and 59+ real Downtime logs with multi-turn memory.\\n• **Smart Model Picker:** Use **⚡ Hydrogen** for instant specs or **🧠 Neon** for deep fault diagnostics.\\n• **Bilingual:** Toggle **🇻🇳 VI / 🇬🇧 EN** anytime!',
+      welcome: 'Hello! I am **Thai Viet Electrical AI Copilot (v3 • PRO 170)**.\\n• **9-Source Plant RAG:** Cross-references 6 Antaco Transformers (16,060 kVA), TW1 + **TW2 PRO 170 (342 feeders / 5,126 kW / 507 Cold Loop Check / Phases 1–5)**, **31 TVC Handbooks** (ABB ACS580, IND320, Mikro/ACB/PM2230, PLC iQ-R), 76 Spare SKUs & live Downtime logs.\\n• **Vision 📷 & Voice 🎙️:** Tap **📷** to diagnose VFD faults / PLC LEDs from a field photo, or **🎙️** to dictate hands-free.\\n• Automatically understands your selected 3D equipment!',
       quicksAsk: [
-        ['⚡ BS1034 Specs', 'Give a detailed OUTSIDE, INSIDE, MDB panel, spare parts, and downtime breakdown for BS1034'],
-        ['📊 Top Downtime', 'Analyze the Top 5 equipment items with highest downtime from our real logs and main root causes'],
-        ['🔌 MDB2 Summary', 'Summarize MDB2 panel feeders, total power kW, and major loads'],
-        ['📦 VFD & ACB Spares', 'List available ABB/Siemens VFD and ACB spare parts in stock']
+        ['🏥 Plant Health', 'Analyze overall plant electrical health (6 transformers 16,060 kVA, TR-5 overload, Top Downtime & Batch 1 critical spares)'],
+        ['⚡ What-If TR-5', 'Simulate What-If scenario for TR-5 / MSB-05 outage and emergency load shedding plan'],
+        ['🧭 TW2 Phase 1-5', 'Summarize Tower 2 PRO 170 commissioning specs (342 feeders, 5,126.27 kW, TR.3/TR.4, 507 Cold Loop Check & 22 RTU2 valves)'],
+        ['🔧 ACS580 Faults', 'Decode common ABB ACS580 fault codes (2310, 2330, 3210, 3381, FA81) and LOTO checks'],
+        ['⚖️ IND320 Calib', '4-step Mettler Toledo IND320 scale & loadcell calibration SOP connected to PCCB1'],
+        ['📊 Top Downtime', 'Analyze Top 5 highest-downtime equipment items and root causes from real logs'],
+        ['📋 Shift Handover', 'Draft a concise electrical shift handover report from the latest Downtime records and open follow-ups']
       ],
       quicksDt: [
         ['✨ BS1034 Sample', 'Shift 1 Quoc reported BS1034 mixer screw overload trip 08:15 to 08:40, cleared material and reset GV2P16, Shift 2 monitor amp draw']
@@ -543,18 +588,101 @@ const copilotBlock = `
     syncAiUiLanguage();
   };
 
+  window.tvcAiOpenAnalytical = function() {
+    tvcAiToggle();
+    if (window.p143AI && typeof window.p143AI.open === 'function') {
+      window.p143AI.open();
+    } else if (typeof showToast === 'function') {
+      showToast(aiLang === 'en' ? 'Analytical 20-Axis AI is available for authorized accounts.' : 'AI Phân tích 20 trục chỉ mở cho tài khoản được cấp quyền.');
+    }
+  };
+
+  window.tvcAiClearPhoto = function() {
+    pendingPhoto = null;
+    const prev = document.getElementById('tvc-ai-img-prev');
+    if (prev) prev.classList.remove('on');
+    const fi = document.getElementById('tvc-ai-photo-in');
+    if (fi) fi.value = '';
+  };
+
+  window.tvcAiHandlePhoto = function(inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const MAX = 1024;
+        let w = img.width, h = img.height;
+        if (w > MAX || h > MAX) {
+          if (w >= h) { h = Math.round(h * MAX / w); w = MAX; }
+          else { w = Math.round(w * MAX / h); h = MAX; }
+        }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        const dataUrl = cv.toDataURL('image/jpeg', 0.82);
+        const b64 = dataUrl.split(',')[1] || '';
+        pendingPhoto = { base64: b64, mime: 'image/jpeg', dataUrl, name: file.name || 'field_photo.jpg' };
+        const th = document.getElementById('tvc-ai-img-thumb');
+        const nm = document.getElementById('tvc-ai-img-name');
+        const prev = document.getElementById('tvc-ai-img-prev');
+        if (th) th.src = dataUrl;
+        if (nm) nm.textContent = '📷 ' + pendingPhoto.name + ' (' + Math.round(b64.length * 0.75 / 1024) + ' KB)';
+        if (prev) prev.classList.add('on');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.tvcAiToggleVoice = function() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.getElementById('tvc-ai-mic-btn');
+    if (!SR) {
+      if (typeof showToast === 'function') showToast(aiLang === 'en' ? 'Voice input not supported on this WebView.' : 'Trình duyệt/WebView này chưa hỗ trợ thu âm trực tiếp.');
+      return;
+    }
+    if (activeSpeech) {
+      try { activeSpeech.stop(); } catch(e) {}
+      activeSpeech = null;
+      if (btn) btn.classList.remove('rec');
+      return;
+    }
+    const rec = new SR();
+    rec.lang = aiLang === 'en' ? 'en-US' : 'vi-VN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    activeSpeech = rec;
+    if (btn) btn.classList.add('rec');
+    rec.onresult = function(ev) {
+      const text = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+      const inp = document.getElementById('tvc-ai-input');
+      if (inp && text) {
+        inp.value = (inp.value ? (inp.value + ' ') : '') + text;
+        inp.focus();
+      }
+    };
+    rec.onend = rec.onerror = function() {
+      activeSpeech = null;
+      if (btn) btn.classList.remove('rec');
+    };
+    try { rec.start(); } catch(e) { activeSpeech = null; if (btn) btn.classList.remove('rec'); }
+  };
+
   window.tvcAiQuick = function(text) {
     const inp = document.getElementById('tvc-ai-input');
     if (inp) inp.value = text;
     tvcAiSend();
   };
 
-  // Weighted Deep 6-Source Plant RAG Engine
+  // Weighted Deep 9-Source Plant RAG Engine (PRO 170 + 31 Handbooks + TFG_MASTER_MAP + TW2 + 3D Selected)
   function collectDeepPlantContext(query) {
     const recentTags = aiHistory.slice(-2).map(h => h.text).join(' ');
-    const combinedQuery = query + ' ' + recentTags;
+    const selTag = (typeof window.selectedDevice !== 'undefined' && window.selectedDevice && window.selectedDevice.tag) ? String(window.selectedDevice.tag) : '';
+    const combinedQuery = query + ' ' + recentTags + ' ' + selTag;
     const qLower = query.toLowerCase();
-    const exactCodes = (combinedQuery.match(/\\b(?:T[12]-[A-Z]{2,4}-[A-Z]{2,4}-\\d{3}|MDB[1-3]|(?:BS|HM|PM|SF|GD|GS|ID|IS|IW|OC|PB|PC|PD|PF|PS|GH|GF|BB|BC|SC|SP|RC)[0-9]{3,4}(?:\\.[0-9])?)\\b/gi) || []).map(x => x.toUpperCase());
+    const exactCodes = (combinedQuery.match(/\\b(?:T[12]-[A-Z]{2,4}-[A-Z]{2,4}-\\d{3}|MSB-0[1-6]|MDB[1-3](?:-TW2)?|TR[.-][1-6]|PCCB[12]|RTU[1-3](?:-TW2)?|SCALE[0-9]{1,2}|SV-[A-Z]{2}\\d{4}|(?:BS|HM|PM|SF|GD|GS|ID|IS|IW|IC|IB|IT|OC|PB|PC|PD|PF|PS|PV|GH|GF|BB|BC|BM|SC|SP|RC|LP|FATS)[0-9]{2,4}[A-Z]?(?:\\.[0-9])?)\\b/gi) || []).map(x => x.toUpperCase());
     const tokens = [...new Set((qLower.match(/[a-z0-9à-ỹ._-]{2,}/gi) || []).filter(t => t.length >= 2 && !['của','cho','nào','như','với','các','một','trong','được','the','for','and','with','what','how'].includes(t)))];
 
     const out = [];
@@ -569,7 +697,17 @@ const copilotBlock = `
       return s;
     };
 
-    // 1) Plant-Wide Live Executive Summary
+    // 0) Currently Selected 3D Equipment Context
+    try {
+      if (typeof window.selectedDevice !== 'undefined' && window.selectedDevice && window.selectedDevice.tag) {
+        const sd = window.selectedDevice;
+        matchedTags.push(sd.tag);
+        out.push('=== CURRENTLY SELECTED 3D EQUIPMENT ===');
+        out.push('Tag: ' + sd.tag + ' | Name: ' + (sd.name||'') + ' | Area: ' + (sd.area||'') + ' | Cabinet: ' + (sd.cabinet||'') + ' | PLC: ' + (sd.plcAddress||'') + ' | Model: ' + (sd.model||''));
+      }
+    } catch(e) {}
+
+    // 1) Plant-Wide Live Executive Summary + TFG_MASTER_MAP (16,060 kVA) + PRO 170 TW2 Commissioning
     try {
       const fdb = typeof PRO62_FEEDER_DB !== 'undefined' ? PRO62_FEEDER_DB : [];
       const byMdb = {};
@@ -581,8 +719,40 @@ const copilotBlock = `
         if (km) byMdb[m].kw += parseFloat(km[0]);
       });
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
-      out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2) ===');
-      out.push('Panels: ' + mdbStr + ' | Total P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Total Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
+      out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('TW2 PRO 170 Finalized (Phases 1-5): 342 MDB feeders, 5,126.27 kW (MDB2-TW2 137f/2,020.12 kW ← TR.3 2500kVA MSB-03 72.1%; MDB3-TW2 205f/3,106.15 kW ← TR.4 3500kVA MSB-04 74.7%), XX2xxx naming, 21,225m power + 16,475m control cables, PCCB2 R32CPU + RTU1/2/3-TW2, OT VLAN 192.168.10.0/24, 507 Cold Loop Check points, 22 RTU2-TW2 bottom valves (SV-GP2101..2122), 8 FM2 Interlock lines.');
+      if (window.TFG_MASTER_MAP && window.TFG_MASTER_MAP.totals) {
+        const mm = window.TFG_MASTER_MAP;
+        out.push('Master Power Map (Antaco SGL): 6x MBA total 16,060 kVA + 7,410 kVAr capacitors + 110 kVA GEN ATS 250A | Total load 14,831.4 kW | Hotspot: TR-5 / MSB-05 (2,000 kVA, 109.6% @ PF 0.85 / 98.1% @ PF 0.95) | Boiler Apolytech 20T/h CN7.');
+      }
+    } catch(e) {}
+
+    // 1B) PRO 165-170 TW2 Valves & Phase 1 Resolutions
+    try {
+      if (Array.isArray(window.PRO165_RTU2_VALVES) && window.PRO165_RTU2_VALVES.length) {
+        const vRanked = window.PRO165_RTU2_VALVES.map(v => ({ v, s: scoreText(JSON.stringify(v)) })).filter(x => x.s > 0).sort((a,b) => b.s - a.s).slice(0, 8);
+        if (vRanked.length) {
+          out.push('=== MATCHED TW2 RTU2-TW2 VALVES (PRO 165) ===');
+          vRanked.forEach(({v}) => out.push(JSON.stringify(v)));
+        }
+      }
+      if (Array.isArray(window.PRO166_RESOLUTIONS) && /tw2|thap 2|tháp 2|gd1|gđ1|chot|chốt|350|pm2|gh2|trung|trùng|phase/i.test(qLower)) {
+        out.push('=== TW2 PHASE 1 DESIGN FREEZE (12 DISCREPANCY RESOLUTIONS — PRO 166) ===');
+        window.PRO166_RESOLUTIONS.slice(0, 12).forEach(r => out.push(JSON.stringify(r)));
+      }
+    } catch(e) {}
+
+    // 1C) All 31 TVC Engineering Handbooks + Admin Self-Taught Memory (PRO 156-163)
+    try {
+      const pbs = (window.p156Advisor && Array.isArray(window.p156Advisor.playbooks)) ? window.p156Advisor.playbooks : [];
+      const mems = (window.p156Advisor && typeof window.p156Advisor.listMemory === 'function') ? window.p156Advisor.listMemory() : [];
+      const allDocs = pbs.concat(mems);
+      const pbRanked = allDocs.map(d => ({ d, s: scoreText([d.id, d.cat, d.title, d.kw, d.body].join(' ')) })).filter(x => x.s > 0).sort((a,b) => b.s - a.s).slice(0, 4);
+      if (pbRanked.length) {
+        out.push('=== MATCHED TVC TECHNICAL HANDBOOKS (31 PLAYBOOKS & LEARNED MEMORY) ===');
+        pbRanked.forEach(({d}) => out.push('[' + (d.id || d.cat || 'KB') + '] ' + (d.title || '') + ':\\n' + String(d.body || '').slice(0, 1100)));
+      }
     } catch(e) {}
 
     // 2) Top Weighted Feeders (PRO62_FEEDER_DB — 537 feeders)
@@ -666,7 +836,7 @@ const copilotBlock = `
   }
 
   function extractTagsFromText(text, fallbackTags) {
-    const found = (String(text||'').match(/\\b(?:T[12]-[A-Z]{2,4}-[A-Z]{2,4}-\\d{3}|(?:BS|HM|PM|SF|GD|GS|ID|IS|IW|OC|PB|PC|PD|PF|PS|GH|GF|BB|BC|SC|SP|RC)[0-9]{3,4}(?:\\.[0-9])?)\\b/gi) || []);
+    const found = (String(text||'').match(/\\b(?:T[12]-[A-Z]{2,4}-[A-Z]{2,4}-\\d{3}|SV-[A-Z]{2}\\d{4}|(?:BS|HM|PM|SF|GD|GS|ID|IS|IW|IC|IB|IT|OC|PB|PC|PD|PF|PS|PV|GH|GF|BB|BC|BM|SC|SP|RC|LP|FATS)[0-9]{2,4}[A-Z]?(?:\\.[0-9])?)\\b/gi) || []);
     return [...new Set([...found, ...(fallbackTags||[])])].slice(0, 5);
   }
 
@@ -756,8 +926,8 @@ const copilotBlock = `
     }, 150);
   }
 
-  // Fast Direct Gemini 4 Interactions API call when user configured their own key in ⚙ Key
-  async function callDirectGemini(apiKey, model, action, question, contextText, historyText) {
+  // Fast Direct Gemini 4 Interactions API call (with Vision multimodal support) when user configured their own key in ⚙ Key
+  async function callDirectGemini(apiKey, model, action, question, contextText, historyText, photoObj) {
     const todayStr = new Date().toLocaleDateString('vi-VN');
     let sys = '';
     let prompt = '';
@@ -766,10 +936,17 @@ const copilotBlock = `
       prompt = 'Plant Context:\\n' + contextText + '\\n\\nEngineer Note:\\n' + question;
     } else {
       sys = aiLang === 'en'
-        ? 'You are the Chief Electrical Engineering AI Copilot for Thai Viet Corporation (TFG Vietnam TW1 & TW2). Reply in structured Industrial Engineering English using Markdown bullets & bold labels grounded in the provided real plant data. For equipment queries include: Panel/Feeder ID, OUTSIDE & INSIDE specs, Compatible Spares, Downtime History, and Safe LOTO/Troubleshooting steps.'
-        : 'Bạn là Trợ lý Kỹ sư Trưởng Điện nhà máy Thai Viet Corporation (TFG Vietnam TW1 & TW2). Trả lời chi tiết, thực chiến bằng Tiếng Việt (gạch đầu dòng & chữ **in đậm**) dựa trên dữ liệu thật cung cấp. Khi tra mã thiết bị hãy nêu đủ: (1) Tủ MDB & Ngăn lộ, (2) OUTSIDE & INSIDE, (3) Phụ tùng kho Spare, (4) Lịch sử Downtime, (5) Gợi ý đo kiểm an toàn LOTO.';
-      prompt = (historyText ? ('Previous turns:\\n' + historyText + '\\n\\n') : '') + 'Real Plant Data:\\n' + contextText + '\\n\\nEngineer Question:\\n' + question;
+        ? 'You are the Chief Electrical Engineering AI Copilot for Thai Viet Corporation (TFG Vietnam TW1 & TW2, PRO 170). Reply in structured Industrial Engineering English using Markdown bullets & bold labels grounded in the provided real plant data (6 MBA 16,060 kVA, TW1/TW2 342 feeders, 31 TVC Handbooks, Spares, Downtime). If an image is attached, read visible fault codes/LEDs/labels and give safe LOTO troubleshooting steps.'
+        : 'Bạn là Trợ lý Kỹ sư Trưởng Điện nhà máy Thai Viet Corporation (TFG Vietnam TW1 & TW2 • PRO 170). Trả lời chi tiết, thực chiến bằng Tiếng Việt (gạch đầu dòng & chữ **in đậm**) dựa trên dữ liệu thật cung cấp (6 MBA 16.060 kVA, TW1/TW2 342 lộ, 31 Sổ tay TVC, Kho Spare, Downtime). Nếu có ảnh chụp hiện trường, hãy đọc chính xác mã lỗi/đèn LED và hướng dẫn xử lý an toàn LOTO.';
+      prompt = (historyText ? ('Previous turns:\\n' + historyText + '\\n\\n') : '') + 'Real Plant Data:\\n' + contextText + '\\n\\nEngineer Question:\\n' + (question || (aiLang === 'en' ? 'Diagnose this electrical field photo and provide LOTO checks.' : 'Phân tích ảnh chụp hiện trường này, đọc mã lỗi/đèn LED và hướng dẫn đo kiểm LOTO.'));
     }
+
+    const inputVal = (photoObj && photoObj.base64)
+      ? [
+          { type: 'text', text: prompt },
+          { type: 'image', data: photoObj.base64, mime_type: photoObj.mime || 'image/jpeg' }
+        ]
+      : prompt;
 
     const res = await fetch('https://generativelanguage.googleapis.com/v1/interactions', {
       method: 'POST',
@@ -777,7 +954,7 @@ const copilotBlock = `
         'Content-Type': 'application/json',
         'x-goog-api-key': apiKey
       },
-      body: JSON.stringify({ model, system_instruction: sys, input: prompt, store: false })
+      body: JSON.stringify({ model, system_instruction: sys, input: inputVal, store: false })
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data?.error?.message || ('HTTP ' + res.status));
@@ -797,8 +974,28 @@ const copilotBlock = `
     return { ok: true, answer: text, model };
   }
 
-  function offlineFallbackAnswer(ctx) {
+  function stripHtmlToPlain(h) {
+    const d = document.createElement('div');
+    d.innerHTML = String(h || '').replace(/<br\\s*\\/?>/gi, '\\n').replace(/<\\/(div|p|li|tr|h[1-6])>/gi, '\\n');
+    return (d.textContent || d.innerText || '').replace(/\\n{3,}/g, '\\n\\n').trim();
+  }
+
+  function offlineFallbackAnswer(ctx, query) {
     const tr = I18N[aiLang];
+    try {
+      const engine = (typeof window.p157BuildSmartReply === 'function')
+        ? window.p157BuildSmartReply
+        : ((typeof window.p156BuildAdvisoryReply === 'function') ? window.p156BuildAdvisoryReply : null);
+      if (engine && query) {
+        const r = engine(query);
+        if (r && r.html) {
+          const txt = stripHtmlToPlain(r.html);
+          if (txt.length > 60) {
+            return '⚡ **AI Phân Tích Cục Bộ 20 Trục & 31 Sổ Tay TVC (Offline 0ms)**\\n' + txt.slice(0, 2400);
+          }
+        }
+      }
+    } catch(e) {}
     return tr.offlineHead + ctx.contextText.slice(0, 1800) + tr.offlineTip;
   }
 
@@ -806,16 +1003,18 @@ const copilotBlock = `
     if (aiBusy) return;
     const inp = document.getElementById('tvc-ai-input');
     const q = (inp?.value || '').trim();
-    if (!q) return;
+    const photoSnap = pendingPhoto ? Object.assign({}, pendingPhoto) : null;
+    if (!q && !photoSnap) return;
     inp.value = '';
-    tvcAiAppend('user', q);
+    if (photoSnap) tvcAiClearPhoto();
+    tvcAiAppend('user', (photoSnap ? ('📷 [' + photoSnap.name + '] ') : '') + (q || (aiLang === 'en' ? 'Analyze attached electrical photo' : 'Phân tích ảnh chụp hiện trường')));
 
-    const ctx = collectDeepPlantContext(q);
+    const ctx = collectDeepPlantContext(q || 'photo electrical panel vfd plc');
     const model = document.getElementById('tvc-ai-model')?.value || 'gemini-4-hydrogen';
-    const action = aiMode === 'dt' ? 'ai_parse_downtime' : 'ai_ask';
+    const action = (aiMode === 'dt' && !photoSnap) ? 'ai_parse_downtime' : 'ai_ask';
     const cacheKey = aiLang + '|' + model + '|' + action + '|' + q.toLowerCase();
 
-    if (action === 'ai_ask' && aiCache.has(cacheKey)) {
+    if (action === 'ai_ask' && !photoSnap && aiCache.has(cacheKey)) {
       const hit = aiCache.get(cacheKey);
       if (Date.now() - hit.ts < 600000) {
         tvcAiAppend('bot', hit.answer, hit.tags);
@@ -829,12 +1028,12 @@ const copilotBlock = `
     const directKey = localStorage.getItem(AI_KEY_STORAGE) || '';
 
     if (!navigator.onLine || (!cfg.url && !directKey)) {
-      tvcAiAppend('bot', offlineFallbackAnswer(ctx), ctx.matchedTags);
+      tvcAiAppend('bot', offlineFallbackAnswer(ctx, q), ctx.matchedTags);
       return;
     }
 
     const historyText = aiHistory.slice(-6).map(h => (h.role === 'user' ? 'Engineer: ' : 'AI: ') + h.text.slice(0, 350)).join('\\n');
-    aiHistory.push({ role: 'user', text: q });
+    aiHistory.push({ role: 'user', text: q || '[Vision Photo]' });
 
     aiBusy = true;
     const btn = document.getElementById('tvc-ai-send-btn');
@@ -843,7 +1042,7 @@ const copilotBlock = `
     try {
       let data;
       if (directKey) {
-        data = await callDirectGemini(directKey, model, action, q, ctx.contextText, historyText);
+        data = await callDirectGemini(directKey, model, action, q, ctx.contextText, historyText, photoSnap);
       } else {
         const res = await fetch(cfg.url.trim(), {
           method: 'POST',
@@ -855,14 +1054,16 @@ const copilotBlock = `
             lang: aiLang,
             question: q,
             context: ctx.contextText,
-            history: historyText
+            history: historyText,
+            imageBase64: photoSnap ? photoSnap.base64 : '',
+            imageMime: photoSnap ? photoSnap.mime : ''
           })
         });
         data = await res.json();
       }
 
       if (!data.ok) {
-        tvcAiAppend('bot', (data.needApiKey ? '' : ('⚠ ' + (data.error || 'AI Error') + '\\n\\n')) + offlineFallbackAnswer(ctx), ctx.matchedTags);
+        tvcAiAppend('bot', (data.needApiKey ? '' : ('⚠ ' + (data.error || 'AI Error') + '\\n\\n')) + offlineFallbackAnswer(ctx, q), ctx.matchedTags);
       } else if (action === 'ai_parse_downtime' && data.parsed) {
         applyParsedDowntimeToForm(data.parsed);
         const summary = aiLang === 'en'
@@ -874,23 +1075,70 @@ const copilotBlock = `
         const tags = extractTagsFromText(ans, ctx.matchedTags);
         aiHistory.push({ role: 'bot', text: ans });
         if (aiHistory.length > 12) aiHistory = aiHistory.slice(-12);
-        aiCache.set(cacheKey, { answer: ans, tags, ts: Date.now() });
+        if (!photoSnap) aiCache.set(cacheKey, { answer: ans, tags, ts: Date.now() });
         tvcAiAppend('bot', ans, tags);
       }
     } catch (err) {
-      tvcAiAppend('bot', '⚠ ' + (err.message || err) + '\\n\\n' + offlineFallbackAnswer(ctx), ctx.matchedTags);
+      tvcAiAppend('bot', '⚠ ' + (err.message || err) + '\\n\\n' + offlineFallbackAnswer(ctx, q), ctx.matchedTags);
     } finally {
       aiBusy = false;
       if (btn) btn.textContent = I18N[aiLang].send;
     }
   };
 
-  // Initialize language on boot
+  // Bridge Built-in PRO 159-163 Analytical AI (#p143-ai-drawer) to Secure Apps Script v13 Gemini Proxy when no personal API key is set!
+  function bridgeBuiltInAnalyticalAI() {
+    if (typeof window.p157CallOnlineLLM !== 'function' || window.p157CallOnlineLLM.__tvcProxyBridge) return;
+    const origCall = window.p157CallOnlineLLM;
+    const wrapped = async function(cfgArg, query, localRes, historyArr) {
+      const hasOwnKey = cfgArg && cfgArg.apiKey && String(cfgArg.apiKey).trim().length > 6;
+      const directKey = localStorage.getItem(AI_KEY_STORAGE) || '';
+      if (hasOwnKey) return origCall.apply(this, arguments);
+      const sheetsCfg = (typeof window.p130GSheets === 'object' && window.p130GSheets.getConfig)
+        ? window.p130GSheets.getConfig()
+        : JSON.parse(localStorage.getItem('tfg_tw1_pro130_gsheets_v1') || '{}');
+      if (!sheetsCfg.url && !directKey) return origCall.apply(this, arguments);
+      const ctx = collectDeepPlantContext(query || '');
+      const imgObj = window.__p163PendingImg || null;
+      const photo = (imgObj && imgObj.base64) ? { base64: imgObj.base64, mime: imgObj.mime || 'image/jpeg' } : null;
+      const histText = (historyArr || []).slice(-6).map(h => (h.role === 'user' ? 'Engineer: ' : 'AI: ') + String(h.text || '').slice(0, 300)).join('\\n');
+      if (directKey) {
+        const r = await callDirectGemini(directKey, 'gemini-4-hydrogen', 'ai_ask', query, ctx.contextText, histText, photo);
+        return { text: r.answer || '', model: r.model || 'gemini-4-hydrogen (Direct)' };
+      }
+      const resp = await fetch(sheetsCfg.url.trim(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'ai_ask',
+          key: sheetsCfg.key || '',
+          model: 'gemini-4-hydrogen',
+          lang: aiLang,
+          question: query,
+          context: ctx.contextText,
+          history: histText,
+          imageBase64: photo ? photo.base64 : '',
+          imageMime: photo ? photo.mime : ''
+        })
+      });
+      const d = await resp.json();
+      if (d && d.ok && d.answer) {
+        return { text: d.answer, model: (d.model || 'gemini-4-hydrogen') + ' (TVC Proxy)' };
+      }
+      return origCall.apply(this, arguments);
+    };
+    wrapped.__tvcProxyBridge = true;
+    window.p157CallOnlineLLM = wrapped;
+  }
+
+  // Initialize language & zero-key AI proxy bridge on boot
   window.addEventListener('DOMContentLoaded', () => {
     syncAiUiLanguage();
+    bridgeBuiltInAnalyticalAI();
     if (aiLang === 'en') setTimeout(() => applyDomTranslation('en'), 800);
   });
-  setTimeout(syncAiUiLanguage, 300);
+  setTimeout(() => { syncAiUiLanguage(); bridgeBuiltInAnalyticalAI(); }, 400);
+  setTimeout(bridgeBuiltInAnalyticalAI, 1500);
 })();
 </script>
 `;

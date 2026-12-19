@@ -520,8 +520,9 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
     p151ToggleDragMode: 'perm_machine', p150ApplyBoilerAutoLayout: 'perm_machine',
     p48SetSpareStock: 'perm_spare', p48SetSpareStatus: 'perm_spare', p48ResetSpareStock: 'perm_spare', p48SaveSpare: 'perm_spare', p48DelSpare: 'perm_spare',
     toggleAuditCheck: 'perm_audit', setAuditNote: 'perm_audit',
+    p167ToggleChk: 'perm_audit', p168ToggleChk: 'perm_audit', p169ToggleChk: 'perm_audit', p170ToggleChk: 'perm_audit',
     p130OpenConfig: 'perm_admin', p130SaveConfig: 'perm_admin',
-    downloadSelfHTML: 'perm_sheets', takeScreenshot: 'perm_sheets',
+    downloadSelfHTML: 'perm_sheets', takeScreenshot: 'perm_sheets', p165ExportCSV: 'perm_sheets',
     p149ExportTrendCSV: 'perm_sheets', p149ExportAlarmCSV: 'perm_sheets', p150ExportLayoutCSV: 'perm_sheets', p151DownloadLayoutSvg: 'perm_sheets',
     p48AddDowntime: 'perm_dt_add', p48ToggleDtStatus: 'perm_dt_edit', p48DelDt: 'perm_dt_del',
     tvcAiToggle: 'perm_ai'

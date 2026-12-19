@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 25,
-  "apkVersionName": "1.65.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.65.0/ThaiVietEquipment-v1.65.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.65.0 (Khóa chặt phân quyền User trên điện thoại + Mục Tài khoản, Thiết bị đang đăng nhập & Phân quyền ngay trong Cài đặt) — Bịt kín toàn bộ lỗ hổng phân quyền Mobile (chặn tab Vận hành trong ngăn ngữ cảnh, chặn chuyển chế độ PC, khóa thao tác Lò hơi/Van/Spare/Downtime/Sheets theo đúng quyền được Admin cấp); thêm tab đầu tiên '👤 Tài khoản' trong ⚙️ Cài đặt hiển thị Tài khoản đang đăng nhập, Phân quyền User (Admin) và Danh sách Thiết bị đang đăng nhập trực tiếp từ Server v12 kèm nút 1 chạm Đá thiết bị từ xa.",
-  "htmlVersion": 165,
-  "htmlLabel": "PRO 165 (Strict Mobile RBAC + Settings Account, Active Devices & RBAC + PRO 164 HEXIE Daylight)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.65.0/TFG_TW1_TW2_PRO165_STRICT_RBAC_DEVICES.html",
-  "htmlNotes": "Khóa chặt 100% phân quyền User trên điện thoại (chặn hoàn toàn các nút Vận hành, Lò hơi, Van, Sửa/Xóa, Xuất/Kéo Sheets, chuyển chế độ PC ngoài quyền được cấp) + tích hợp Tab '👤 Tài khoản' ngay trong Cài đặt chung (Tài khoản + Đổi MK + Phân quyền Admin + Thiết bị đang đăng nhập từ Apps Script v12)."
+  "apkVersionCode": 26,
+  "apkVersionName": "1.70.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.70.0/ThaiVietEquipment-v1.70.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.70.0 (Đồng bộ PRO 170 Trọn bộ 5/5 Giai đoạn Tháp 2 + Nâng cấp AI Copilot v3 Vision 📷 & Giọng nói 🎙️) — Chuẩn hóa mã XX2xxx Tháp 2 (342 lộ / 5.126,27 kW), 8 màn hình Flowchart FM2, 22 van đáy bin RTU2-TW2, trọn bộ 5 tab triển khai GĐ1–GĐ5 (Chốt thiết kế 12 điểm, Nguồn TR.3/TR.4 & MSB-03/04, Kéo cáp 21.225m & Cân pha, PLC PCCB2 & 507 Cold Loop Check, Dry Run / Interlock 8 chuyền / Wet Commissioning & SAT); nâng cấp AI Copilot v3 với RAG 9 nguồn + 31 Sổ tay TVC + chụp ảnh đọc lỗi tủ điện/biến tần/PLC qua Proxy v13 + thu âm giọng nói + cầu nối không cần API key cho AI Phân tích 20 trục.",
+  "htmlVersion": 170,
+  "htmlLabel": "PRO 170 (TW2 Phases 1-5 Commissioning Complete + AI Copilot v3 Vision & Voice + Strict Mobile RBAC)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.70.0/TFG_TW1_TW2_PRO170_COMMISSIONING_AI_V3.html",
+  "htmlNotes": "Đồng bộ trọn gói PRO 165–170 (Tháp 2 XX2xxx, 8 Flowchart FM2, 5/5 Giai đoạn triển khai GĐ1–GĐ5, 507 điểm Cold Loop Check + sửa lỗi khối script PRO 165 & 68 lỗi xuống dòng bản gốc) kết hợp AI Copilot v3 (Vision 📷 qua Apps Script v13, Giọng nói 🎙️, RAG 9 nguồn & 31 Sổ tay TVC) và Strict Mobile RBAC + Thiết bị đăng nhập."
 }

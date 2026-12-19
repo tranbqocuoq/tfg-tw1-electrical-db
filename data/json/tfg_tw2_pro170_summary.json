@@ -1,0 +1,19 @@
+{
+  "version": "PRO 170",
+  "syncedAt": "2026-12-19T05:26:03.114Z",
+  "tw2Totals": {
+    "feeders": 342,
+    "totalKw": 5126.27,
+    "mdb2Tw2Feeders": 137,
+    "mdb2Tw2Kw": 2020.12,
+    "mdb3Tw2Feeders": 205,
+    "mdb3Tw2Kw": 3106.15,
+    "powerCableMeters": 21225,
+    "controlCableMeters": 16475,
+    "coldLoopIoPoints": 507,
+    "rtu2BottomValves": 0,
+    "phase1DiscrepanciesResolved": 0
+  },
+  "rtu2BottomValves": [],
+  "phase1Resolutions": []
+}

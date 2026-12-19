@@ -1,5 +1,5 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI AI PROXY + ENTERPRISE AUTH (v12)
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI VISION AI PROXY + ENTERPRISE AUTH (v13)
  * ========================================================================================================
  * 1. Đồng bộ 2 chiều Downtime (17 cột song ngữ chuẩn TVC, ngày dd/MM/yyyy không GMT) & Spare Stock.
  * 2. Chuẩn Đăng nhập / Đăng xuất Doanh nghiệp (OWASP / Industrial SCADA):
@@ -961,7 +961,7 @@ function doGet(e) {
   // Zero-leak: doGet NEVER exposes user accounts or password hashes!
   return jsonOut({
     ok: true,
-    authVersion: 'v12_token_devices_sha256',
+    authVersion: 'v13_vision_ai_devices_sha256',
     vault: 'hidden_script_properties',
     updatedAt: new Date().toISOString(),
     downtime: downtime,
@@ -971,7 +971,7 @@ function doGet(e) {
   });
 }
 
-function callGeminiInteractions(apiKey, systemInstruction, userPrompt, requestedModel) {
+function callGeminiInteractions(apiKey, systemInstruction, userPrompt, requestedModel, imageBase64, imageMime) {
   const allowedModels = {
     'gemini-4-hydrogen': true,
     'gemini-4-neon': true,
@@ -979,10 +979,17 @@ function callGeminiInteractions(apiKey, systemInstruction, userPrompt, requested
   };
   const model = allowedModels[requestedModel] ? requestedModel : 'gemini-4-hydrogen';
   const endpoint = 'https://generativelanguage.googleapis.com/v1/interactions';
+  const hasImg = !!(imageBase64 && String(imageBase64).length > 32);
+  const inputVal = hasImg
+    ? [
+        { type: 'text', text: userPrompt },
+        { type: 'image', data: String(imageBase64), mime_type: String(imageMime || 'image/jpeg') }
+      ]
+    : userPrompt;
   const payload = {
     model: model,
     system_instruction: systemInstruction,
-    input: userPrompt,
+    input: inputVal,
     store: false
   };
   const resp = UrlFetchApp.fetch(endpoint, {
@@ -1027,11 +1034,13 @@ function handleAiRequest(body) {
   }
 
   const question = String(body.question || '').trim();
-  const contextText = String(body.context || '').slice(0, 20000);
-  const historyText = String(body.history || '').slice(0, 4000);
+  const contextText = String(body.context || '').slice(0, 30000);
+  const historyText = String(body.history || '').slice(0, 5000);
   const requestedModel = String(body.model || 'gemini-4-hydrogen');
-  if (!question) {
-    return jsonOut({ ok: false, error: lang === 'en' ? 'Please enter a question or incident description.' : 'Vui lòng nhập câu hỏi hoặc mô tả sự cố.' });
+  const imageBase64 = String(body.imageBase64 || '').replace(/^data:[^;]+;base64,/i, '').trim();
+  const imageMime = String(body.imageMime || 'image/jpeg').trim();
+  if (!question && !imageBase64) {
+    return jsonOut({ ok: false, error: lang === 'en' ? 'Please enter a question, photo, or incident description.' : 'Vui lòng nhập câu hỏi, ảnh chụp hoặc mô tả sự cố.' });
   }
 
   if (body.action === 'ai_parse_downtime') {
@@ -1052,24 +1061,24 @@ function handleAiRequest(body) {
   // Deep Technical Electrical Engineering Copilot (bilingual VI / EN)
   const sys = lang === 'en'
     ? [
-        'You are the Chief Electrical Engineering AI Copilot for Thai Viet Corporation (TFG Vietnam Feedmill TW1 & TW2).',
+        'You are the Chief Electrical Engineering AI Copilot for Thai Viet Corporation (TFG Vietnam Feedmill TW1 & TW2, PRO 170).',
         'Reply in clear, structured, practical Industrial Engineering English using Markdown bullets and bold labels.',
-        'Ground EVERY answer in the real plant context provided (MDB1–MDB3 feeders, 3D devices, P2_REG registry, Spare Parts inventory, and 59+ real Downtime logs).',
-        'When an equipment or feeder tag is queried, provide a structured breakdown: (1) Identification & Panel Location (MDB, Feeder, Column/Face, Power kW, Drawing Sheet), (2) OUTSIDE & INSIDE Hardware Specs (Tagname, Pilot Lamps XA2, Breaker/MCCB, Contactor, Overload/VFD, Cable), (3) Compatible Spare Parts in Stock, (4) Historical Downtime Patterns & Root Causes, and (5) Practical Safe Troubleshooting / LOTO Steps.',
-        'Always write exact equipment/feeder tags (e.g., BS1034, HM1117, SF221) so the app auto-generates 3D Fly-To buttons.'
+        'Ground EVERY answer in the real plant context provided (6 Transformers 16,060 kVA Antaco SGL, TR-5 overload alert, TW1 MDB1-3 & TW2 MDB2/3-TW2 5,126.27 kW / 342 feeders / XX2xxx tags, 507 Cold Loop Check, 31 TVC Engineering Handbooks including ABB ACS580 faults & IND320 calibration, 76 Spare SKUs, and real Downtime logs).',
+        'If a field photo is attached (panel, VFD fault code, PLC LED, relay, sensor), read all visible codes/LEDs/labels carefully, diagnose root cause, cross-reference plant specs & spares, and give step-by-step LOTO safety checks.',
+        'Always write exact equipment/feeder tags (e.g., BS1034, HM1117, GH2110, PM2117) so the app auto-generates 3D Fly-To buttons.'
       ].join(' ')
     : [
-        'Bạn là Trợ lý Kỹ sư Trưởng Điện (TVC Electrical AI Copilot) của nhà máy thức ăn chăn nuôi Thai Viet Corporation (TFG Vietnam TW1 & TW2).',
-        'Trả lời chi tiết, mạch lạc, thực chiến bằng Tiếng Việt (dùng gạch đầu dòng và chữ **in đậm** rõ ràng) dựa 100% trên dữ liệu thật của nhà máy được cung cấp (537 ngăn lộ MDB1–MDB3, 1.623 thiết bị P2_REG/3D, 76 phụ tùng kho Spare và lịch sử Downtime thực tế).',
-        'Khi người dùng tra cứu 1 thiết bị hoặc ngăn lộ cụ thể, trình bày đủ 5 mục rõ ràng: (1) Định danh & Vị trí tủ (MDB, Ngăn lộ, Cột/Mặt tủ, Công suất kW, Tờ bản vẽ), (2) Chi tiết OUTSIDE & INSIDE (Nhãn tag, Đèn báo XA2, CB/MCCB, Contactor, Rơ-le nhiệt/VFD, Cáp), (3) Phụ tùng thay thế tương thích trong kho, (4) Lịch sử sự cố Downtime liên quan (nếu có), và (5) Gợi ý kiểm tra / xử lý an toàn điện (LOTO, đo dòng 3 pha, cách điện).',
-        'Luôn viết đúng mã thiết bị/feeder (vd: BS1034, HM1117, SF221) để app tự sinh nút bay camera 3D.'
+        'Bạn là Trợ lý Kỹ sư Trưởng Điện (TVC Electrical AI Copilot v3 • PRO 170) của nhà máy thức ăn chăn nuôi Thai Viet Corporation (TFG Vietnam TW1 & TW2).',
+        'Trả lời chi tiết, mạch lạc, thực chiến bằng Tiếng Việt (dùng gạch đầu dòng và chữ **in đậm**) dựa 100% trên dữ liệu thật cung cấp (6 MBA Antaco SGL 16.060 kVA, cảnh báo TR-5, TW1 MDB1–MDB3 & TW2 MDB2/3-TW2 5.126,27 kW / 342 lộ / mã XX2xxx, 507 điểm Cold Loop Check, 31 Sổ tay TVC gồm mã lỗi ABB ACS580 & hiệu chuẩn IND320, 76 SKU kho Spare và lịch sử Downtime thực tế).',
+        'Nếu có ảnh chụp hiện trường (màn hình biến tần, đèn LED PLC iQ-R, rơ-le Mikro/ACB, tủ điện, cảm biến), hãy đọc chính xác mọi mã lỗi/trạng thái đèn nhìn thấy, chẩn đoán nguyên nhân gốc, đối chiếu phụ tùng trong kho và hướng dẫn các bước đo kiểm an toàn LOTO.',
+        'Luôn viết đúng mã thiết bị/feeder (vd: BS1034, PM1117, GH2110, PM2117) để app tự sinh nút bay camera 3D.'
       ].join(' ');
 
   const prompt = (historyText ? ('Previous conversation:\n' + historyText + '\n\n') : '') +
     'Matched Real Plant Data:\n' + contextText +
-    '\n\nCurrent Engineer Question:\n' + question;
-  const res = callGeminiInteractions(apiKey, sys, prompt, requestedModel);
-  return jsonOut({ ok: true, mode: 'ai_ask', answer: res.text, model: res.model });
+    '\n\nCurrent Engineer Question:\n' + (question || (lang === 'en' ? 'Analyze this electrical field photo and provide diagnosis + LOTO checks.' : 'Phân tích ảnh chụp hiện trường điện này, đọc mã lỗi/đèn LED và hướng dẫn xử lý an toàn LOTO.'));
+  const res = callGeminiInteractions(apiKey, sys, prompt, requestedModel, imageBase64, imageMime);
+  return jsonOut({ ok: true, mode: 'ai_ask', answer: res.text, model: res.model, vision: !!imageBase64 });
 }
 
 function doPost(e) {
