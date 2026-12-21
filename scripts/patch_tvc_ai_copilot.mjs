@@ -388,7 +388,7 @@ const copilotBlock = `
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'PRO 170 • RAG 9 nguồn • 31 Sổ tay • Vision 📷 & Giọng nói 🎙️',
+      sub: 'PRO 179 • TW1↔TW2 1:1 • Rev19 ITEM • OT 10.11.10 • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -721,15 +721,30 @@ const copilotBlock = `
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
-      out.push('TW2 PRO 170 Finalized (Phases 1-5): 342 MDB feeders, 5,126.27 kW (MDB2-TW2 137f/2,020.12 kW ← TR.3 2500kVA MSB-03 72.1%; MDB3-TW2 205f/3,106.15 kW ← TR.4 3500kVA MSB-04 74.7%), XX2xxx naming, 21,225m power + 16,475m control cables, PCCB2 R32CPU + RTU1/2/3-TW2, OT VLAN 192.168.10.0/24, 507 Cold Loop Check points, 22 RTU2-TW2 bottom valves (SV-GP2101..2122), 8 FM2 Interlock lines.');
+      out.push('TW2 PRO 179 Finalized (1:1 TW1 ↔ TW2): 2,291 total devices, 1,223 I/O, 1,925 wires, 5 ACBs (MDB1-3 + MDB2/3-TW2), 10 Pellet lines (FM1+FM2 L1-L5), 342 TW2 feeders (5,126.27 kW), 178 slide valves + 43 new 3D field units (T2-BD2945, T2-LP2101..2116, T2-PD2101..2504, T2-LIFT2A/2B, T2-OS2157/OC2256/OB2156, 2x bulk trucks), 0 legacy 1xxx codes.');
+      out.push('OT Network Plan (PRO 178 — 10.11.10.0/24, 110 nodes, 0 conflicts): PCCB1 10.11.10.11, PLC-SILO 10.11.10.12, PCCB2 10.11.10.21, 7 Managed Switches 10.11.10.241-.247 (replaces legacy 192.168.10.x).');
       if (window.TFG_MASTER_MAP && window.TFG_MASTER_MAP.totals) {
         const mm = window.TFG_MASTER_MAP;
         out.push('Master Power Map (Antaco SGL): 6x MBA total 16,060 kVA + 7,410 kVAr capacitors + 110 kVA GEN ATS 250A | Total load 14,831.4 kW | Hotspot: TR-5 / MSB-05 (2,000 kVA, 109.6% @ PF 0.85 / 98.1% @ PF 0.95) | Boiler Apolytech 20T/h CN7.');
       }
     } catch(e) {}
 
-    // 1B) PRO 165-170 TW2 Valves & Phase 1 Resolutions
+    // 1B) PRO 165-179 TW2 Valves, Phase 1 Resolutions, Rev19 ITEM Codes & OT Network 10.11.10.0/24
     try {
+      if (Array.isArray(window.PRO176_REV19_ITEMS) && window.PRO176_REV19_ITEMS.length && /item|rev19|flowchart|\d+\.\d+/i.test(qLower)) {
+        const iRanked = window.PRO176_REV19_ITEMS.map(x => ({ x, s: scoreText(JSON.stringify(x)) })).filter(x => x.s > 0).sort((a,b) => b.s - a.s).slice(0, 8);
+        if (iRanked.length) {
+          out.push('=== MATCHED FLOWCHART REV19 ITEM CODES (PRO 176) ===');
+          iRanked.forEach(({x}) => out.push(JSON.stringify(x)));
+        }
+      }
+      if (Array.isArray(window.PRO178_IP_PLAN) && window.PRO178_IP_PLAN.length && /ip|10\.11\.10|network|mang|mạng|switch|vlan|pccb|rtu|oppc|plc/i.test(qLower)) {
+        const nRanked = window.PRO178_IP_PLAN.map(x => ({ x, s: scoreText(JSON.stringify(x)) })).filter(x => x.s > 0).sort((a,b) => b.s - a.s).slice(0, 10);
+        if (nRanked.length) {
+          out.push('=== MATCHED OT NETWORK IP PLAN 10.11.10.0/24 (PRO 178) ===');
+          nRanked.forEach(({x}) => out.push(JSON.stringify(x)));
+        }
+      }
       if (Array.isArray(window.PRO165_RTU2_VALVES) && window.PRO165_RTU2_VALVES.length) {
         const vRanked = window.PRO165_RTU2_VALVES.map(v => ({ v, s: scoreText(JSON.stringify(v)) })).filter(x => x.s > 0).sort((a,b) => b.s - a.s).slice(0, 8);
         if (vRanked.length) {

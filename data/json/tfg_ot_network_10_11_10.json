@@ -1,0 +1,882 @@
+[
+  [
+    "10.11.10.1",
+    "Database_SERVER",
+    "Server / SCADA",
+    "CHUNG",
+    "SW_Main-24P (.243)",
+    "Gốc R2 (05/08/2026) • SmartFeedmill DB"
+  ],
+  [
+    "10.11.10.2",
+    "VB_Service",
+    "Server / SCADA",
+    "CHUNG",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Application Service"
+  ],
+  [
+    "10.11.10.3",
+    "DEV_SERVER",
+    "Server / SCADA",
+    "CHUNG",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Engineering / Dev Server"
+  ],
+  [
+    "10.11.10.4",
+    "PLC_Service",
+    "Server / SCADA",
+    "CHUNG",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • OPC / PLC Comm Service"
+  ],
+  [
+    "10.11.10.6",
+    "Database_Truck",
+    "Server / Truck",
+    "CHUNG",
+    "SW-Truck-16P (.241)",
+    "Gốc R2 • CSDL Cân xe"
+  ],
+  [
+    "10.11.10.7",
+    "DEV_Truck",
+    "Server / Truck",
+    "CHUNG",
+    "SW-Truck-16P (.241)",
+    "Gốc R2 • Trạm kỹ thuật Cân xe"
+  ],
+  [
+    "10.11.10.11",
+    "PLC 1 - Main (PCCB1)",
+    "PLC Trung tâm",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • R32CPU + RJ71EN71 • +10m TW1"
+  ],
+  [
+    "10.11.10.12",
+    "PLC-SILO (SILO_PCCB1)",
+    "PLC Silo",
+    "CHUNG",
+    "SW-Silo-16P (.242)",
+    "Gốc R2 • R16CPU + RJ71GP21-SX • CN11"
+  ],
+  [
+    "10.11.10.21",
+    "PLC 2 - Main (PCCB2)",
+    "PLC Trung tâm",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • R32CPU + RJ71EN71 • +10m TW2"
+  ],
+  [
+    "10.11.10.31",
+    "PLC-Extruder-1",
+    "PLC Extruder",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Line Extruder Corn (EX123)"
+  ],
+  [
+    "10.11.10.32",
+    "PLC-Extruder-2",
+    "PLC Extruder",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Line Extruder FFS (EX223)"
+  ],
+  [
+    "10.11.10.41",
+    "MODBUS PL1 (TW1)",
+    "Modbus Gateway",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Line 1 TW1"
+  ],
+  [
+    "10.11.10.42",
+    "MODBUS PL2 (TW1)",
+    "Modbus Gateway",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Line 2 TW1"
+  ],
+  [
+    "10.11.10.43",
+    "MODBUS PL3 (TW1)",
+    "Modbus Gateway",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Line 3 TW1"
+  ],
+  [
+    "10.11.10.44",
+    "MODBUS PL4 (TW1)",
+    "Modbus Gateway",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Line 4 TW1"
+  ],
+  [
+    "10.11.10.45",
+    "MODBUS PL5 (TW1)",
+    "Modbus Gateway",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Line 5 TW1"
+  ],
+  [
+    "10.11.10.51",
+    "Intake Silo-1",
+    "Trạm hiện trường",
+    "CHUNG",
+    "SW-Silo-16P (.242)",
+    "Gốc R2 • Nhập liệu Silo 1"
+  ],
+  [
+    "10.11.10.52",
+    "Intake Silo-2",
+    "Trạm hiện trường",
+    "CHUNG",
+    "SW-Silo-16P (.242)",
+    "Gốc R2 • Nhập liệu Silo 2"
+  ],
+  [
+    "10.11.10.53",
+    "Intake-1 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Phễu nhập TW1"
+  ],
+  [
+    "10.11.10.54",
+    "Intake-2 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Phễu nhập TW1"
+  ],
+  [
+    "10.11.10.55",
+    "Intake-3 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Phễu nhập TW1"
+  ],
+  [
+    "10.11.10.56",
+    "Intake-4 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Phễu nhập TW1"
+  ],
+  [
+    "10.11.10.61",
+    "HandAdd-1 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Cấp tay 1 TW1"
+  ],
+  [
+    "10.11.10.62",
+    "HandAdd-2 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Cấp tay 2 TW1"
+  ],
+  [
+    "10.11.10.63",
+    "HandAdd-3 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Cấp tay 3 TW1"
+  ],
+  [
+    "10.11.10.71",
+    "Bagging-1 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW-Loadout-16P (.245)",
+    "Gốc R2 • Đóng bao 1 TW1"
+  ],
+  [
+    "10.11.10.72",
+    "Bagging-2 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW-Loadout-16P (.245)",
+    "Gốc R2 • Đóng bao 2 TW1"
+  ],
+  [
+    "10.11.10.75",
+    "LoadOut-1 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW-Loadout-16P (.245)",
+    "Gốc R2 • Xuất xá 1 TW1"
+  ],
+  [
+    "10.11.10.76",
+    "LoadOut-2 (TW1)",
+    "Trạm hiện trường",
+    "TW1",
+    "SW-Loadout-16P (.245)",
+    "Gốc R2 • Xuất xá 2 TW1"
+  ],
+  [
+    "10.11.10.81",
+    "PLC-PL-1 (TW1)",
+    "PLC Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Mill L1 (PM1117)"
+  ],
+  [
+    "10.11.10.82",
+    "PLC-PL-2 (TW1)",
+    "PLC Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Mill L2 (PM1217)"
+  ],
+  [
+    "10.11.10.83",
+    "PLC-PL-3 (TW1)",
+    "PLC Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Mill L3 (PM1317)"
+  ],
+  [
+    "10.11.10.84",
+    "PLC-PL-4 (TW1)",
+    "PLC Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Mill L4 (PM1417)"
+  ],
+  [
+    "10.11.10.85",
+    "PLC-PL-5 (TW1)",
+    "PLC Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Pellet Mill L5 (PM1517)"
+  ],
+  [
+    "10.11.10.91",
+    "Smart-Pellet-1 (TW1)",
+    "Smart Pellet",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Auto-Control Pellet L1"
+  ],
+  [
+    "10.11.10.92",
+    "Smart-Pellet-2 (TW1)",
+    "Smart Pellet",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Auto-Control Pellet L2"
+  ],
+  [
+    "10.11.10.93",
+    "Smart-Pellet-3 (TW1)",
+    "Smart Pellet",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Auto-Control Pellet L3"
+  ],
+  [
+    "10.11.10.94",
+    "Smart-Pellet-4 (TW1)",
+    "Smart Pellet",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Auto-Control Pellet L4"
+  ],
+  [
+    "10.11.10.95",
+    "Smart-Pellet-5 (TW1)",
+    "Smart Pellet",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Auto-Control Pellet L5"
+  ],
+  [
+    "10.11.10.101",
+    "PC SILO",
+    "Operator PC",
+    "CHUNG",
+    "SW-Silo-16P (.242)",
+    "Gốc R2 • Trạm vận hành Silo"
+  ],
+  [
+    "10.11.10.102",
+    "PC Intake&Grinding",
+    "Operator PC",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Trạm vận hành Nhập/Nghiền TW1"
+  ],
+  [
+    "10.11.10.103",
+    "PC Batching",
+    "Operator PC",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Trạm vận hành Phối trộn TW1"
+  ],
+  [
+    "10.11.10.104",
+    "PC Pellet-1",
+    "Operator PC",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Trạm vận hành Ép viên 1 TW1"
+  ],
+  [
+    "10.11.10.105",
+    "PC Pellet-2",
+    "Operator PC",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Trạm vận hành Ép viên 2 TW1"
+  ],
+  [
+    "10.11.10.106",
+    "PC Bagging&LoadOut",
+    "Operator PC",
+    "TW1",
+    "SW-Loadout-16P (.245)",
+    "Gốc R2 • Trạm vận hành Đóng bao/Xuất xá TW1"
+  ],
+  [
+    "10.11.10.110",
+    "Premix Main",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm trung tâm Premix"
+  ],
+  [
+    "10.11.10.111",
+    "PremixPre-1",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 1"
+  ],
+  [
+    "10.11.10.112",
+    "PremixPre-2",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 2"
+  ],
+  [
+    "10.11.10.113",
+    "PremixPre-3",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 3"
+  ],
+  [
+    "10.11.10.114",
+    "PremixPre-4",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 4"
+  ],
+  [
+    "10.11.10.115",
+    "PremixPre-5",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 5"
+  ],
+  [
+    "10.11.10.116",
+    "PremixPre-6",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 6"
+  ],
+  [
+    "10.11.10.117",
+    "PremixPre-7",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 7"
+  ],
+  [
+    "10.11.10.118",
+    "PremixPre-8",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 8"
+  ],
+  [
+    "10.11.10.119",
+    "PremixPre-9",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 9"
+  ],
+  [
+    "10.11.10.120",
+    "PremixPre-10",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 10"
+  ],
+  [
+    "10.11.10.121",
+    "PremixPre-11",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 11"
+  ],
+  [
+    "10.11.10.122",
+    "PremixPre-12",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 12"
+  ],
+  [
+    "10.11.10.123",
+    "PremixPre-13",
+    "Premix",
+    "TW1",
+    "SW-Premix-16P (.244)",
+    "Gốc R2 • Trạm cân vi lượng Premix 13"
+  ],
+  [
+    "10.11.10.130",
+    "Truck Control",
+    "Truck / Scale",
+    "CHUNG",
+    "SW-Truck-16P (.241)",
+    "Gốc R2 • Điều khiển cân xe"
+  ],
+  [
+    "10.11.10.131",
+    "Extruder-1 PC/HMI",
+    "Extruder HMI",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Trạm Extruder 1"
+  ],
+  [
+    "10.11.10.132",
+    "Extruder-2 PC/HMI",
+    "Extruder HMI",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • Trạm Extruder 2"
+  ],
+  [
+    "10.11.10.141",
+    "HMI PL1 (TW1)",
+    "HMI Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • HMI tại máy Ép viên L1 TW1"
+  ],
+  [
+    "10.11.10.142",
+    "HMI PL2 (TW1)",
+    "HMI Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • HMI tại máy Ép viên L2 TW1"
+  ],
+  [
+    "10.11.10.143",
+    "HMI PL3 (TW1)",
+    "HMI Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • HMI tại máy Ép viên L3 TW1"
+  ],
+  [
+    "10.11.10.144",
+    "HMI PL4 (TW1)",
+    "HMI Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • HMI tại máy Ép viên L4 TW1"
+  ],
+  [
+    "10.11.10.145",
+    "HMI PL5 (TW1)",
+    "HMI Ép viên",
+    "TW1",
+    "SW_Main-24P (.243)",
+    "Gốc R2 • HMI tại máy Ép viên L5 TW1"
+  ],
+  [
+    "10.11.10.151",
+    "MODBUS PL1 (TW2)",
+    "Modbus Gateway",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Line 1 TW2"
+  ],
+  [
+    "10.11.10.152",
+    "MODBUS PL2 (TW2)",
+    "Modbus Gateway",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Line 2 TW2"
+  ],
+  [
+    "10.11.10.153",
+    "MODBUS PL3 (TW2)",
+    "Modbus Gateway",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Line 3 TW2"
+  ],
+  [
+    "10.11.10.154",
+    "MODBUS PL4 (TW2)",
+    "Modbus Gateway",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Line 4 TW2"
+  ],
+  [
+    "10.11.10.155",
+    "MODBUS PL5 (TW2)",
+    "Modbus Gateway",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Line 5 TW2"
+  ],
+  [
+    "10.11.10.161",
+    "PLC-PL-1 (TW2)",
+    "PLC Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Mill L1 (PM2117)"
+  ],
+  [
+    "10.11.10.162",
+    "PLC-PL-2 (TW2)",
+    "PLC Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Mill L2 (PM2217)"
+  ],
+  [
+    "10.11.10.163",
+    "PLC-PL-3 (TW2)",
+    "PLC Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Mill L3 (PM2317)"
+  ],
+  [
+    "10.11.10.164",
+    "PLC-PL-4 (TW2)",
+    "PLC Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Mill L4 (PM2417)"
+  ],
+  [
+    "10.11.10.165",
+    "PLC-PL-5 (TW2)",
+    "PLC Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Pellet Mill L5 (PM2517)"
+  ],
+  [
+    "10.11.10.171",
+    "Smart-Pellet-1 (TW2)",
+    "Smart Pellet",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Auto-Control Pellet L1 TW2"
+  ],
+  [
+    "10.11.10.172",
+    "Smart-Pellet-2 (TW2)",
+    "Smart Pellet",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Auto-Control Pellet L2 TW2"
+  ],
+  [
+    "10.11.10.173",
+    "Smart-Pellet-3 (TW2)",
+    "Smart Pellet",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Auto-Control Pellet L3 TW2"
+  ],
+  [
+    "10.11.10.174",
+    "Smart-Pellet-4 (TW2)",
+    "Smart Pellet",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Auto-Control Pellet L4 TW2"
+  ],
+  [
+    "10.11.10.175",
+    "Smart-Pellet-5 (TW2)",
+    "Smart Pellet",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Auto-Control Pellet L5 TW2"
+  ],
+  [
+    "10.11.10.181",
+    "HMI PL1 (TW2)",
+    "HMI Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • HMI tại máy Ép viên L1 TW2"
+  ],
+  [
+    "10.11.10.182",
+    "HMI PL2 (TW2)",
+    "HMI Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • HMI tại máy Ép viên L2 TW2"
+  ],
+  [
+    "10.11.10.183",
+    "HMI PL3 (TW2)",
+    "HMI Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • HMI tại máy Ép viên L3 TW2"
+  ],
+  [
+    "10.11.10.184",
+    "HMI PL4 (TW2)",
+    "HMI Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • HMI tại máy Ép viên L4 TW2"
+  ],
+  [
+    "10.11.10.185",
+    "HMI PL5 (TW2)",
+    "HMI Ép viên",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • HMI tại máy Ép viên L5 TW2"
+  ],
+  [
+    "10.11.10.202",
+    "PC Intake&Grinding TW2",
+    "Operator PC",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Trạm vận hành Nhập/Nghiền TW2"
+  ],
+  [
+    "10.11.10.203",
+    "PC Batching TW2",
+    "Operator PC",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Trạm vận hành Phối trộn TW2"
+  ],
+  [
+    "10.11.10.204",
+    "PC Pellet-1 TW2",
+    "Operator PC",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Trạm vận hành Ép viên 1 TW2"
+  ],
+  [
+    "10.11.10.205",
+    "PC Pellet-2 TW2",
+    "Operator PC",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Trạm vận hành Ép viên 2 TW2"
+  ],
+  [
+    "10.11.10.206",
+    "PC Bagging&LoadOut TW2",
+    "Operator PC",
+    "TW2",
+    "SW-TW2-Loadout (.247)",
+    "Quy hoạch TW2 • Trạm vận hành Đóng bao/Xuất xá TW2"
+  ],
+  [
+    "10.11.10.211",
+    "Intake-1 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Phễu nhập TW2"
+  ],
+  [
+    "10.11.10.212",
+    "Intake-2 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Phễu nhập TW2"
+  ],
+  [
+    "10.11.10.215",
+    "HandAdd-1 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Cấp tay Micro TW2"
+  ],
+  [
+    "10.11.10.216",
+    "HandAdd-2 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Quy hoạch TW2 • Cấp tay Micro TW2"
+  ],
+  [
+    "10.11.10.221",
+    "Bagging-1 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Loadout (.247)",
+    "Quy hoạch TW2 • Đóng bao 1 TW2"
+  ],
+  [
+    "10.11.10.222",
+    "Bagging-2 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Loadout (.247)",
+    "Quy hoạch TW2 • Đóng bao 2 TW2"
+  ],
+  [
+    "10.11.10.225",
+    "LoadOut-1 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Loadout (.247)",
+    "Quy hoạch TW2 • Xuất xá 1 TW2"
+  ],
+  [
+    "10.11.10.226",
+    "LoadOut-2 (TW2)",
+    "Trạm hiện trường",
+    "TW2",
+    "SW-TW2-Loadout (.247)",
+    "Quy hoạch TW2 • Xuất xá 2 TW2"
+  ],
+  [
+    "10.11.10.231",
+    "GW-BMS-MSB (MSB-01..04)",
+    "BMS Gateway",
+    "CHUNG",
+    "SW_Main-24P (.243)",
+    "Modbus-TCP ↔ RS485 18×Meter + PFR120/ATS"
+  ],
+  [
+    "10.11.10.232",
+    "GW-BMS-Silo (MSB-05/06)",
+    "BMS Gateway",
+    "CHUNG",
+    "SW-Silo-16P (.242)",
+    "Modbus-TCP ↔ RS485 TR-5/6 + Kiosk TMS"
+  ],
+  [
+    "10.11.10.233",
+    "GW-PM2230-TW2",
+    "Power Gateway",
+    "TW2",
+    "SW-TW2-Main (.246)",
+    "Modbus-TCP ↔ RS485 12×PM2230 MDB2/3-TW2"
+  ],
+  [
+    "10.11.10.241",
+    "SW-Truck-16P",
+    "Managed Switch",
+    "CHUNG",
+    "Uplink → .243",
+    "Gốc R2 • Switch 16P Nhà cân xe"
+  ],
+  [
+    "10.11.10.242",
+    "SW-Silo-16P",
+    "Managed Switch",
+    "CHUNG",
+    "Uplink → .243",
+    "Gốc R2 • Switch 16P Khu Smart Silo"
+  ],
+  [
+    "10.11.10.243",
+    "SW_Main-24P (Core)",
+    "Core Switch 24P",
+    "CHUNG",
+    "CORE OT VLAN",
+    "Gốc R2 • Core Switch Phòng PLC +10m TW1"
+  ],
+  [
+    "10.11.10.244",
+    "SW-Premix-16P",
+    "Managed Switch",
+    "TW1",
+    "Uplink → .243",
+    "Gốc R2 • Switch 16P Khu Premix TW1"
+  ],
+  [
+    "10.11.10.245",
+    "SW-Loadout-16P (TW1)",
+    "Managed Switch",
+    "TW1",
+    "Uplink → .243",
+    "Gốc R2 • Switch 16P Đóng bao/Xuất xá TW1"
+  ],
+  [
+    "10.11.10.246",
+    "SW-TW2-Main-24P",
+    "Managed Switch",
+    "TW2",
+    "Fiber OM3 → .243",
+    "Quy hoạch TW2 • Switch 24P Phòng PLC +10m TW2"
+  ],
+  [
+    "10.11.10.247",
+    "SW-TW2-Loadout-16P",
+    "Managed Switch",
+    "TW2",
+    "Fiber OM3 → .246",
+    "Quy hoạch TW2 • Switch 16P Đóng bao/Xuất xá TW2"
+  ]
+]

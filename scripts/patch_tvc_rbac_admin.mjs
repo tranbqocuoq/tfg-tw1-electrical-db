@@ -512,7 +512,7 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
   };
 
   const FN_TO_PERM = {
-    toggleMDB: 'perm_ops', toggleEstop: 'perm_ops', proToggleSim: 'perm_ops', proToggleLine: 'perm_ops', p84SafetyExecute: 'perm_ops',
+    toggleMDB: 'perm_ops', toggleEstop: 'perm_ops', proToggleSim: 'perm_ops', proToggleLine: 'perm_ops', p173ToggleLineTW2: 'perm_ops', p84SafetyExecute: 'perm_ops',
     p146SetValveMode: 'perm_ops', p148ToggleRun: 'perm_ops', p148ToggleAuto: 'perm_ops', p148SetMode: 'perm_ops',
     p148SetSlider: 'perm_ops', p148ToggleValve: 'perm_ops', p148ToggleFault: 'perm_ops', p148TriggerBlowdown: 'perm_ops',
     p148ResetNormal: 'perm_ops', p149AckOne: 'perm_ops', p149AckAll: 'perm_ops', p149ClearAlarms: 'perm_ops',
@@ -1201,6 +1201,7 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
           '<span class="tvc-rbac-badge ' + preset.badge + '">' + esc(t(preset.vi, preset.en)) + '</span>' +
         '</div>' +
         '<div class="tvc-rbac-row" style="margin-top:2px;">' +
+          '<button type="button" class="tvc-rbac-btn sm ok" id="tvc-p153-sync-all" style="flex:1;">🔄 ' + t('Đồng bộ toàn bộ', 'Sync All') + '</button>' +
           '<button type="button" class="tvc-rbac-btn sm pri" id="tvc-p153-open-acc" style="flex:1;">🔑 ' + t('Đổi mật khẩu', 'Password') + '</button>' +
           '<button type="button" class="tvc-rbac-btn sm del" id="tvc-p153-logout" style="flex:1;">🚪 ' + t('Đăng xuất', 'Sign Out') + '</button>' +
         '</div>' +
@@ -1229,6 +1230,8 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
         renderDeviceCardsHtml(devList, adm) +
       '</div>';
 
+    const syncAllBtn = hostEl.querySelector('#tvc-p153-sync-all');
+    if (syncAllBtn) syncAllBtn.onclick = function () { syncAllFeatures(false); };
     const accBtn = hostEl.querySelector('#tvc-p153-open-acc');
     if (accBtn) accBtn.onclick = function () { if (typeof closeFn === 'function') closeFn(); openModal('account'); };
     const loBtn = hostEl.querySelector('#tvc-p153-logout');
@@ -1799,14 +1802,41 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
     }
   }, 60000);
 
+  async function syncAllFeatures(silent) {
+    if (isGuest()) return false;
+    if (!silent) toast('🔄 ' + t('Đang đồng bộ Phiên đăng nhập, Thiết bị, Downtime & Kho phụ tùng...', 'Syncing session, devices, Downtime & Spares...'));
+    const ok = await validateSessionRemote(true);
+    if (!ok) return false;
+    try { if (typeof window.p130PullNow === 'function') await window.p130PullNow(true); } catch (e) {}
+    try {
+      const hasPending = JSON.parse(localStorage.getItem(LS_SHEETS) || '{}').pending;
+      if (hasPending && canPush('downtime') && typeof window.p130PushNow === 'function') {
+        await window.p130PushNow('all', 'Auto sync queue');
+      }
+    } catch (e) {}
+    await loadSessions(true);
+    if (isAdmin()) await loadAdminData(true);
+    applyUi();
+    if (!silent) toast('✅ ' + t('Đã đồng bộ toàn bộ dữ liệu dự án mới nhất!', 'All project features synced cleanly!'));
+    return true;
+  }
+
+  window.tvcSyncAll = syncAllFeatures;
+
   window.tvcRbac = {
     can: can, canPage: canPage, isAdmin: isAdmin, checkFn: checkFn, canPush: canPush,
     getUser: getCurrentUser, getToken: function () { const s = readSession(); return (s && s.token) ? String(s.token) : ''; },
     openModal: openModal, closeModal: closeModal, applyUi: applyUi,
     logout: logout, validateSession: validateSessionRemote,
-    loadSessions: loadSessions, filterP153Items: filterP153Items,
+    loadSessions: loadSessions, syncAll: syncAllFeatures, filterP153Items: filterP153Items,
     renderSettingsAccountSection: renderSettingsAccountSection
   };
+
+  window.addEventListener('online', function () {
+    if (!isGuest()) {
+      setTimeout(function () { syncAllFeatures(true); }, 1200);
+    }
+  });
 
   // Automatically attach verified session token to ALL Apps Script POST calls (Server-side RBAC v14)
   if (typeof window.fetch === 'function' && !window.fetch.__tvcTokenAuto) {

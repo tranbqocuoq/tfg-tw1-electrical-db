@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 27,
-  "apkVersionName": "1.71.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.71.0/ThaiVietEquipment-v1.71.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.71.0 (Khóa RBAC cả ở phía Server v14 + Tự động đính kèm Session Token & Kết nối Gemini AI Proxy tự động) — Mọi thao tác ghi Downtime, xóa Downtime, sửa Kho Spare Parts và gọi AI đều được kiểm tra Token + quyền chi tiết ngay trên Apps Script Server; tự động đính kèm Token cho 100% API request từ app; giữ nguyên trọn bộ PRO 170 (TW2 GĐ 1–5) và AI Copilot v3 (Vision, Voice, RAG 9 nguồn).",
-  "htmlVersion": 171,
-  "htmlLabel": "PRO 171 (Server-Side RBAC v14 + Auto Token & Auto Gemini Proxy + PRO 170)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.71.0/TFG_TW1_TW2_PRO171_SERVER_RBAC_AI.html",
-  "htmlNotes": "Bổ sung khóa phân quyền RBAC ở phía Server (Apps Script v14) bắt buộc Session Token hợp lệ khi ghi Downtime, Xóa Downtime, sửa Spare và gọi AI; tự động đính kèm Token trong mọi POST request của app."
+  "apkVersionCode": 28,
+  "apkVersionName": "1.79.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.79.0/ThaiVietEquipment-v1.79.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.79.0 (Đồng bộ PRO 179 — TW1↔TW2 1:1 Hoàn chỉnh • +43 Thiết bị 3D • 165 mã ITEM Rev19 • Mạng OT 10.11.10.0/24 • Nút Đồng bộ toàn bộ 1 chạm) — Nâng cấp toàn bộ 2.291 thiết bị / 1.223 I/O / 1.925 dây / 5 ACB (MDB1–3 + MDB2/3-TW2) / 10 chuyền ép viên FM1+FM2; thêm 43 cụm thiết bị 3D Tháp 2; chuẩn hóa IP OT 10.11.10.0/24 (110 node); bổ sung nút Đồng bộ toàn bộ 1 chạm + tự đồng bộ lại khi có mạng; sửa 68 lỗi xuống dòng & khối PRO 165 bản gốc; bảo toàn Server RBAC v14 & AI Copilot v3.",
+  "htmlVersion": 179,
+  "htmlLabel": "PRO 179 (3D Equipment Complete TW1↔TW2 1:1 • Rev19 ITEM • OT 10.11.10.0/24 • Unified Sync)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.79.0/TFG_TW1_TW2_PRO179_UNIFIED_SYNC.html",
+  "htmlNotes": "Đồng bộ trọn gói PRO 173–179 từ NotebookLM/Gemini: TW1↔TW2 1:1 (2.291 thiết bị, 5 ACB, 10 chuyền ép viên, +43 thiết bị 3D Tháp 2, 178 van đáy bin thẳng hàng), 165 mã ITEM Rev19, mạng OT 10.11.10.0/24 (110 node), nút Đồng bộ toàn bộ 1 chạm & tự đồng bộ lại khi có mạng, Server RBAC v14 & AI Copilot v3."
 }

@@ -1,0 +1,1652 @@
+[
+  [
+    "1. INTAKE",
+    "ITEM 1.2",
+    "ID1101",
+    "ID2101",
+    "Bag Filter / Aspiration Fan 45m²",
+    1,
+    11,
+    "EL ±0.000m"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.5",
+    "IS1103",
+    "IS2103",
+    "Screw Conveyor Type 400×5000mm",
+    1,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.6",
+    "IB1104",
+    "IB2104",
+    "Bucket Elevator Type 700/450 H=14,000mm",
+    1,
+    11,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.7",
+    "IS1105",
+    "IS2105",
+    "Screw Conveyor Type 400×5000mm",
+    1,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.8",
+    "IB1106, IB1201, IB1301",
+    "IB2106, IB2201, IB2301",
+    "Bucket Elevator Type 700/450 H=49,000mm",
+    3,
+    37,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.9",
+    "ID1107, ID1202, ID1302",
+    "ID2107, ID2202, ID2302",
+    "Dust Collector 650 CMH / Aspiration Fan 3m²",
+    3,
+    1.1,
+    ""
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.10",
+    "IS1111",
+    "IS2111",
+    "Screw Conveyor Type 400×4000mm",
+    1,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.11",
+    "IS1204",
+    "IS2204",
+    "Chain Conveyor Type 400×8000mm",
+    1,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.12",
+    "IC1304",
+    "IC2304",
+    "Chain Conveyor Type 400×16,000mm",
+    1,
+    11,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.13",
+    "ID1109, ID1205, ID1305",
+    "ID2109, ID2205, ID2305",
+    "Dust Collector / Aspiration Fan 3m² (ngang)",
+    3,
+    1.1,
+    ""
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.15",
+    "ID1113, ID1208, ID1308",
+    "ID2113, ID2208, ID2308",
+    "Drum Sieve XDS150",
+    3,
+    2.2,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.16",
+    "ID1114, ID1209, ID1309",
+    "ID2114, ID2209, ID2309",
+    "Dust Collector / Aspiration Fan 3m²",
+    3,
+    1.1,
+    ""
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.20",
+    "IS1213, ID1313",
+    "IS2213, ID2313",
+    "Screw Conveyor Type 400×5,000mm",
+    2,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.21",
+    "IC1119",
+    "IC2119",
+    "Chain Conveyor Type 400×16,000mm",
+    1,
+    11,
+    "E-Stop"
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.22",
+    "IT1214, IT1314, IT1315",
+    "IT2214, IT2314, IT2315",
+    "Turn Head Distributor 6P/400",
+    3,
+    0.1,
+    ""
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.23",
+    "IT1115, IT1215",
+    "IT2115, IT2215",
+    "Turn Head Distributor 8P/400",
+    2,
+    0.1,
+    ""
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.24",
+    "IT1120",
+    "IT2120",
+    "Turn Head Distributor 10P/400",
+    1,
+    0.1,
+    ""
+  ],
+  [
+    "1. INTAKE",
+    "ITEM 1.25",
+    "ID1121, GD1116, GD1217, GD1316, GD1417 (+1)",
+    "ID2121, GD2116, GD2217, GD2316, GD2417 (+1)",
+    "Dust Collector / Aspiration Fan 3m²",
+    6,
+    1.1,
+    "6 sets"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.2",
+    "GD01–GD22",
+    "GD01–GD22 (TW2)",
+    "Dust Collector / Aspiration Fan 3m² (22 Bin Nghiền)",
+    22,
+    1.1,
+    ""
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.8",
+    "GF1109, GF1209, GF1309, GF1409",
+    "GF2109, GF2209, GF2309, GF2409",
+    "Rotary Feeder with Destoner (VSD) XRF1200",
+    4,
+    2.2,
+    "VSD • E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.8A",
+    "GF1109-2, GF1209-2, GF1309-2, GF1409-2",
+    "GF2109-2, GF2209-2, GF2309-2, GF2409-2",
+    "Destoner",
+    4,
+    0.25,
+    ""
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.8B",
+    "AJ.GF1109-1..AJ.GF1409-1",
+    "AJ.GF2109-1..AJ.GF2409-1",
+    "Rotary Adjusted (F/R)",
+    4,
+    0.18,
+    "Đảo chiều F/R"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.9",
+    "GH1110, GH1210, GH1310, GH1410",
+    "GH2110, GH2210, GH2310, GH2410",
+    "Hammer Mill XHM1200 (F/R)",
+    4,
+    315,
+    "Y-D F/R • E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.10",
+    "GD1111, GD1211, GD1311, GD1411",
+    "GD2111, GD2211, GD2311, GD2411",
+    "Bag Filter / Aspiration Fan 80m²",
+    4,
+    37,
+    ""
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.16",
+    "GS1113, GS1213, GS1313, GS1413",
+    "GS2113, GS2213, GS2313, GS2413",
+    "Screw Conveyor Type 300×5,000mm",
+    4,
+    4,
+    "E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.19",
+    "GPV1510",
+    "GPV2510",
+    "Pulverizer XPV1200 (Nghiền mịn Line 5)",
+    1,
+    160,
+    "E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.19A",
+    "GF1511",
+    "GF2511",
+    "Pulverizer / Separator (VSD)",
+    1,
+    15,
+    "VSD • E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.19B",
+    "GF1509",
+    "GF2509",
+    "Feeder Pulverizer (VSD) XPV1200",
+    1,
+    1.5,
+    "VSD • E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.21",
+    "GD1512",
+    "GD2512",
+    "Rotary Air Lock Type 300×300mm",
+    1,
+    0.75,
+    "E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.22",
+    "GD1513",
+    "GD2513",
+    "Suction Fan (VSD)",
+    1,
+    45,
+    "VSD • E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.24",
+    "GB1114, GB1214, GB1314, GB1414",
+    "GB2114, GB2214, GB2314, GB2414",
+    "Bucket Elevator Type 500/300×44,000mm",
+    4,
+    11,
+    "E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.25",
+    "GS1215",
+    "GS2215",
+    "Screw Conveyor Type 300×6,000mm",
+    1,
+    3,
+    "E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.26",
+    "GC1415",
+    "GC2415",
+    "Chain Conveyor Type 200×8,000mm",
+    1,
+    3,
+    "E-Stop"
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.30",
+    "GT1515",
+    "GT2515",
+    "Turn Head Distributor Type 4P/250",
+    1,
+    0.1,
+    ""
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.31",
+    "GT1115, GT1216",
+    "GT2115, GT2216",
+    "Turn Head Distributor Type 6P/250",
+    2,
+    0.1,
+    ""
+  ],
+  [
+    "2. GRINDING",
+    "ITEM 2.32",
+    "GT1315, GT1416",
+    "GT2315, GT2416",
+    "Turn Head Distributor Type 8P/250",
+    2,
+    0.1,
+    ""
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.5",
+    "BD1053, BD1054",
+    "BD2053, BD2054",
+    "Dust Collector / Aspiration Fan 10m²",
+    2,
+    3,
+    ""
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.9",
+    "BS1023–BS1046",
+    "BS2023–BS2046",
+    "Screw Feeder Type 400×3000–5000mm (24 Bin)",
+    24,
+    5.5,
+    "3× Inverter 15kW"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.10",
+    "BS1047–BS1052",
+    "BS2047–BS2052",
+    "Screw Feeder Type 300×3000–5000mm (6 Bin)",
+    6,
+    4,
+    "1× Inverter 7.5kW"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.11",
+    "BD1053 (Feeder)",
+    "BD2053 (Feeder)",
+    "Twin Screw Feeder Type 300 (2×2.2kW)",
+    1,
+    4.4,
+    "2×2.2kW"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.12",
+    "BD1054 (Feeder)",
+    "BD2054 (Feeder)",
+    "Screw Feeder Type 250×3000–5000mm",
+    1,
+    4,
+    "1× Inverter 7.5kW"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.34",
+    "BDHA11, BDHA12",
+    "BDHA11, BDHA12",
+    "Dust Collector / Aspiration Fan 5m²",
+    2,
+    1.5,
+    ""
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.35",
+    "BM1106",
+    "BM2106",
+    "Double Shaft Batch Mixer XDSM14000L (8T)",
+    2,
+    75,
+    "2×75kW = 150kW"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.40",
+    "BC1107",
+    "BC2107",
+    "Chain Conveyor Type 500×10,000mm",
+    1,
+    7.5,
+    "E-Stop"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.41",
+    "BD1108",
+    "BD2108",
+    "Dust Collector / Aspiration Fan 3m²",
+    1,
+    1.1,
+    ""
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.42",
+    "BB1110",
+    "BB2110",
+    "Bucket Elevator Type 850/530 H=49,000mm",
+    1,
+    37,
+    "E-Stop"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.44",
+    "BFC1111",
+    "BFC2111",
+    "Feed Cleaner XFC90-150",
+    1,
+    18.5,
+    "E-Stop"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.45",
+    "BD1112",
+    "BD2112",
+    "Dust Collector / Aspiration Fan 3m²",
+    1,
+    1.1,
+    ""
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.48",
+    "BT1114",
+    "BT2114",
+    "Turn Head Distributor Type 6P/400",
+    1,
+    0.1,
+    ""
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.49",
+    "BS1115–BS1118",
+    "BS2115–BS2118",
+    "Screw Conveyor Type 450×5,000mm",
+    4,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.50",
+    "BC1119",
+    "BC2119",
+    "Chain Conveyor Type 500×10,000mm",
+    1,
+    7.5,
+    "E-Stop"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.51",
+    "(Không có trên Flow)",
+    "(Không có trên Flow)",
+    "Screw Conveyor Type 450×5,000mm",
+    2,
+    5.5,
+    "Ghi chú: ไม่มีใน Flow"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.1.52",
+    "BT1120–BT1124",
+    "BT2120–BT2124",
+    "Turn Head Distributor Type 4P/400",
+    5,
+    0.1,
+    ""
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.2.4",
+    "BS1601–BS1616",
+    "BS2601–BS2616",
+    "Screw Feeder (VSD) Type 300×2000 SUS304 (Micro)",
+    16,
+    1.5,
+    "2× Inverter 3.0kW"
+  ],
+  [
+    "3. BATCHING",
+    "ITEM 3.2.7",
+    "BC1617",
+    "BC2617",
+    "Drag Chain Conveyor Type 200×5,000mm",
+    1,
+    2.2,
+    "SUS304 • E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.2",
+    "PD1101–PD1504 (20 sets)",
+    "PD2101–PD2504 (20 sets)",
+    "Dust Collector / Aspiration Fan 3m²",
+    20,
+    1.1,
+    "4/Line × 5 Line"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.10",
+    "PS1113–PS1513",
+    "PS2113–PS2513",
+    "Screw Feeder (VSD) Type 300×2000 SUS304",
+    5,
+    2.2,
+    "5× Inverter"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.11",
+    "PC1114–PC1514",
+    "PC2114–PC2514",
+    "Single Shaft Feed Conditioner 600×3000mm",
+    5,
+    22,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.12",
+    "PH1115–PH1415, PP1515",
+    "PH2115–PH2415, PP2515",
+    "Hygienizer 970×4500mm (VSD)",
+    5,
+    11,
+    "5× Inverter"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.12.2",
+    "PP1116–PP1516",
+    "PP2116–PP2516",
+    "Hygienizer / Prefeed (VSD, 2 motor/set)",
+    5,
+    4.4,
+    "5× Inverter 5.5kW"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.13.1",
+    "PM1117, PM1217",
+    "PM2117, PM2217",
+    "Pellet Mill XPM900-300 (VSD)",
+    2,
+    350,
+    "2× Inverter 400kW"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.13.2",
+    "PM1317, PM1417, PM1517",
+    "PM2317, PM2417, PM2517",
+    "Pellet Mill XPM900-300 (Y-D)",
+    3,
+    350,
+    "Y-D"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.13",
+    "PM1117.1–PM1517.1",
+    "PM2117.1–PM2517.1",
+    "Pellet Mill / Drive Rotor (F/R)",
+    5,
+    0.37,
+    "Đảo chiều F/R"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.13",
+    "PM1117.2–PM1517.2",
+    "PM2117.2–PM2517.2",
+    "Pump Auto Grease",
+    5,
+    1.1,
+    ""
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.15",
+    "AT.PL11–AT.PL15 FAT SPRAY",
+    "AT.PL21–AT.PL25 FAT SPRAY",
+    "Fat Spray (VSD)",
+    5,
+    0.75,
+    "VSD"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.17",
+    "PFS1122–PFS1522",
+    "PFS2122–PFS2522",
+    "Pellet Cooler Agitator Type XC 28×28",
+    5,
+    1.1,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.17A",
+    "PR1122–PR1522",
+    "PR2122–PR2522",
+    "Rotary Feed (Cooler)",
+    5,
+    0.75,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.17",
+    "PO1123–PO1523",
+    "PO2123–PO2523",
+    "Cooler Drive",
+    5,
+    1.1,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.20",
+    "PD1127–PD1527",
+    "PD2127–PD2527",
+    "Rotary Airlock Type 350×350mm",
+    5,
+    0.75,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.22",
+    "PD1124–PD1524",
+    "PD2124–PD2524",
+    "Fan Cooler (VSD)",
+    5,
+    75,
+    "5× Inverter 75kW"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.23",
+    "PR1129, PC1230",
+    "PR2129, PC2230",
+    "Feeder Crumbler (VSD)",
+    2,
+    1.1,
+    "Line 1–2"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.23A",
+    "PC1130, PR1229",
+    "PC2130, PR2229",
+    "Pellet Crumbler XCS40-180",
+    2,
+    30,
+    "Line 1–2"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.25",
+    "PC1131, PC1231",
+    "PC2131, PC2231",
+    "Chain Conveyor Type 200×5,000mm",
+    2,
+    2.2,
+    "Line 1–2"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.26",
+    "PB1132, PB1232, PB1328, PB1428, PB1528",
+    "PB2132, PB2232, PB2328, PB2428, PB2528",
+    "Bucket Elevator Type 500/300 H=49,000mm",
+    5,
+    11,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.27",
+    "PC1133, PC1233, PC1329, PC1429, PC1529",
+    "PC2133, PC2233, PC2329, PC2429, PC2529",
+    "Screw Conveyor Type 250×5,000mm",
+    5,
+    4,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.28",
+    "PV1134, PV1234, PV1330, PV1430, PV1530",
+    "PV2134, PV2234, PV2330, PV2430, PV2530",
+    "Pellet Sieve XVS20-3L",
+    5,
+    4.8,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.1.33",
+    "PT1135, PT1235, PT1331, PT1431, PT1531",
+    "PT2135, PT2235, PT2331, PT2431, PT2531",
+    "Turn Head Distributor Type 8P/200",
+    5,
+    0.12,
+    ""
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.2.1",
+    "PS1119–PS1519",
+    "PS2119–PS2519",
+    "Screw Conveyor Type 200×6000mm (Fine Return)",
+    5,
+    2.2,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.2.2",
+    "PB1120–PB1520",
+    "PB2120–PB2520",
+    "Bucket Elevator Type 400/200 H=18,000mm",
+    5,
+    3,
+    "E-Stop"
+  ],
+  [
+    "4. PELLETING",
+    "ITEM 4.2.6",
+    "PS1121–PS1521",
+    "PS2121–PS2521",
+    "Screw Feeder (VSD) Type 200×2000 SUS304",
+    5,
+    2.2,
+    "5× Inverter"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.2.1",
+    "OC1161, OC1162, OC1164, OC1165",
+    "OC2161, OC2162, OC2164, OC2165",
+    "Chain Conveyor Type 400×12,000mm (Bulk Loadout)",
+    4,
+    7.5,
+    "E-Stop"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.3.1",
+    "OC1151, OC1251",
+    "OC2151, OC2251",
+    "Chain Conveyor Type 200×23,000mm",
+    2,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.3.3",
+    "OC1154",
+    "OC2154",
+    "Chain Conveyor Type 200×15,000mm",
+    1,
+    4,
+    "E-Stop"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.3.4",
+    "OC1252",
+    "OC2252",
+    "Chain Conveyor Type 200×15,000mm",
+    1,
+    4,
+    "E-Stop"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.3.9",
+    "OS1157, OC1256",
+    "OS2157, OC2256",
+    "Screw Conveyor Type 250×3,000mm",
+    2,
+    2.2,
+    "E-Stop"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.3.11",
+    "(Semi Auto Packing)",
+    "(Semi Auto Packing)",
+    "Semi Auto Packing Machine (1000 bag/h)",
+    2,
+    0,
+    "Tủ riêng nhà cung cấp"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.3.12",
+    "OB1156, OB1255",
+    "OB2156, OB2255",
+    "Belt Conveyor",
+    2,
+    0.75,
+    ""
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.3.13",
+    "(Belt Conveyor Antaco)",
+    "(Belt Conveyor Antaco)",
+    "Belt Conveyor (Antaco)",
+    2,
+    0,
+    "Phạm vi Antaco"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.4.1",
+    "OC1152",
+    "OC2152",
+    "Chain Conveyor Type 200×28,000mm (Rework)",
+    1,
+    5.5,
+    "E-Stop"
+  ],
+  [
+    "5. PACKING",
+    "ITEM 5.4.2",
+    "OB1153",
+    "OB2153",
+    "Bucket Elevator Type 500/300 H=36,000mm (Rework)",
+    1,
+    11,
+    "E-Stop"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.1–6.4",
+    "EC101, EC201, EC102, EC202",
+    "— (Không có ở TW2)",
+    "Chain Conveyor Type 200×10m / 8m",
+    4,
+    4,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.7",
+    "EF103, EF203",
+    "— (Không có ở TW2)",
+    "Rotary Feeder with Destoner (VSD) XRF800",
+    2,
+    2.2,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.7A",
+    "ES104, ES204",
+    "— (Không có ở TW2)",
+    "Destoner XRF800",
+    2,
+    0.25,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.7B",
+    "AJ.EG103, AJ.EG203",
+    "— (Không có ở TW2)",
+    "Rotary Adjusted (F/R)",
+    2,
+    0.18,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.8",
+    "EH105, EH205",
+    "— (Không có ở TW2)",
+    "Hammer Mill XHM800 (Extruder)",
+    2,
+    160,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.9",
+    "ED106, ED206",
+    "— (Không có ở TW2)",
+    "Bag Filter / Aspiration Fan 68m²",
+    2,
+    22,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.12",
+    "ES106, ES206",
+    "— (Không có ở TW2)",
+    "Screw Conveyor Type 250×5,000mm",
+    2,
+    3,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.13",
+    "EB107, EB207",
+    "— (Không có ở TW2)",
+    "Bucket Elevator Type 500/300 H=12,000mm",
+    2,
+    3,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.14A",
+    "EC109, EC209",
+    "— (Không có ở TW2)",
+    "Chain Conveyor Type 200×12,000mm",
+    2,
+    4,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.15",
+    "ES110, ES210",
+    "— (Không có ở TW2)",
+    "Screw Conveyor Type 250×5,000mm",
+    2,
+    2.2,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.20",
+    "EF121, EF221",
+    "— (Không có ở TW2)",
+    "Screw Feeder (VSD) Type 300×2000 SUS304",
+    2,
+    2.2,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.21",
+    "EDSF122, EDSF222",
+    "— (Không có ở TW2)",
+    "Double Shaft Feed Conditioner 600/450×3000mm",
+    2,
+    22,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.22",
+    "EX123",
+    "— (Không có ở TW2)",
+    "Extruder XS215 (Corn • 8 TPH)",
+    1,
+    160,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.23",
+    "EX223",
+    "— (Không có ở TW2)",
+    "Extruder FFS (Soya • 10 TPH)",
+    1,
+    200,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.23A",
+    "CIT EX223",
+    "— (Không có ở TW2)",
+    "Cutter (VSD)",
+    1,
+    5.5,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.24",
+    "ER124, ER224",
+    "— (Không có ở TW2)",
+    "Cooler Rotary Type XCF 24×24",
+    2,
+    0.75,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.24A",
+    "EFS125, EFS225",
+    "— (Không có ở TW2)",
+    "Cooler Agitator (Cánh gạt)",
+    2,
+    1.1,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.26",
+    "ED132, ED232",
+    "— (Không có ở TW2)",
+    "Rotary Air Lock Type 350×350mm",
+    2,
+    0.75,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.27",
+    "ED129, ED229",
+    "— (Không có ở TW2)",
+    "Cooling Fan (VSD)",
+    2,
+    30,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.28A",
+    "ES128, ES228",
+    "— (Không có ở TW2)",
+    "Screw Conveyor Type 250×5,000mm",
+    2,
+    3,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.29",
+    "EB133, EB233",
+    "— (Không có ở TW2)",
+    "Bucket Elevator Type 500/300 H=12,000mm",
+    2,
+    3,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "6. EXTRUDER (TW1)",
+    "ITEM 6.30",
+    "EC111, EC112, EC211, EC212",
+    "— (Không có ở TW2)",
+    "Chain Conveyor Type 200×20,000mm",
+    4,
+    4,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "7. LIQUID",
+    "ITEM 7.2",
+    "LP1101, LP1102",
+    "LP2101, LP2102",
+    "Fat Pump",
+    2,
+    2.2,
+    ""
+  ],
+  [
+    "7. LIQUID",
+    "ITEM 7.4",
+    "LP1103, LP1104",
+    "LP2103, LP2104",
+    "Dosing Pump",
+    2,
+    2.2,
+    ""
+  ],
+  [
+    "7. LIQUID",
+    "ITEM 7.6",
+    "LP1105",
+    "LP2105",
+    "Water Pump",
+    1,
+    2.2,
+    ""
+  ],
+  [
+    "7. LIQUID",
+    "ITEM 7.10",
+    "LP1115, LP1116",
+    "LP2115, LP2116",
+    "Dosing Pump",
+    2,
+    2.2,
+    ""
+  ],
+  [
+    "8. LIMESTONE",
+    "ITEM 10.3.2",
+    "BD1911, BD1921, BD1931, BD1941",
+    "BD2911, BD2921, BD2931, BD2941",
+    "Dust Collector / Aspiration Fan 10m²",
+    4,
+    3,
+    ""
+  ],
+  [
+    "8. LIMESTONE",
+    "ITEM 10.3.4",
+    "BD1913, BD1923, BD1933, BD1943",
+    "BD2913, BD2923, BD2933, BD2943",
+    "Rotary Air Lock Type 300×300mm",
+    4,
+    0.75,
+    ""
+  ],
+  [
+    "8. LIMESTONE",
+    "ITEM 10.3.5",
+    "BD1945",
+    "BD2945",
+    "Air Blower",
+    1,
+    22,
+    ""
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.1B",
+    "PS1101",
+    "— (Không có ở TW2)",
+    "Screw Conveyor Type 250×4,000mm",
+    1,
+    2.2,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.1C",
+    "PB1102",
+    "— (Không có ở TW2)",
+    "Bucket Elevator Type 500/300 H=12,000mm",
+    1,
+    3,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.2",
+    "PD1103",
+    "— (Không có ở TW2)",
+    "Dust Collector / Aspiration Fan 3m²",
+    1,
+    1.1,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.6",
+    "PS1104",
+    "— (Không có ở TW2)",
+    "Screw Feeder (VSD) Type 300×3,000mm",
+    1,
+    2.2,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.11",
+    "PDHA13",
+    "— (Không có ở TW2)",
+    "Dust Collector / Aspiration Fan 5m² (ngang)",
+    1,
+    1.5,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.12",
+    "PM1107",
+    "— (Không có ở TW2)",
+    "Pre-Mix Mixer XMSP2000L",
+    1,
+    11,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.14A",
+    "PD1108",
+    "— (Không có ở TW2)",
+    "Rotary Air Lock",
+    1,
+    0.75,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "9. PREMIX (TW1)",
+    "ITEM 11.19",
+    "(Cubic Mixer)",
+    "— (Không có ở TW2)",
+    "Cubic Mixer",
+    1,
+    3,
+    "Chỉ có ở TW1"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.2",
+    "SD101, SD101.1, SD102",
+    "Dùng chung (MDB1 / Silo)",
+    "Bag Filter / Aspiration Fan 45m²",
+    3,
+    11,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.5",
+    "SC105",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor (VSD) Type 500×16,000mm",
+    1,
+    15,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.6",
+    "SB106",
+    "Dùng chung (MDB1 / Silo)",
+    "Bucket Elevator Type 850/530 H=17,000mm",
+    1,
+    18.5,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.9",
+    "SD109",
+    "Dùng chung (MDB1 / Silo)",
+    "Drum Sieve XDS150",
+    1,
+    2.2,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.10",
+    "SD110 / SD112 / SD113",
+    "Dùng chung (MDB1 / Silo)",
+    "Zig-Zag + Cyclone (11kW) & 2× Rotary Air Lock (0.75kW)",
+    1,
+    12.5,
+    "11 + 0.75 + 0.75 kW"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.11",
+    "SB114",
+    "Dùng chung (MDB1 / Silo)",
+    "Bucket Elevator Type 850/530 H=37,000mm",
+    1,
+    37,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.13",
+    "SC117–SC121, SC124–SC127",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 500×14,000mm",
+    9,
+    15,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.14",
+    "SC123",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 500×20,000mm",
+    1,
+    18.5,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.15",
+    "SD116, SD122",
+    "Dùng chung (MDB1 / Silo)",
+    "Dust Collector / Aspiration Fan 3m² (ngang)",
+    2,
+    1.1,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.x",
+    "SD.S1–SD.S10",
+    "Dùng chung (MDB1 / Silo)",
+    "Silo Blower (10× Silo 1,500T)",
+    10,
+    8.6,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.22",
+    "SC131, SC132, SC134",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×26,000mm",
+    3,
+    18.5,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.22A",
+    "SC130, SC133",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×34,000mm",
+    2,
+    22,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.23",
+    "SC135",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×17,000mm",
+    1,
+    15,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.24",
+    "SB136",
+    "Dùng chung (MDB1 / Silo)",
+    "Bucket Elevator Type 700/450 H=12,000mm",
+    1,
+    11,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 9.26",
+    "SC137–SC139 (SC147→TW2)",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×28,000mm",
+    3,
+    18.5,
+    "Cầu sang TW1 & TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.2",
+    "SD201, SD202 (+1)",
+    "Dùng chung (MDB1 / Silo)",
+    "Bag Filter / Aspiration Fan 45m² (SBM)",
+    3,
+    11,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.5",
+    "SC205",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor (VSD) Type 500×16,000mm",
+    1,
+    15,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.6",
+    "SB206",
+    "Dùng chung (MDB1 / Silo)",
+    "Bucket Elevator Type 850/830 H=28,000mm",
+    1,
+    30,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.10",
+    "SD209",
+    "Dùng chung (MDB1 / Silo)",
+    "Drum Sieve XDS150",
+    1,
+    2.2,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.11",
+    "SD210 / SD212 / SD213",
+    "Dùng chung (MDB1 / Silo)",
+    "Zig-Zag + Cyclone (11kW) & 2× Rotary Air Lock (0.75kW)",
+    1,
+    12.5,
+    "11 + 0.75 + 0.75 kW"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.12",
+    "SC216",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 500×8,000mm",
+    1,
+    7.5,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.14",
+    "SD217",
+    "Dùng chung (MDB1 / Silo)",
+    "Dust Collector / Aspiration Fan 3m²",
+    1,
+    1.1,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.18",
+    "SF220, SF220.1",
+    "Dùng chung (MDB1 / Silo)",
+    "Rotary Feeder (VSD)",
+    2,
+    2.2,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.19",
+    "SF221, SF221.1 (ghi SF220)",
+    "Dùng chung (MDB1 / Silo)",
+    "Crusher XTC1000",
+    2,
+    55,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.20",
+    "SD222, SD222.1",
+    "Dùng chung (MDB1 / Silo)",
+    "Dust Collector / Aspiration Fan 10m²",
+    2,
+    3,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.22",
+    "SC224",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 300×10,000mm",
+    1,
+    5.5,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.23",
+    "SB214",
+    "Dùng chung (MDB1 / Silo)",
+    "Bucket Elevator Type 850/530 H=30,000mm",
+    1,
+    30,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.25",
+    "SC225, SC231",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 500×20,000mm",
+    2,
+    18.5,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.26",
+    "SC226–SC230, SC232–SC236",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 500×9,000mm",
+    10,
+    9.2,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.30",
+    "SC237–SC248",
+    "Dùng chung (MDB1 / Silo)",
+    "Double Screw Feeder (VSD) Type 300×4000mm (2×4kW)",
+    12,
+    8,
+    "24×4kW = 96kW"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.32",
+    "SC250, SC251",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×22,000mm",
+    2,
+    15,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.33",
+    "SC252",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×17,000mm",
+    1,
+    11,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.34",
+    "SB253",
+    "Dùng chung (MDB1 / Silo)",
+    "Bucket Elevator Type 700/450 H=12,000mm",
+    1,
+    11,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.1.36",
+    "SC254–SC256 (SC265→TW2)",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×26,000mm",
+    3,
+    18.5,
+    "Cầu sang TW1 & TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.2.1",
+    "SC150, SC151, SC152",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×26,000mm",
+    3,
+    18.5,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.2.2",
+    "SC153–SC157",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×22,000mm",
+    5,
+    15,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.2.8",
+    "SC158–SC162",
+    "Dùng chung (MDB1 / Silo)",
+    "Chain Conveyor Type 400×22,000mm",
+    5,
+    15,
+    "MDB1 • Chung TW1+TW2"
+  ],
+  [
+    "10. SILO & SBM (CHUNG)",
+    "ITEM 10.2.9",
+    "SB168",
+    "Dùng chung (MDB1 / Silo)",
+    "Bucket Elevator Type 700/450 H=15,000mm",
+    1,
+    11,
+    "MDB1 • Chung TW1+TW2"
+  ]
+]
