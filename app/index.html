@@ -49018,6 +49018,7 @@ const PRO66_TW2_THDS   = [["T2-IT1118", "IT1118", "T2-INT-THD-005", 8, 400, "INT
           body: JSON.stringify({
             action,
             key: cfg.key || '',
+            token: (window.tvcRbac && window.tvcRbac.getToken ? window.tvcRbac.getToken() : ''),
             model,
             lang: aiLang,
             question: q,
@@ -49080,6 +49081,7 @@ const PRO66_TW2_THDS   = [["T2-IT1118", "IT1118", "T2-INT-THD-005", 8, 400, "INT
         body: JSON.stringify({
           action: 'ai_ask',
           key: sheetsCfg.key || '',
+          token: (window.tvcRbac && window.tvcRbac.getToken ? window.tvcRbac.getToken() : ''),
           model: 'gemini-4-hydrogen',
           lang: aiLang,
           question: query,
@@ -50616,11 +50618,36 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
 
   window.tvcRbac = {
     can: can, canPage: canPage, isAdmin: isAdmin, checkFn: checkFn, canPush: canPush,
-    getUser: getCurrentUser, openModal: openModal, closeModal: closeModal, applyUi: applyUi,
+    getUser: getCurrentUser, getToken: function () { const s = readSession(); return (s && s.token) ? String(s.token) : ''; },
+    openModal: openModal, closeModal: closeModal, applyUi: applyUi,
     logout: logout, validateSession: validateSessionRemote,
     loadSessions: loadSessions, filterP153Items: filterP153Items,
     renderSettingsAccountSection: renderSettingsAccountSection
   };
+
+  // Automatically attach verified session token to ALL Apps Script POST calls (Server-side RBAC v14)
+  if (typeof window.fetch === 'function' && !window.fetch.__tvcTokenAuto) {
+    const _origFetch = window.fetch.bind(window);
+    const _wrappedFetch = function (input, init) {
+      try {
+        const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+        const method = String((init && init.method) || 'GET').toUpperCase();
+        if (method === 'POST' && /script\.google\.com\/macros\/s\//i.test(url) && init && typeof init.body === 'string') {
+          const parsed = JSON.parse(init.body);
+          if (parsed && typeof parsed === 'object' && !parsed.token && parsed.action !== 'auth_login') {
+            const s = readSession();
+            if (s && s.token) {
+              parsed.token = s.token;
+              init = Object.assign({}, init, { body: JSON.stringify(parsed) });
+            }
+          }
+        }
+      } catch (e) {}
+      return _origFetch(input, init);
+    };
+    _wrappedFetch.__tvcTokenAuto = true;
+    window.fetch = _wrappedFetch;
+  }
 
   function boot() {
     installExtraGuards();

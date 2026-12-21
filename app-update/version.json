@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 26,
-  "apkVersionName": "1.70.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.70.0/ThaiVietEquipment-v1.70.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.70.0 (Đồng bộ PRO 170 Trọn bộ 5/5 Giai đoạn Tháp 2 + Nâng cấp AI Copilot v3 Vision 📷 & Giọng nói 🎙️) — Chuẩn hóa mã XX2xxx Tháp 2 (342 lộ / 5.126,27 kW), 8 màn hình Flowchart FM2, 22 van đáy bin RTU2-TW2, trọn bộ 5 tab triển khai GĐ1–GĐ5 (Chốt thiết kế 12 điểm, Nguồn TR.3/TR.4 & MSB-03/04, Kéo cáp 21.225m & Cân pha, PLC PCCB2 & 507 Cold Loop Check, Dry Run / Interlock 8 chuyền / Wet Commissioning & SAT); nâng cấp AI Copilot v3 với RAG 9 nguồn + 31 Sổ tay TVC + chụp ảnh đọc lỗi tủ điện/biến tần/PLC qua Proxy v13 + thu âm giọng nói + cầu nối không cần API key cho AI Phân tích 20 trục.",
-  "htmlVersion": 170,
-  "htmlLabel": "PRO 170 (TW2 Phases 1-5 Commissioning Complete + AI Copilot v3 Vision & Voice + Strict Mobile RBAC)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.70.0/TFG_TW1_TW2_PRO170_COMMISSIONING_AI_V3.html",
-  "htmlNotes": "Đồng bộ trọn gói PRO 165–170 (Tháp 2 XX2xxx, 8 Flowchart FM2, 5/5 Giai đoạn triển khai GĐ1–GĐ5, 507 điểm Cold Loop Check + sửa lỗi khối script PRO 165 & 68 lỗi xuống dòng bản gốc) kết hợp AI Copilot v3 (Vision 📷 qua Apps Script v13, Giọng nói 🎙️, RAG 9 nguồn & 31 Sổ tay TVC) và Strict Mobile RBAC + Thiết bị đăng nhập."
+  "apkVersionCode": 27,
+  "apkVersionName": "1.71.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.71.0/ThaiVietEquipment-v1.71.0.apk",
+  "apkNotes": "Thai Viet Equipment v1.71.0 (Khóa RBAC cả ở phía Server v14 + Tự động đính kèm Session Token & Kết nối Gemini AI Proxy tự động) — Mọi thao tác ghi Downtime, xóa Downtime, sửa Kho Spare Parts và gọi AI đều được kiểm tra Token + quyền chi tiết ngay trên Apps Script Server; tự động đính kèm Token cho 100% API request từ app; giữ nguyên trọn bộ PRO 170 (TW2 GĐ 1–5) và AI Copilot v3 (Vision, Voice, RAG 9 nguồn).",
+  "htmlVersion": 171,
+  "htmlLabel": "PRO 171 (Server-Side RBAC v14 + Auto Token & Auto Gemini Proxy + PRO 170)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.71.0/TFG_TW1_TW2_PRO171_SERVER_RBAC_AI.html",
+  "htmlNotes": "Bổ sung khóa phân quyền RBAC ở phía Server (Apps Script v14) bắt buộc Session Token hợp lệ khi ghi Downtime, Xóa Downtime, sửa Spare và gọi AI; tự động đính kèm Token trong mọi POST request của app."
 }

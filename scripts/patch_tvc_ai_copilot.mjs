@@ -1050,6 +1050,7 @@ const copilotBlock = `
           body: JSON.stringify({
             action,
             key: cfg.key || '',
+            token: (window.tvcRbac && window.tvcRbac.getToken ? window.tvcRbac.getToken() : ''),
             model,
             lang: aiLang,
             question: q,
@@ -1112,6 +1113,7 @@ const copilotBlock = `
         body: JSON.stringify({
           action: 'ai_ask',
           key: sheetsCfg.key || '',
+          token: (window.tvcRbac && window.tvcRbac.getToken ? window.tvcRbac.getToken() : ''),
           model: 'gemini-4-hydrogen',
           lang: aiLang,
           question: query,

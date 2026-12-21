@@ -1,5 +1,5 @@
 /**
- * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI VISION AI PROXY + ENTERPRISE AUTH (v13)
+ * THAI VIET CORPORATION — TFG VIETNAM ELECTRICAL 2-WAY AUTO-SYNC + GEMINI VISION AI PROXY + SERVER-SIDE RBAC (v14)
  * ========================================================================================================
  * 1. Đồng bộ 2 chiều Downtime (17 cột song ngữ chuẩn TVC, ngày dd/MM/yyyy không GMT) & Spare Stock.
  * 2. Chuẩn Đăng nhập / Đăng xuất Doanh nghiệp (OWASP / Industrial SCADA):
@@ -961,7 +961,7 @@ function doGet(e) {
   // Zero-leak: doGet NEVER exposes user accounts or password hashes!
   return jsonOut({
     ok: true,
-    authVersion: 'v13_vision_ai_devices_sha256',
+    authVersion: 'v14_server_rbac_vision_ai_sha256',
     vault: 'hidden_script_properties',
     updatedAt: new Date().toISOString(),
     downtime: downtime,
@@ -1081,6 +1081,12 @@ function handleAiRequest(body) {
   return jsonOut({ ok: true, mode: 'ai_ask', answer: res.text, model: res.model, vision: !!imageBase64 });
 }
 
+function userHasPerm(user, permKey) {
+  if (!user || user.active === false) return false;
+  if (user.role === 'admin' || (user.perms && user.perms.perm_admin)) return true;
+  return !!(user.perms && user.perms[permKey]);
+}
+
 function doPost(e) {
   try {
     const rawBody = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -1088,6 +1094,17 @@ function doPost(e) {
     if (rawBody.action === 'ai_ask' || rawBody.action === 'ai_parse_downtime') {
       if (!isAuthorized(preKey)) {
         return jsonOut({ ok: false, error: 'Sai SECRET_KEY' });
+      }
+      const vault = loadUsersVault();
+      const verifiedAi = verifySessionToken(String(rawBody.token || ''), vault, false);
+      if (!verifiedAi) {
+        return jsonOut({ ok: false, expired: true, error: 'Cần đăng nhập hợp lệ để sử dụng Trợ lý AI (Server-side RBAC).' });
+      }
+      const aiAllowed = userHasPerm(verifiedAi.user, 'perm_ai') ||
+        (rawBody.action === 'ai_parse_downtime' && userHasPerm(verifiedAi.user, 'perm_dt_add'));
+      if (!aiAllowed) {
+        appendAuthAudit('AI_DENIED', verifiedAi.user.username, verifiedAi.user.username, 'Không có quyền perm_ai cho ' + rawBody.action);
+        return jsonOut({ ok: false, forbidden: true, error: 'Tài khoản "' + verifiedAi.user.fullName + '" chưa được Admin cấp quyền dùng AI.' });
       }
       return handleAiRequest(rawBody);
     }
@@ -1340,11 +1357,35 @@ function doPost(e) {
       return jsonOut({ ok: true, revokedCount: revokedCount });
     }
 
+    // =========================================================================
+    // SERVER-SIDE RBAC ENFORCEMENT FOR DATA WRITES (v14)
+    // =========================================================================
     const incomingDt = [].concat(
       Array.isArray(body.downtime) ? body.downtime : [],
       Array.isArray(body.downtime_logs) ? body.downtime_logs : []
     );
-    if (incomingDt.length > 0 || Array.isArray(body.deletedIds)) {
+    const hasDeletedIds = Array.isArray(body.deletedIds) && body.deletedIds.length > 0;
+    const hasSpareObj = body.spare && typeof body.spare === 'object' && !Array.isArray(body.spare) && Object.keys(body.spare).length > 0;
+    const hasSpareArr = Array.isArray(body.spare_parts) && body.spare_parts.length > 0;
+    const isWriteAction = incomingDt.length > 0 || hasDeletedIds || hasSpareObj || hasSpareArr;
+
+    let callerUser = null;
+    if (isWriteAction) {
+      const vaultW = loadUsersVault();
+      const verifiedW = verifySessionToken(String(body.token || ''), vaultW, false);
+      if (!verifiedW) {
+        return jsonOut({ ok: false, expired: true, error: 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại để đồng bộ.' });
+      }
+      callerUser = verifiedW.user;
+    }
+
+    const canWriteDt = callerUser && (userHasPerm(callerUser, 'perm_dt_add') || userHasPerm(callerUser, 'perm_dt_edit') || userHasPerm(callerUser, 'perm_sheets'));
+    const canDelDt = callerUser && userHasPerm(callerUser, 'perm_dt_del');
+    const canWriteSpare = callerUser && userHasPerm(callerUser, 'perm_spare');
+    let skippedSpare = false;
+    let skippedDtDel = false;
+
+    if ((incomingDt.length > 0 && canWriteDt) || (hasDeletedIds && canDelDt)) {
       const sh = ensureDowntimeSheet();
       const map = {};
       if (sh.getLastRow() >= DT_DATA_START_ROW) {
@@ -1354,13 +1395,21 @@ function doPost(e) {
             if (rid) map[rid] = r;
           });
       }
-      (body.deletedIds || []).forEach(id => { delete map[String(id)]; });
-      incomingDt.forEach(x => {
-        if (!x) return;
-        const row = objToDowntimeRow(x);
-        map[row[17]] = row;
-        pushedDt++;
-      });
+      if (hasDeletedIds) {
+        if (canDelDt) {
+          body.deletedIds.forEach(id => { delete map[String(id)]; });
+        } else {
+          skippedDtDel = true;
+        }
+      }
+      if (incomingDt.length > 0 && canWriteDt) {
+        incomingDt.forEach(x => {
+          if (!x) return;
+          const row = objToDowntimeRow(x);
+          map[row[17]] = row;
+          pushedDt++;
+        });
+      }
       const outRows = Object.values(map);
       if (sh.getLastRow() >= DT_DATA_START_ROW) {
         sh.getRange(DT_DATA_START_ROW, 1, sh.getLastRow() - DT_DATA_START_ROW + 1, DT_HEADERS.length).clearContent();
@@ -1369,54 +1418,71 @@ function doPost(e) {
         sh.getRange(DT_DATA_START_ROW, 1, outRows.length, DT_HEADERS.length).setValues(outRows);
       }
       applyDowntimeDropdownsAndStyles(sh);
+    } else if (hasDeletedIds && !canDelDt) {
+      skippedDtDel = true;
     }
 
-    if (body.spare && typeof body.spare === 'object' && !Array.isArray(body.spare)) {
-      const sh = getOrCreateSheet('Spare_Stock', SP_HEADERS);
-      const map = {};
-      if (sh.getLastRow() > 1) {
-        sh.getRange(2, 1, sh.getLastRow() - 1, SP_HEADERS.length).getValues().forEach(r => {
-          if (r[0]) map[String(r[0])] = r;
+    if (hasSpareObj) {
+      if (canWriteSpare) {
+        const sh = getOrCreateSheet('Spare_Stock', SP_HEADERS);
+        const map = {};
+        if (sh.getLastRow() > 1) {
+          sh.getRange(2, 1, sh.getLastRow() - 1, SP_HEADERS.length).getValues().forEach(r => {
+            if (r[0]) map[String(r[0])] = r;
+          });
+        }
+        Object.keys(body.spare).forEach(sku => {
+          const item = body.spare[sku] || {};
+          map[String(sku)] = [String(sku), Number(item.stock) || 0, String(item.status || 'Cần Đặt Hàng'), now];
+          pushedSp++;
         });
+        const outRows = Object.values(map);
+        if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, SP_HEADERS.length).clearContent();
+        if (outRows.length > 0) sh.getRange(2, 1, outRows.length, SP_HEADERS.length).setValues(outRows);
+        styleGenericSheet(sh, SP_HEADERS.length, 3);
+      } else {
+        skippedSpare = true;
       }
-      Object.keys(body.spare).forEach(sku => {
-        const item = body.spare[sku] || {};
-        map[String(sku)] = [String(sku), Number(item.stock) || 0, String(item.status || 'Cần Đặt Hàng'), now];
-        pushedSp++;
-      });
-      const outRows = Object.values(map);
-      if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, SP_HEADERS.length).clearContent();
-      if (outRows.length > 0) sh.getRange(2, 1, outRows.length, SP_HEADERS.length).setValues(outRows);
-      styleGenericSheet(sh, SP_HEADERS.length, 3);
     }
 
-    if (Array.isArray(body.spare_parts) && body.spare_parts.length > 0) {
-      const sh = getOrCreateSheet('spare_parts', CLI_SPARE_HEADERS);
-      const data = sh.getDataRange().getValues();
-      const idxBySku = {};
-      for (let i = 1; i < data.length; i++) {
-        if (data[i][0]) idxBySku[String(data[i][0])] = i + 1;
+    if (hasSpareArr) {
+      if (canWriteSpare) {
+        const sh = getOrCreateSheet('spare_parts', CLI_SPARE_HEADERS);
+        const data = sh.getDataRange().getValues();
+        const idxBySku = {};
+        for (let i = 1; i < data.length; i++) {
+          if (data[i][0]) idxBySku[String(data[i][0])] = i + 1;
+        }
+        body.spare_parts.forEach(sp => {
+          const rowValues = [
+            sp.sku || '', sp.part_name || '', sp.brand || '', sp.category || '', sp.spec || '',
+            Number(sp.stock_qty || 0), Number(sp.min_stock || 2), sp.unit || 'Cái',
+            sp.location_bin || '', sp.compatible_feeders || '', now
+          ];
+          const existingRow = idxBySku[String(sp.sku)];
+          if (existingRow) sh.getRange(existingRow, 1, 1, CLI_SPARE_HEADERS.length).setValues([rowValues]);
+          else sh.appendRow(rowValues);
+          pushedSp++;
+        });
+        styleGenericSheet(sh, CLI_SPARE_HEADERS.length, 0);
+      } else {
+        skippedSpare = true;
       }
-      body.spare_parts.forEach(sp => {
-        const rowValues = [
-          sp.sku || '', sp.part_name || '', sp.brand || '', sp.category || '', sp.spec || '',
-          Number(sp.stock_qty || 0), Number(sp.min_stock || 2), sp.unit || 'Cái',
-          sp.location_bin || '', sp.compatible_feeders || '', now
-        ];
-        const existingRow = idxBySku[String(sp.sku)];
-        if (existingRow) sh.getRange(existingRow, 1, 1, CLI_SPARE_HEADERS.length).setValues([rowValues]);
-        else sh.appendRow(rowValues);
-        pushedSp++;
-      });
-      styleGenericSheet(sh, CLI_SPARE_HEADERS.length, 0);
+    }
+
+    if (isWriteAction && pushedDt === 0 && pushedSp === 0 && !hasDeletedIds) {
+      return jsonOut({ ok: false, forbidden: true, error: 'Tài khoản "' + callerUser.fullName + '" chưa được cấp quyền ghi dữ liệu này lên Google Sheets.' });
     }
 
     return jsonOut({
       ok: true,
       updatedAt: now,
+      actor: callerUser ? callerUser.username : '',
       pushed_downtime: pushedDt,
       pushed_spares: pushedSp,
-      pushed_users: pushedUsers
+      pushed_users: pushedUsers,
+      skipped_spare: skippedSpare,
+      skipped_dt_del: skippedDtDel
     });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });
