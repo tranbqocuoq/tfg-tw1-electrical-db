@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 30,
-  "apkVersionName": "2.1.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.1.0/ThaiVietEquipment-v2.1.0-SUPPER-2.1.apk",
-  "apkNotes": "Thai Viet Equipment v2.1.0 — SUPPER 2.1 (PRO 210 — Chế độ Người Vận Hành GTA 3D) — Bổ sung nhân vật kỹ sư 3D góc nhìn thứ 3 (mũ bảo hộ + đèn pin L, áo phản quang, camera chống xuyên tường) & góc nhìn mắt người 1.65m (V) + Va chạm vật lý thật (N xuyên tường) & tự bám cao độ tầng TW1/TW2/Lò hơi CN7/Pre-Mix/Sân + Cần điều khiển cảm ứng đa điểm (Virtual Joystick + xoay 360° + nút tầng/nhảy cho Android & iOS, đã chống chồng nút AI FAB) + Tìm thiết bị tự dịch chuyển đứng sàn trước mặt máy + Giữ nguyên trọn gói PRO 209, WebP nhẹ ~8.3 MB, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
-  "htmlVersion": 210,
-  "htmlLabel": "SUPPER 2.1 (PRO 210 — Chế độ Người Vận Hành GTA 3D • Va chạm • Joystick • Tìm mã đứng sàn)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.1.0/TFG_TW1_TW2_SUPPER_2.1_TVC_APP.html",
-  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.1 (PRO 210) lên Android & iOS: Chế độ Người Vận Hành GTA 3D (góc nhìn thứ 3 + thứ nhất V, đèn pin L, va chạm thật N, bám tầng tự động, Virtual Joystick đa điểm & tìm mã tự nhảy đứng sàn), đồng bộ giao diện Power BI sáng chống chồng nút AI FAB + giữ nguyên toàn bộ PRO 209, Server RBAC v14 & AI Copilot v3."
+  "apkVersionCode": 31,
+  "apkVersionName": "2.3.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.3.0/ThaiVietEquipment-v2.3.0-SUPPER-2.3.apk",
+  "apkNotes": "Thai Viet Equipment v2.3.0 — SUPPER 2.3 (PRO 212 — Đồng phục Kỹ sư Cơ Điện Thai Viet Corporation & 6 bản vá WebGL di động) — Nâng cấp nhân vật kỹ sư 3D sang đồng phục bảo hộ xanh navy dài tay + dải phản quang 360° liền mạch + 3 logo gốc Thai Viet Corporation WebP offline (mũ bảo hộ V-Gard trắng, ngực trái, sau lưng sắc nét) + khuôn mặt 3D, găng tay, cờ lê, bộ đàm CH-04 & túi đồ nghề + 6 bản vá WebGL1/Three.js r128 cho điện thoại Android & iOS (texture POT 512×512 mượt tuyệt đối) + Giữ nguyên toàn bộ Chế độ Người Vận Hành GTA 3D (PRO 210), PRO 209, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
+  "htmlVersion": 212,
+  "htmlLabel": "SUPPER 2.3 (PRO 212 — Đồng phục Kỹ sư Cơ Điện TVC • 3 Logo WebP 3D • 6 Vá WebGL Mobile)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.3.0/TFG_TW1_TW2_SUPPER_2.3_TVC_APP.html",
+  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.3 (PRO 212) lên Android & iOS: Nhân vật kỹ sư 3D đồng phục Cơ Điện Thai Viet Corporation xanh navy + dải phản quang 360° + 3 logo gốc WebP offline + mũ V-Gard + bộ đàm/cờ lê/túi dụng cụ + 6 bản vá tương thích WebGL1 di động + giữ trọn vẹn GTA 3D (PRO 210), PRO 209, Server RBAC v14 & AI Copilot v3."
 }

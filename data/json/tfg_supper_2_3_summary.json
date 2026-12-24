@@ -1,0 +1,21 @@
+{
+  "appVersion": "2.3.0",
+  "sourceVersion": "SUPPER 2.3 (PRO 212)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.3.html",
+  "syncedAt": "2026-12-24T09:28:00Z",
+  "highlights": {
+    "pro212EngineerAvatarAndWebglFixes": {
+      "offlineWebpLogos": "3 embedded offline Base64 WebP Thai Viet Corporation logos (white V-Gard helmet 480x308, borderless left-chest navy shirt 480x308, high-contrast EDT back badge 560x420 readable at 3.2 m)",
+      "navyWorkwearAndPPE": "Long-sleeve navy twill workwear (#14305e), 2-piece collar over gray undershirt, 2 chest pockets with metal snaps, sleeve pen pocket, seamless 360° silver reflective band (<1 mm alignment across front/side/back), glossy white V-Gard helmet with ratchet & chinstrap, 512x512 face with 3D nose/ears, knit gloves with orange cuffs, chrome ExtrudeGeometry wrench, CH-04 radio, tool pouch with insulated tools, cargo pants with knee pads, steel-toe boots grounded at y=0.000m",
+      "sixWebglFixes": [
+        "POT 512x512 canvas conversion for NPOT WebP logo textures (WebGL1/mobile GPU safe)",
+        "Removed invalid THREE.SRGBColorSpace (Three.js r128 + ACESFilmicToneMapping compliant)",
+        "360° reflective strip pixel-aligned (<1 mm) across jacketFrontTex/SideTex/BackTex",
+        "Fixed 3D nose tilt (+0.42 rad)",
+        "Fixed wrench grip angle & finger curl sign",
+        "Adjusted curved helmet badge yCenter (0.060) to sit flush on dome"
+      ]
+    },
+    "preservedCore": "All PRO 210/211 Operator Viewer Mode (3rd-person / 1.62 m Eye View [V], collision ON + No-Clip [N], OP_FLOOR_ZONES snapping, inspection light [L], multi-touch Virtual Joystick, Tag Search -> Floor-Stand teleport), PRO 209 103/110 3D coordinate fixes, 26 WebP CAD drawings, Server RBAC v14 (PRO 183 unified), AI Copilot v3 Vision Proxy & 17-column bilingual Downtime"
+  }
+}

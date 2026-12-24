@@ -388,7 +388,7 @@ const copilotBlock = `
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'SUPPER 2.1 (PRO 210) • GTA 3D • 17-Zone • OT 10.11.10 • Vision 📷',
+      sub: 'SUPPER 2.3 (PRO 212) • Kỹ sư 3D TVC • 17-Zone • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -424,7 +424,7 @@ const copilotBlock = `
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
       title: '🤖 Thai Viet Electrical AI Copilot v3',
-      sub: 'SUPPER 2.1 (PRO 210) • GTA 3D • 31 Handbooks • Vision 📷 & Voice 🎙️',
+      sub: 'SUPPER 2.3 (PRO 212) • TVC 3D Avatar • 31 Handbooks • Vision 📷',
       mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
@@ -721,6 +721,7 @@ const copilotBlock = `
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('SUPPER 2.3 (PRO 212) Highlights: Upgraded 3D Operator Avatar to photorealistic Thai Viet Corporation M&E Engineer PPE — 3 offline Base64 WebP logos (white V-Gard helmet, left-chest navy shirt, high-contrast back badge), long-sleeve navy twill workwear with seamless 360° silver reflective band (<1 mm alignment), 512x512 face with 3D nose/ears, knit gloves + chrome wrench, CH-04 radio, tool pouch, cargo pants & steel-toe boots; 6 WebGL1/Three.js r128 mobile GPU fixes (POT 512x512 canvas logo textures, removed invalid SRGBColorSpace, curved helmet badge fit); preserves full PRO 210 GTA 3D Viewer/1.62m Eye View, collision, floor snapping & mobile Virtual Joystick.');
       out.push('SUPPER 2.1 (PRO 210) Highlights: Operator GTA 3D Mode (key G / mobile pill "Đi bộ GTA (G)") — 3rd-person 1.75m engineer avatar (hard hat + headlamp L, reflective vest, anti-clipping camera) + 1st-person 1.65m eye view (V), default collision ON against machineAABBs + No-Clip toggle (N) + OP_FLOOR_ZONES floor snapping across TW1/TW2/Boiler/Pre-Mix/Yard (Q/E floor step, Space jump), Mobile/Tablet Multi-Touch Virtual Joystick + 360° touch look + floating pad, Search-to-Teleport facing selected machine, accessible to Admin/User/Guest.');
       out.push('SUPPER 2.0 (PRO 209) Highlights: Fixed 103/110 floating/misaligned 3D equipment points across WP1-WP6 (TW2 CN3.2 36 pts, CN7 Liquid 13 pts, TW1 CN3.1 38 pts, CN1.1 Pre-Mix & Silos 16 pts, concrete plinths EL.+1.10m for outdoor M&E panels), Unified 17-Zone 3D Spotlight + 9-Zone / 45-Route 3D Material Flow, Boiler CN7 Direct 3D, Antaco Power Flow Simulator (PRO 182), Blackscreen Mobile Fix (PRO 181), WebP 26 drawings (~8 MB fast mobile load).');
       out.push('TW2 PRO 179 Finalized (1:1 TW1 ↔ TW2): 2,291 total devices, 1,223 I/O, 1,925 wires, 5 ACBs (MDB1-3 + MDB2/3-TW2), 10 Pellet lines (FM1+FM2 L1-L5), 342 TW2 feeders (5,126.27 kW), 178 slide valves + 43 new 3D field units (T2-BD2945, T2-LP2101..2116, T2-PD2101..2504, T2-LIFT2A/2B, T2-OS2157/OC2256/OB2156, 2x bulk trucks), 0 legacy 1xxx codes.');
