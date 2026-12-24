@@ -54,7 +54,11 @@ html = html.slice(0, vpEnd) + '\n' + headMeta + '\n' + html.slice(vpEnd);
 // 3. Inject iOS Safari polish, 1-tap #setup= handler, and Add-to-Home-Screen helper before </body>
 const bodyBlock = `<!-- TVC_IOS_PWA_BODY_START -->
 <style id="tvc-ios-pwa-style">
-/* iOS Safari input auto-zoom prevention & notch/home-indicator safe padding */
+/* iOS Safari input auto-zoom prevention, overscroll lock & notch/home-indicator safe padding */
+html, body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
 @supports (-webkit-touch-callout: none) {
   input:not([type="checkbox"]):not([type="radio"]),
   select,
@@ -66,6 +70,9 @@ const bodyBlock = `<!-- TVC_IOS_PWA_BODY_START -->
   }
   body.vm-phone #p84-mob-dock {
     padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.vm-phone #p153-sheet {
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 #tvc-ios-install-tip {
@@ -100,10 +107,14 @@ const bodyBlock = `<!-- TVC_IOS_PWA_BODY_START -->
   var LS_SHEETS = 'tfg_tw1_pro130_gsheets_v1';
   var LS_TIP_DISMISSED = 'tvc_ios_tip_dismissed_v1';
 
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isStandalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
   // 1) Process 1-tap client-side #setup=<base64> link (never sent to server or committed to GitHub!)
   try {
     var hash = window.location.hash || '';
-    var m = hash.match(/setup=([A-Za-z0-9\-_+=]+)/);
+    var m = hash.match(/setup=([A-Za-z0-9\\-_+=]+)/);
     if (m && m[1]) {
       var b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
       while (b64.length % 4) b64 += '=';
@@ -116,27 +127,50 @@ const bodyBlock = `<!-- TVC_IOS_PWA_BODY_START -->
         existing.autoPush = true;
         existing.autoPull = true;
         localStorage.setItem(LS_SHEETS, JSON.stringify(existing));
-        // Clean hash immediately so secret never lingers in Safari history/address bar
-        if (window.history && window.history.replaceState) {
+        // On iOS Safari browser (before Add-to-Home-Screen), keep #setup= in URL so adding to Home Screen inherits auto-setup!
+        // Once installed as standalone iOS App (or non-iOS), clean hash immediately from address bar.
+        if ((!isIOS || isStandalone) && window.history && window.history.replaceState) {
           window.history.replaceState(null, '', window.location.pathname + window.location.search);
         }
         setTimeout(function () {
-          try { if (window.tvcRbac && window.tvcRbac.pullUsers) window.tvcRbac.pullUsers(true); } catch (e) {}
+          try { if (window.tvcRbac && window.tvcRbac.validateSession) window.tvcRbac.validateSession(true); } catch (e) {}
+          try { if (window.tvcRbac && window.tvcRbac.applyUi) window.tvcRbac.applyUi(); } catch (e) {}
           try { if (typeof window.showToast === 'function') window.showToast('✅ Đã tự động kết nối máy chủ Thai Viet trên iPhone/iPad!'); } catch (e) {}
-        }, 1200);
+        }, 900);
       }
     }
   } catch (e) {}
 
-  // 2) Keep WebGL DPR safe on iOS Safari (Safari kills WebGL tabs > ~384MB VRAM)
-  var ua = navigator.userAgent || '';
-  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // 2) Keep WebGL DPR safe on iOS Safari + auto-recover WebGL context after background app switch
   if (isIOS) {
     var origMax = window.__tvcGfxMax;
     window.__tvcGfxMax = function (d, orig) {
       var v = origMax ? origMax(d, orig) : Math.min(d, 1.35);
       return Math.min(v, 1.5);
     };
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var cv = document.querySelector('#view-3d canvas, canvas');
+        if (cv && !cv.__tvcIosCtxHook) {
+          cv.__tvcIosCtxHook = true;
+          cv.addEventListener('webglcontextlost', function (ev) {
+            ev.preventDefault();
+            if (typeof window.showToast === 'function') window.showToast('🔄 Đang khôi phục đồ họa 3D trên iOS...');
+          }, false);
+          cv.addEventListener('webglcontextrestored', function () {
+            if (typeof window.p181ForceRender3D === 'function') window.p181ForceRender3D();
+            else if (typeof window.resize3D === 'function') window.resize3D();
+          }, false);
+        }
+      }, 1500);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        setTimeout(function () {
+          try { if (typeof window.p181ForceRender3D === 'function') window.p181ForceRender3D(); } catch (e) {}
+        }, 250);
+      }
+    });
   }
 
   // 3) Register Network-First Service Worker (HTTPS only)

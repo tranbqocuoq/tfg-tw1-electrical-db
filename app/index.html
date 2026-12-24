@@ -58326,6 +58326,7 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
     const prevRem = gate.querySelector('#tvc-gate-rem') ? gate.querySelector('#tvc-gate-rem').checked : false;
     const en = isEn();
     const logoImg = LOGIN_LOGO_URI ? '<img src="' + LOGIN_LOGO_URI + '" alt="Thai Viet Corporation">' : '';
+    const hasServer = !!(getSheetsCfg().url);
 
     gate.innerHTML =
       '<div class="tvc-gate-top">' +
@@ -58342,6 +58343,13 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
             '<h1>' + t('Đăng nhập Smart Feed Mill', 'Login to Smart Feed Mill') + '</h1>' +
             '<p>' + t('Hệ thống Quản lý Thiết bị Thai Viet Corporation', 'Manage your equipment smarter') + '</p>' +
           '</div>' +
+          (!hasServer
+            ? '<div style="background:#EFF6FF;border:1px solid #93C5FD;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;">' +
+                '<div style="font-size:11.5px;font-weight:700;color:#1E40AF;">🔗 ' + t('Thiết bị iOS/Web mới: Dán link kết nối (#setup=...) hoặc URL máy chủ', 'New iOS/Web device: Paste #setup= link or Server URL') + '</div>' +
+                '<input id="tvc-gate-srv" type="text" placeholder="https://.../app/#setup=... hoặc Apps Script URL" style="width:100%;height:38px;min-height:38px;padding:0 10px;border:1px solid #93C5FD;border-radius:8px;font-size:13px;background:#fff;color:#0f172a;">' +
+                '<button type="button" id="tvc-gate-srv-save" style="height:36px;border:none;border-radius:8px;background:#1D4ED8;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">✅ ' + t('Lưu kết nối máy chủ', 'Save Server Connection') + '</button>' +
+              '</div>'
+            : '') +
           '<div class="tvc-gate-field">' +
             '<span class="ic">👤</span>' +
             '<input id="tvc-gate-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="' + esc(prevUser) + '" placeholder="' + t('Tên đăng nhập (Username)', 'Username') + '" required>' +
@@ -58384,6 +58392,37 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
         const isPwd = pinEl.type === 'password';
         pinEl.type = isPwd ? 'text' : 'password';
         eyeBtn.textContent = isPwd ? '🙈' : '👁️';
+      };
+    }
+
+    const srvSaveBtn = gate.querySelector('#tvc-gate-srv-save');
+    if (srvSaveBtn) {
+      srvSaveBtn.onclick = function () {
+        const raw = ((gate.querySelector('#tvc-gate-srv') || {}).value || '').trim();
+        const err = gate.querySelector('#tvc-gate-err');
+        if (!raw) { if (err) err.textContent = t('Vui lòng dán link kết nối từ Admin.', 'Please paste the setup link from Admin.'); return; }
+        try {
+          const m = raw.match(/setup=([A-Za-z0-9\-_+=]+)/);
+          let urlVal = '', keyVal = 'TFG_TW1_SYNC_2026';
+          if (m && m[1]) {
+            let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const cfg = JSON.parse(atob(b64));
+            urlVal = String(cfg.url || '').trim();
+            keyVal = String(cfg.key || keyVal).trim();
+          } else if (/^https:\/\/script\.google\.com\//i.test(raw)) {
+            urlVal = raw;
+          }
+          if (!urlVal) { if (err) err.textContent = t('Link kết nối không đúng định dạng.', 'Invalid setup link or Apps Script URL.'); return; }
+          let ex = {};
+          try { ex = JSON.parse(localStorage.getItem(LS_SHEETS) || '{}'); } catch (e) {}
+          ex.url = urlVal; ex.key = keyVal; ex.autoPush = true; ex.autoPull = true;
+          localStorage.setItem(LS_SHEETS, JSON.stringify(ex));
+          toast('✅ ' + t('Đã kết nối máy chủ Thai Viet thành công!', 'Connected to Thai Viet server!'));
+          renderLoginGate();
+        } catch (e) {
+          if (err) err.textContent = t('Không đọc được mã kết nối.', 'Could not parse setup link.');
+        }
       };
     }
 
@@ -60252,7 +60291,11 @@ body.vm-phone.p84-non3d #tvc-gfx-hz, body.vm-phone.drawer-open #tvc-gfx-hz { dis
 
 <!-- TVC_IOS_PWA_BODY_START -->
 <style id="tvc-ios-pwa-style">
-/* iOS Safari input auto-zoom prevention & notch/home-indicator safe padding */
+/* iOS Safari input auto-zoom prevention, overscroll lock & notch/home-indicator safe padding */
+html, body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
 @supports (-webkit-touch-callout: none) {
   input:not([type="checkbox"]):not([type="radio"]),
   select,
@@ -60264,6 +60307,9 @@ body.vm-phone.p84-non3d #tvc-gfx-hz, body.vm-phone.drawer-open #tvc-gfx-hz { dis
   }
   body.vm-phone #p84-mob-dock {
     padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.vm-phone #p153-sheet {
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 #tvc-ios-install-tip {
@@ -60298,10 +60344,14 @@ body.vm-phone.p84-non3d #tvc-gfx-hz, body.vm-phone.drawer-open #tvc-gfx-hz { dis
   var LS_SHEETS = 'tfg_tw1_pro130_gsheets_v1';
   var LS_TIP_DISMISSED = 'tvc_ios_tip_dismissed_v1';
 
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isStandalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
   // 1) Process 1-tap client-side #setup=<base64> link (never sent to server or committed to GitHub!)
   try {
     var hash = window.location.hash || '';
-    var m = hash.match(/setup=([A-Za-z0-9-_+=]+)/);
+    var m = hash.match(/setup=([A-Za-z0-9\-_+=]+)/);
     if (m && m[1]) {
       var b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
       while (b64.length % 4) b64 += '=';
@@ -60314,27 +60364,50 @@ body.vm-phone.p84-non3d #tvc-gfx-hz, body.vm-phone.drawer-open #tvc-gfx-hz { dis
         existing.autoPush = true;
         existing.autoPull = true;
         localStorage.setItem(LS_SHEETS, JSON.stringify(existing));
-        // Clean hash immediately so secret never lingers in Safari history/address bar
-        if (window.history && window.history.replaceState) {
+        // On iOS Safari browser (before Add-to-Home-Screen), keep #setup= in URL so adding to Home Screen inherits auto-setup!
+        // Once installed as standalone iOS App (or non-iOS), clean hash immediately from address bar.
+        if ((!isIOS || isStandalone) && window.history && window.history.replaceState) {
           window.history.replaceState(null, '', window.location.pathname + window.location.search);
         }
         setTimeout(function () {
-          try { if (window.tvcRbac && window.tvcRbac.pullUsers) window.tvcRbac.pullUsers(true); } catch (e) {}
+          try { if (window.tvcRbac && window.tvcRbac.validateSession) window.tvcRbac.validateSession(true); } catch (e) {}
+          try { if (window.tvcRbac && window.tvcRbac.applyUi) window.tvcRbac.applyUi(); } catch (e) {}
           try { if (typeof window.showToast === 'function') window.showToast('✅ Đã tự động kết nối máy chủ Thai Viet trên iPhone/iPad!'); } catch (e) {}
-        }, 1200);
+        }, 900);
       }
     }
   } catch (e) {}
 
-  // 2) Keep WebGL DPR safe on iOS Safari (Safari kills WebGL tabs > ~384MB VRAM)
-  var ua = navigator.userAgent || '';
-  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // 2) Keep WebGL DPR safe on iOS Safari + auto-recover WebGL context after background app switch
   if (isIOS) {
     var origMax = window.__tvcGfxMax;
     window.__tvcGfxMax = function (d, orig) {
       var v = origMax ? origMax(d, orig) : Math.min(d, 1.35);
       return Math.min(v, 1.5);
     };
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var cv = document.querySelector('#view-3d canvas, canvas');
+        if (cv && !cv.__tvcIosCtxHook) {
+          cv.__tvcIosCtxHook = true;
+          cv.addEventListener('webglcontextlost', function (ev) {
+            ev.preventDefault();
+            if (typeof window.showToast === 'function') window.showToast('🔄 Đang khôi phục đồ họa 3D trên iOS...');
+          }, false);
+          cv.addEventListener('webglcontextrestored', function () {
+            if (typeof window.p181ForceRender3D === 'function') window.p181ForceRender3D();
+            else if (typeof window.resize3D === 'function') window.resize3D();
+          }, false);
+        }
+      }, 1500);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        setTimeout(function () {
+          try { if (typeof window.p181ForceRender3D === 'function') window.p181ForceRender3D(); } catch (e) {}
+        }, 250);
+      }
+    });
   }
 
   // 3) Register Network-First Service Worker (HTTPS only)

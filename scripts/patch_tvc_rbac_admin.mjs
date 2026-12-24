@@ -749,6 +749,7 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
     const prevRem = gate.querySelector('#tvc-gate-rem') ? gate.querySelector('#tvc-gate-rem').checked : false;
     const en = isEn();
     const logoImg = LOGIN_LOGO_URI ? '<img src="' + LOGIN_LOGO_URI + '" alt="Thai Viet Corporation">' : '';
+    const hasServer = !!(getSheetsCfg().url);
 
     gate.innerHTML =
       '<div class="tvc-gate-top">' +
@@ -765,6 +766,13 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
             '<h1>' + t('Đăng nhập Smart Feed Mill', 'Login to Smart Feed Mill') + '</h1>' +
             '<p>' + t('Hệ thống Quản lý Thiết bị Thai Viet Corporation', 'Manage your equipment smarter') + '</p>' +
           '</div>' +
+          (!hasServer
+            ? '<div style="background:#EFF6FF;border:1px solid #93C5FD;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;">' +
+                '<div style="font-size:11.5px;font-weight:700;color:#1E40AF;">🔗 ' + t('Thiết bị iOS/Web mới: Dán link kết nối (#setup=...) hoặc URL máy chủ', 'New iOS/Web device: Paste #setup= link or Server URL') + '</div>' +
+                '<input id="tvc-gate-srv" type="text" placeholder="https://.../app/#setup=... hoặc Apps Script URL" style="width:100%;height:38px;min-height:38px;padding:0 10px;border:1px solid #93C5FD;border-radius:8px;font-size:13px;background:#fff;color:#0f172a;">' +
+                '<button type="button" id="tvc-gate-srv-save" style="height:36px;border:none;border-radius:8px;background:#1D4ED8;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">✅ ' + t('Lưu kết nối máy chủ', 'Save Server Connection') + '</button>' +
+              '</div>'
+            : '') +
           '<div class="tvc-gate-field">' +
             '<span class="ic">👤</span>' +
             '<input id="tvc-gate-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="' + esc(prevUser) + '" placeholder="' + t('Tên đăng nhập (Username)', 'Username') + '" required>' +
@@ -807,6 +815,37 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
         const isPwd = pinEl.type === 'password';
         pinEl.type = isPwd ? 'text' : 'password';
         eyeBtn.textContent = isPwd ? '🙈' : '👁️';
+      };
+    }
+
+    const srvSaveBtn = gate.querySelector('#tvc-gate-srv-save');
+    if (srvSaveBtn) {
+      srvSaveBtn.onclick = function () {
+        const raw = ((gate.querySelector('#tvc-gate-srv') || {}).value || '').trim();
+        const err = gate.querySelector('#tvc-gate-err');
+        if (!raw) { if (err) err.textContent = t('Vui lòng dán link kết nối từ Admin.', 'Please paste the setup link from Admin.'); return; }
+        try {
+          const m = raw.match(/setup=([A-Za-z0-9\\-_+=]+)/);
+          let urlVal = '', keyVal = 'TFG_TW1_SYNC_2026';
+          if (m && m[1]) {
+            let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const cfg = JSON.parse(atob(b64));
+            urlVal = String(cfg.url || '').trim();
+            keyVal = String(cfg.key || keyVal).trim();
+          } else if (/^https:\\/\\/script\\.google\\.com\\//i.test(raw)) {
+            urlVal = raw;
+          }
+          if (!urlVal) { if (err) err.textContent = t('Link kết nối không đúng định dạng.', 'Invalid setup link or Apps Script URL.'); return; }
+          let ex = {};
+          try { ex = JSON.parse(localStorage.getItem(LS_SHEETS) || '{}'); } catch (e) {}
+          ex.url = urlVal; ex.key = keyVal; ex.autoPush = true; ex.autoPull = true;
+          localStorage.setItem(LS_SHEETS, JSON.stringify(ex));
+          toast('✅ ' + t('Đã kết nối máy chủ Thai Viet thành công!', 'Connected to Thai Viet server!'));
+          renderLoginGate();
+        } catch (e) {
+          if (err) err.textContent = t('Không đọc được mã kết nối.', 'Could not parse setup link.');
+        }
       };
     }
 

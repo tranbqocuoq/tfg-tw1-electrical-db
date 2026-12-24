@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cài đặt Thai Viet Equipment cho iOS (iPhone &amp; iPad)</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thai Viet Equipment">
+<meta name="theme-color" content="#102A54">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(165deg, #0D2A54 0%, #164982 48%, #F4F6F9 48.2%, #F4F6F9 100%);
+    color: #0F172A;
+    min-height: 100vh;
+    padding: max(20px, env(safe-area-inset-top, 20px)) 16px max(32px, env(safe-area-inset-bottom, 32px));
+  }
+  .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .hero {
+    background: rgba(255,255,255,0.97);
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: 0 18px 44px rgba(10, 34, 68, 0.24);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.9);
+  }
+  .hero img {
+    width: 84px; height: 84px; border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(22, 91, 158, 0.24);
+    border: 1px solid #DCE3EC;
+  }
+  .hero h1 { margin: 12px 0 4px; font-size: 21px; font-weight: 800; color: #102A54; }
+  .hero p { margin: 0; font-size: 13px; color: #475569; line-height: 1.45; }
+  .pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #EAF3FC; color: #1B3A6B; border: 1px solid #B7D4F2;
+  }
+  .btn-main {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 50px; margin-top: 16px;
+    border: none; border-radius: 14px; text-decoration: none;
+    background: linear-gradient(135deg, #1761A8 0%, #0E3A6E 100%);
+    color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(14, 58, 110, 0.32);
+  }
+  .btn-sub {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 44px; margin-top: 8px;
+    border: 1.5px solid #165B9E; border-radius: 12px; text-decoration: none;
+    background: #FFFFFF; color: #165B9E; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .card {
+    background: #FFFFFF; border-radius: 18px; padding: 16px 18px;
+    border: 1px solid #DCE3EC; box-shadow: 0 6px 20px rgba(15, 42, 82, 0.06);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 15.5px; color: #102A54; display: flex; align-items: center; gap: 6px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; margin: 9px 0; font-size: 13.5px; line-height: 1.45; color: #334155; }
+  .num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: #165B9E; color: #fff; font-size: 12px; font-weight: 800;
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  .note {
+    background: #F0FDF4; border: 1px solid #86EFAC; color: #166534;
+    border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; margin-top: 10px;
+  }
+  .warn {
+    background: #FFFBEB; border: 1px solid #FCD34D; color: #92400E;
+    border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45;
+  }
+  .foot { text-align: center; font-size: 11.5px; color: #64748B; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="apple-touch-icon.png" alt="Thai Viet Equipment">
+    <h1>Thai Viet Equipment — iOS</h1>
+    <p>Phiên bản <b>v2.0.0 — SUPPER 2.0 (PRO 209)</b> tối ưu cho iPhone &amp; iPad<br>Digital Twin 3D TW1 &amp; TW2 • Downtime 17 cột • AI Copilot v3 • RBAC Server v14</p>
+    <div class="pill-row">
+      <span class="pill">📱 iOS Safari PWA</span>
+      <span class="pill">⚡ Siêu nhẹ ~8.6 MB (WebP)</span>
+      <span class="pill">🔄 Tự cập nhật OTA</span>
+      <span class="pill">🔒 Token v14</span>
+    </div>
+    <a id="open-app-btn" class="btn-main" href="./index.html">🚀 Mở Ứng dụng Thai Viet (iOS)</a>
+    <button id="dl-profile-btn" class="btn-sub" type="button"> Tải Hồ sơ Cài App iOS (.mobileconfig)</button>
+  </div>
+
+  <div class="card">
+    <h2>📲 Cách 1: Cài trực tiếp bằng Safari (Khuyên dùng — 10 giây)</h2>
+    <div class="step"><span class="num">1</span><div>Mở trang này bằng trình duyệt <b>Safari</b> trên iPhone / iPad (không mở trong trình duyệt phụ của Zalo/Messenger).</div></div>
+    <div class="step"><span class="num">2</span><div>Bấm nút <b>🚀 Mở Ứng dụng Thai Viet (iOS)</b> ở trên.</div></div>
+    <div class="step"><span class="num">3</span><div>Tại thanh dưới Safari, bấm nút <b>Chia sẻ (⬆️)</b> → cuộn xuống chọn <b>Thêm vào Màn hình chính (Add to Home Screen)</b> → bấm <b>Thêm</b>.</div></div>
+    <div class="note">✅ <b>Hoàn tất!</b> Biểu tượng hoa sen <b>Thai Viet Equipment</b> sẽ xuất hiện ngay trên Màn hình chính iPhone, mở toàn màn hình không thanh địa chỉ và <b>tự động cập nhật</b> mỗi khi có bản mới (không cần App Store, không hết hạn 7 ngày).</div>
+  </div>
+
+  <div class="card">
+    <h2> Cách 2: Cài bằng Hồ sơ Apple (.mobileconfig)</h2>
+    <div class="step"><span class="num">1</span><div>Bấm nút <b> Tải Hồ sơ Cài App iOS (.mobileconfig)</b> ở trên bằng Safari → chọn <b>Cho phép (Allow)</b>.</div></div>
+    <div class="step"><span class="num">2</span><div>Mở <b>Cài đặt (Settings)</b> trên iPhone → bấm <b>Đã tải về hồ sơ (Profile Downloaded)</b> ngay đầu trang.</div></div>
+    <div class="step"><span class="num">3</span><div>Bấm <b>Cài đặt (Install)</b> → nhập mật mã máy → <b>Xong</b>. Biểu tượng <b>Thai Viet Equipment</b> tự gắn ra Màn hình chính!</div></div>
+  </div>
+
+  <div class="warn" id="browser-warn" style="display:none;">
+    ⚠️ Bạn đang mở trang này trong trình duyệt nhúng (Zalo / Facebook / Chrome). Hãy bấm nút <b>⋮ / ⋯</b> chọn <b>Mở bằng Safari</b> để cài app lên Màn hình chính iPhone mượt nhất.
+  </div>
+
+  <div class="foot">Thai Viet Corporation • TFG Vietnam Feedmill TW1 &amp; TW2 • v2.0.0 (PRO 209)</div>
+</div>
+
+<script>
+(function () {
+  var hash = window.location.hash || '';
+  var appUrl = new URL('./index.html', window.location.href).href + hash;
+  document.getElementById('open-app-btn').href = appUrl;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isInApp = /Zalo|FBAN|FBAV|Line|CriOS|FxiOS/i.test(ua);
+  if (isIOS && isInApp) document.getElementById('browser-warn').style.display = 'block';
+
+  function xmlEsc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  document.getElementById('dl-profile-btn').onclick = async function () {
+    var btn = this;
+    btn.textContent = '⏳ Đang tạo hồ sơ iOS (.mobileconfig)...';
+    btn.disabled = true;
+    try {
+      var resp = await fetch('./apple-touch-icon.png');
+      var buf = await resp.arrayBuffer();
+      var bytes = new Uint8Array(buf);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      var iconB64 = btoa(bin);
+      var plist =
+        '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n' +
+        '<plist version="1.0">\n<dict>\n' +
+        '  <key>PayloadContent</key>\n  <array>\n    <dict>\n' +
+        '      <key>FullScreen</key><true/>\n' +
+        '      <key>Icon</key><data>' + iconB64 + '</data>\n' +
+        '      <key>IgnoreManifestScope</key><false/>\n' +
+        '      <key>IsRemovable</key><true/>\n' +
+        '      <key>Label</key><string>Thai Viet Equipment</string>\n' +
+        '      <key>PayloadDescription</key><string>Thai Viet Equipment SCADA 3D &amp; Downtime (SUPPER 2.0)</string>\n' +
+        '      <key>PayloadDisplayName</key><string>Thai Viet Equipment</string>\n' +
+        '      <key>PayloadIdentifier</key><string>com.tfg.tw1.electrical.webclip</string>\n' +
+        '      <key>PayloadType</key><string>com.apple.webClip.managed</string>\n' +
+        '      <key>PayloadUUID</key><string>8D9E2C41-7A4F-4E91-9B12-209020260001</string>\n' +
+        '      <key>PayloadVersion</key><integer>1</integer>\n' +
+        '      <key>Precomposed</key><true/>\n' +
+        '      <key>URL</key><string>' + xmlEsc(appUrl) + '</string>\n' +
+        '    </dict>\n  </array>\n' +
+        '  <key>PayloadDescription</key><string>Cài đặt ứng dụng Thai Viet Equipment (SUPPER 2.0) toàn màn hình lên iPhone/iPad</string>\n' +
+        '  <key>PayloadDisplayName</key><string>Thai Viet Equipment (iOS)</string>\n' +
+        '  <key>PayloadIdentifier</key><string>com.tfg.tw1.electrical.ios.profile</string>\n' +
+        '  <key>PayloadOrganization</key><string>Thai Viet Corporation</string>\n' +
+        '  <key>PayloadRemovalDisallowed</key><false/>\n' +
+        '  <key>PayloadType</key><string>Configuration</string>\n' +
+        '  <key>PayloadUUID</key><string>8D9E2C41-7A4F-4E91-9B12-209020260000</string>\n' +
+        '  <key>PayloadVersion</key><integer>1</integer>\n' +
+        '</dict>\n</plist>';
+      var blob = new Blob([plist], { type: 'application/x-apple-aspen-config' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ThaiVietEquipment-iOS-v2.0.0.mobileconfig';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+    } catch (e) {
+      alert('Không tạo được hồ sơ .mobileconfig: ' + (e.message || e));
+    } finally {
+      btn.textContent = ' Tải Hồ sơ Cài App iOS (.mobileconfig)';
+      btn.disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+</html>
