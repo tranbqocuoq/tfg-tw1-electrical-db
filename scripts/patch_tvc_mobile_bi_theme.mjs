@@ -512,6 +512,33 @@ body.vm-phone #tvc-ai-fab {
   left: 12px !important;
   right: auto !important;
 }
+/* PRO 210 GTA 3D Operator Mode — prevent FAB overlap with Virtual Joystick & harmonize Light BI palette */
+body.p210-op-on #tvc-ai-fab {
+  display: none !important;
+}
+body.light-mode #p210-entry-pill {
+  background: linear-gradient(135deg, #1B3A6B 0%, #2F66B0 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(27, 58, 107, 0.28) !important;
+}
+body.light-mode #p210-hud {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #1F2937 !important;
+  border: 1.5px solid #2F66B0 !important;
+  box-shadow: 0 8px 24px rgba(27, 58, 107, 0.18) !important;
+}
+body.light-mode #p210-mob-pad button {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #1B3A6B !important;
+  border: 1px solid #B7D4F2 !important;
+  box-shadow: 0 4px 12px rgba(27, 58, 107, 0.14) !important;
+}
+body.light-mode #p210-mob-pad button.on {
+  background: #1B3A6B !important;
+  color: #FFFFFF !important;
+  border-color: #1B3A6B !important;
+}
 body.light-mode #tvc-ai-drawer,
 body.light-mode #p143-ai-drawer {
   background: #F4F6F9 !important;

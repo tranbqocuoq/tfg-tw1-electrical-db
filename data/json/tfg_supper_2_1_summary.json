@@ -1,0 +1,17 @@
+{
+  "appVersion": "2.1.0",
+  "sourceVersion": "SUPPER 2.1 (PRO 210)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.1.html",
+  "syncedAt": "2026-12-24T08:05:00Z",
+  "highlights": {
+    "pro210OperatorGtaMode": {
+      "avatar": "3rd-person 1.75m engineer avatar (safety helmet + toggleable headlamp [L], reflective safety vest, anti-clipping camera) + 1st-person 1.65m eye view with center reticle [V]",
+      "physicsAndFloors": "Default collision ON against machineAABBs + No-Clip toggle [N] + OP_FLOOR_ZONES elevation snapping across TW1, TW2, Boiler CN7, Pre-Mix CN1.1 & Yard (step floors with Q/E, jump with Space)",
+      "mobileControls": "Multi-touch Virtual Joystick (114-120px with walk/sprint ring), 360° touch look, and floating control pad (↑/↓ Floor, GTA/1st, Jump, Collision), harmonized with TVC Power BI Light Theme & zero FAB overlap",
+      "searchTeleport": "Search-to-Teleport automatically lands operator on nearest safe floor facing selected equipment",
+      "access": "Available to Admin, User, and Guest (3D view) via key [G], 3D toolbar button, or mobile pill"
+    },
+    "inheritedFromSupper20": "All PRO 209 103/110 3D coordinate fixes (WP1-WP6), 26 WebP CAD drawings (~8 MB fast load), 17-Zone Spotlight, 9-Zone / 45-Route Material Flow, Boiler CN7 Direct 3D, Antaco 6-MBA Power Flow Simulator (PRO 182), Blackscreen Mobile Fix (PRO 181)",
+    "enterpriseSecurity": "Server-side RBAC v14 (PRO 183 local PIN neutralized and unified into TVC Enterprise Token Auth + p183Rbac shim), AI Copilot v3 Vision Proxy, Downtime 17-column bilingual sync"
+  }
+}

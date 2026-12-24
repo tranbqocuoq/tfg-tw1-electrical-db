@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 29,
-  "apkVersionName": "2.0.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.0.0/ThaiVietEquipment-v2.0.0-SUPPER-2.0.apk",
-  "apkNotes": "Thai Viet Equipment v2.0.0 — SUPPER 2.0 (PRO 209) — Nhẹ hơn 33% (~8.6 MB nhờ tối ưu 26 bản vẽ WebP, mượt vượt trội trên điện thoại Android & iOS) + Sửa lỗi màn hình đen Mobile (PRO 181) + Mô phỏng nguồn Antaco 6 MBA/MSB (PRO 182) + Spotlight 17 phân khu & Dòng liệu 9 khu/45 tuyến (SUPPER 1.2) + Nhà Lò hơi CN7 3D trực tiếp (PRO 197) + Hiệu chỉnh 103/110 điểm thiết bị 3D lơ lửng trên TW2/CN7/TW1/CN1.1 & bệ bê tông tủ M&E (PRO 209) + Hợp nhất hoàn hảo Server RBAC v14 (vô hiệu hóa xung đột PRO 183 cục bộ), AI Copilot v3 & Downtime 17 cột.",
-  "htmlVersion": 209,
-  "htmlLabel": "SUPPER 2.0 (PRO 209 — 103/110 3D Fixes • 17-Zone Spotlight • 45-Route Flow • WebP Light • Server RBAC v14)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.0.0/TFG_TW1_TW2_SUPPER_2.0_TVC_APP.html",
-  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.0 (PRO 209) lên Android & iOS: tối ưu 26 bản vẽ WebP giảm 33% dung lượng (~8.6 MB), PRO 181 sửa màn hình đen điện thoại, PRO 182 mô phỏng nguồn Antaco, PRO 195–197 Spotlight toàn chuyền & Lò hơi CN7 3D, SUPPER 1.2 Spotlight 17 phân khu + Dòng liệu 45 tuyến, PRO 209 khớp 103/110 điểm 3D lơ lửng + hợp nhất trọn vẹn Server RBAC v14 & AI Copilot v3."
+  "apkVersionCode": 30,
+  "apkVersionName": "2.1.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.1.0/ThaiVietEquipment-v2.1.0-SUPPER-2.1.apk",
+  "apkNotes": "Thai Viet Equipment v2.1.0 — SUPPER 2.1 (PRO 210 — Chế độ Người Vận Hành GTA 3D) — Bổ sung nhân vật kỹ sư 3D góc nhìn thứ 3 (mũ bảo hộ + đèn pin L, áo phản quang, camera chống xuyên tường) & góc nhìn mắt người 1.65m (V) + Va chạm vật lý thật (N xuyên tường) & tự bám cao độ tầng TW1/TW2/Lò hơi CN7/Pre-Mix/Sân + Cần điều khiển cảm ứng đa điểm (Virtual Joystick + xoay 360° + nút tầng/nhảy cho Android & iOS, đã chống chồng nút AI FAB) + Tìm thiết bị tự dịch chuyển đứng sàn trước mặt máy + Giữ nguyên trọn gói PRO 209, WebP nhẹ ~8.3 MB, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
+  "htmlVersion": 210,
+  "htmlLabel": "SUPPER 2.1 (PRO 210 — Chế độ Người Vận Hành GTA 3D • Va chạm • Joystick • Tìm mã đứng sàn)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.1.0/TFG_TW1_TW2_SUPPER_2.1_TVC_APP.html",
+  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.1 (PRO 210) lên Android & iOS: Chế độ Người Vận Hành GTA 3D (góc nhìn thứ 3 + thứ nhất V, đèn pin L, va chạm thật N, bám tầng tự động, Virtual Joystick đa điểm & tìm mã tự nhảy đứng sàn), đồng bộ giao diện Power BI sáng chống chồng nút AI FAB + giữ nguyên toàn bộ PRO 209, Server RBAC v14 & AI Copilot v3."
 }

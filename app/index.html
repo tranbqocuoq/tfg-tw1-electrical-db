@@ -41,7 +41,7 @@
 </script>
 <!-- TVC_GFX_EARLY_END -->
 
-<title>Electrical Engineer Hub SUPPER 2.0 — TFG Vietnam Digital Twin (PRO 209 Khớp 100% 110 Thiết Bị Lơ Lửng: CN7 Liquid • Tháp 2 • Tháp 1 • Silo • Pre-Mix • Tủ M&amp;E)</title>
+<title>Electrical Engineer Hub SUPPER 2.1 — TFG Vietnam Digital Twin (PRO 210 Chế Độ Người Vận Hành GTA 3D • Va Chạm • Joystick Di Động • Tìm Mã Đứng Sàn)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1685,7 +1685,7 @@ body.vm-phone .brand-badge {
   line-height: 1 !important;
 }
 body.vm-phone .brand-badge::after {
-  content: "SUPPER 2.0";
+  content: "SUPPER 2.1";
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.3px;
@@ -8108,24 +8108,294 @@ body.vm-phone #supper1-silo-hud {
 .s1-sh-desc b { color: var(--text); }
 </style>
 
+<style id="pro210-operator-gta-css">
+/* ============================================================================
+   PRO 210 — OPERATOR GTA MODE (3RD/1ST PERSON • COLLISION • VIRTUAL JOYSTICK)
+   Matches European Industrial Minimalist tokens (PRO 140 Light/Dark)
+   ============================================================================ */
+#p210-ctx-btn.on {
+  background: var(--eu-accent, #1F4E79) !important;
+  color: var(--eu-on-accent, #FFFFFF) !important;
+  border-color: var(--eu-accent, #1F4E79) !important;
+}
+
+#p210-entry-pill {
+  position: absolute;
+  left: 12px;
+  top: 62px;
+  z-index: 31;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: var(--eu-radius, 6px);
+  border: 1px solid var(--eu-border-strong, var(--border));
+  background: var(--eu-surface, var(--bg2));
+  color: var(--eu-text, var(--text));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#p210-entry-pill:hover {
+  border-color: var(--eu-accent, var(--cyan));
+  color: var(--eu-accent, var(--cyan));
+}
+body.p183-guest-only3d #p210-entry-pill,
+body.vm-phone #p210-entry-pill {
+  display: inline-flex;
+}
+body.p210-op-on #p210-entry-pill,
+body.ui-clean #p210-entry-pill {
+  display: none !important;
+}
+body.vm-phone #p210-entry-pill {
+  top: 10px;
+  left: 10px;
+  min-height: 38px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+#p210-hud {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 48px;
+  z-index: 44;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(780px, calc(100vw - 24px));
+  background: var(--eu-surface, var(--bg2));
+  border: 1px solid var(--eu-accent, var(--cyan));
+  border-radius: var(--eu-radius, 6px);
+  padding: 8px 10px;
+  color: var(--eu-text, var(--text));
+  font-size: 11.5px;
+}
+body.p210-op-on #p210-hud { display: flex; }
+body.ui-clean #p210-hud { display: none !important; }
+body.p210-op-on #legend-3d,
+body.p210-op-on #supper1-silo-hud { display: none !important; }
+body.p210-op-on #canvas-3d-wrap canvas { cursor: grab; touch-action: none; }
+body.p210-op-on #canvas-3d-wrap canvas:active { cursor: grabbing; }
+
+.p210-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.p210-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--eu-border, var(--border));
+  background: var(--eu-surface-alt, var(--bg));
+  font-weight: 600;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.p210-badge.tgt {
+  border-color: var(--eu-accent, var(--cyan));
+  color: var(--eu-accent, var(--cyan));
+  background: var(--eu-accent-soft, rgba(31,78,121,0.1));
+}
+.p210-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: var(--eu-radius, 6px);
+  border: 1px solid var(--eu-border, var(--border));
+  background: var(--eu-surface, var(--bg2));
+  color: var(--eu-text, var(--text));
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.p210-btn:hover {
+  border-color: var(--eu-accent, var(--cyan));
+  color: var(--eu-accent, var(--cyan));
+}
+.p210-btn.on {
+  background: var(--eu-accent, var(--cyan)) !important;
+  color: var(--eu-on-accent, #FFFFFF) !important;
+  border-color: var(--eu-accent, var(--cyan)) !important;
+}
+.p210-btn.warn {
+  border-color: var(--eu-warn, var(--amber)) !important;
+  color: var(--eu-warn-text, var(--amber)) !important;
+  background: var(--eu-warn-soft, rgba(183,121,31,0.12)) !important;
+}
+.p210-btn.exit {
+  border-color: var(--eu-err, var(--red)) !important;
+  color: var(--eu-err-text, var(--red)) !important;
+  background: var(--eu-err-soft, rgba(179,38,30,0.12)) !important;
+}
+#p210-floor-sel {
+  min-height: 30px;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: var(--eu-radius, 6px);
+  border: 1px solid var(--eu-border, var(--border));
+  background: var(--eu-surface-alt, var(--bg));
+  color: var(--eu-text, var(--text));
+  font-variant-numeric: tabular-nums;
+}
+.p210-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--eu-muted, var(--muted));
+  cursor: pointer;
+  white-space: nowrap;
+}
+.p210-chk input { accent-color: var(--eu-accent, var(--cyan)); width: 14px; height: 14px; }
+.p210-hint {
+  font-size: 10.5px;
+  color: var(--eu-muted, var(--muted));
+  line-height: 1.3;
+}
+
+#p210-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid var(--eu-accent, #1F4E79);
+  background: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  z-index: 32;
+  display: none;
+}
+body.p210-op-on.p210-cam-first #p210-crosshair { display: block; }
+
+#p210-joy-wrap {
+  position: absolute;
+  left: 16px;
+  bottom: 72px;
+  width: 120px;
+  height: 120px;
+  z-index: 46;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--eu-border-strong, rgba(148,163,184,0.65));
+  background: rgba(22, 25, 29, 0.36);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.light-mode #p210-joy-wrap {
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(31, 78, 121, 0.45);
+}
+#p210-joy-wrap.sprint { border-color: var(--eu-warn, #B7791F); }
+#p210-joy-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--eu-accent, #1F4E79);
+  border: 2px solid #FFFFFF;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+}
+#p210-joy-wrap.sprint #p210-joy-knob { background: var(--eu-warn, #B7791F); }
+body.p210-op-on.p210-show-joy #p210-joy-wrap { display: flex; }
+
+#p210-mob-pad {
+  position: absolute;
+  right: 12px;
+  bottom: 72px;
+  z-index: 46;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+body.p210-op-on.p210-show-joy #p210-mob-pad { display: flex; }
+#p210-mob-pad button {
+  min-width: 60px;
+  min-height: 42px;
+  padding: 4px 10px;
+  border-radius: var(--eu-radius, 6px);
+  border: 1px solid var(--eu-border-strong, var(--border));
+  background: var(--eu-surface, var(--bg2));
+  color: var(--eu-text, var(--text));
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#p210-mob-pad button.on {
+  background: var(--eu-accent, #1F4E79) !important;
+  color: #FFFFFF !important;
+  border-color: var(--eu-accent, #1F4E79) !important;
+}
+
+body.vm-phone.p210-op-on #p210-hud {
+  top: 8px;
+  bottom: auto;
+  left: 8px;
+  right: 8px;
+  transform: none;
+  max-width: none;
+  padding: 6px 8px;
+  gap: 4px;
+}
+body.vm-phone.p210-op-on #p210-hud .p210-hint { display: none; }
+body.vm-phone.p210-op-on #p210-joy-wrap {
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  left: 12px;
+  width: 114px;
+  height: 114px;
+}
+body.vm-phone.p210-op-on #p210-mob-pad {
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  right: 10px;
+}
+body.vm-tablet.p210-op-on #p210-joy-wrap { bottom: 96px; left: 16px; }
+body.vm-tablet.p210-op-on #p210-mob-pad { bottom: 96px; right: 16px; }
+body.p210-op-on #p84-mob-thumb { display: none !important; }
+@media (max-width: 767px) {
+  body.p210-op-on #p210-hud .p210-btn { min-height: 32px; padding: 4px 7px; font-size: 10.5px; }
+}
+</style>
+
 </head>
 <body class="vm-desk hide-left hide-right light-mode p143-role-user p183-guest-only3d">
 
 <div id="toast" class=""></div>
 <div id="pro-help" onclick="if(event.target===this)proShowHelp(false)" style="display: none;"><div class="ph-box">
-  <div style="display:flex;justify-content:space-between;align-items:center;"><h3>Electrical Engineer Hub — Phiên bản SUPPER 2.0 (TFG Vietnam Industrial Digital Twin • PRO 209 Xử Lý 100% Thiết Bị Lơ Lửng Toàn Nhà Máy • 24/12/2026)</h3><button class="act-btn" onclick="proShowHelp(false)">× Đóng (Esc)</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;"><h3>Electrical Engineer Hub — Phiên bản SUPPER 2.1 (TFG Vietnam Industrial Digital Twin • PRO 210 Chế Độ Người Vận Hành GTA 3D • 24/12/2026)</h3><button class="act-btn" onclick="proShowHelp(false)">× Đóng (Esc)</button></div>
   <h4>Phím tắt</h4>
   <div class="ph-keys">
     <div><kbd>/</kbd> Tìm thiết bị</div><div><kbd>1</kbd>–<kbd>8</kbd> Chuyển tab</div><div><kbd>T</kbd> Tham quan tự động</div><div><kbd>F</kbd> / <kbd>I</kbd> Toàn cảnh / Iso</div>
     <div><kbd>X</kbd> X-Ray</div><div><kbd>M</kbd> Đo khoảng cách</div><div><kbd>S</kbd> Mô phỏng bật/tắt</div>
-    <div><kbd>P</kbd> Chụp ảnh PNG</div><div><kbd>Esc</kbd> Đóng / dừng / bỏ chọn</div><div><kbd>?</kbd> Mở trợ giúp</div>
+    <div><kbd>P</kbd> Chụp ảnh PNG</div><div><kbd>Esc</kbd> Đóng / dừng / bỏ chọn</div><div><kbd>G</kbd> Đi bộ GTA (WASD / V / Q-E / N / L)</div><div><kbd>?</kbd> Mở trợ giúp</div>
   </div>
   <h4>3 cấp dữ liệu của mô hình 3D</h4>
   <div class="ph-tier"><i style="background:#00e676"></i><p><b>Cấp 1 – từ bản vẽ:</b> kích thước, vị trí đọc được từ bản vẽ. Đáng tin để đối chiếu.</p></div>
   <div class="ph-tier"><i style="background:#ffab00"></i><p><b>Cấp 3 – ước lượng:</b> khối đại diện đúng vị trí tổng thể, kích thước chưa có bản vẽ GA — cần xác nhận.</p></div>
   <div class="ph-tier"><i style="background:#ffcc80"></i><p><b>Cấp 2 – minh họa:</b> chi tiết thêm cho giống máy thật (cửa, motor, thang, bánh xe…). <b>Không lấy từ bản vẽ</b>; ẩn bằng nút "Chỉ cấp 1".</p></div>
-  <h4>Ghi chú phát hành — Phiên bản SUPPER 2.0 (24/12/2026)</h4>
+  <h4>Ghi chú phát hành — Phiên bản SUPPER 2.1 (24/12/2026)</h4>
   <ul style="padding-left:18px;">
+    <li><b>PRO 210 — Chế độ Người Vận Hành GTA 3D (Đi bộ tham quan &amp; Tìm mã đứng sàn):</b> (1) <b>Nhân vật kỹ sư 3D &amp; 2 góc nhìn (phím <code>V</code>):</b> Mặc định góc nhìn thứ 3 kiểu GTA sau vai phải (có raycast AABB chống xuyên tường/máy khi kéo sát vách) + chuyển nhanh 1 chạm sang góc nhìn thứ 1 mắt người <code>1.65 m</code> kèm đèn pin đội mũ (<code>L</code>) và hoạt ảnh bước đi/chạy; (2) <b>Va chạm bật mặc định &amp; Bám cốt sàn thực tế:</b> Tự động chặn người đi xuyên thân máy/silo/vách dựa trên <code>machineAABBs</code> (có nút tắt <code>No-Clip</code> / phím <code>N</code> để kiểm tra ống kín), bảng <code>OP_FLOOR_ZONES</code> chuẩn hóa sau xoay <code>PRO 27</code> &amp; dịch <code>PRO 203</code> (TW1/TW2 18 cốt sàn, Phòng Điện +5/+10m, CN7 Lò hơi +0/+5m, Pre-Mix +0/+3/+8.6m, Sân ngoài), đổi tầng nhanh bằng <code>Q/E</code> hoặc menu chọn tầng; (3) <b>Joystick ảo Mobile/Tablet &amp; Vuốt xoay 360°:</b> Cần điều khiển đa chạm góc dưới trái (kéo &gt;80% tự chạy) + vuốt nửa phải màn hình xoay 360° đồng thời + cụm nút chạm nổi; (4) <b>Tìm mã → Tự nhảy đứng trên sàn nhìn thẳng vào thiết bị:</b> Khi bật chế độ GTA và tìm bất kỳ mã nào (Search / <code>Ctrl+K</code> / Tra Cứu Điện / Cây thiết bị), nhân vật tự dò mặt sàn an toàn gần nhất bên dưới, quét 8 hướng né hộp bao máy, đứng cách máy 2.8–9.0 m và xoay mặt/ngẩng góc nhìn thẳng vào thiết bị. Hoạt động cho cả Admin, User &amp; Khách xem 3D.</li>
     <li><b>PRO 209 — Xử lý triệt để 110 điểm Motor, Cảm biến, Xi-lanh/Van &amp; Đầu cân IND320 lơ lửng trên toàn nhà máy (TW2 • TW1 • Silo • CN7 Liquid • Pre-Mix • 19 Tủ M&amp;E):</b> (1) <b>Tháp 2 (CN3.2 — 43 điểm + chuẩn hóa 10 tag):</b> Dời <code>T2-SV-LOAD1/2</code> &amp; <code>T2-WT-LOAD1/2</code> từ sân Nam cũ (<code>Z=73.5m</code>) về đúng tâm phễu cân 4T Phương án A (<code>X=22.50, Z=60.85/65.85m</code>); hạ toàn bộ 39 van Tie-in <code>T2-SV-S2P* (21) / SCORN* (8) / S300T* (10)</code> từ cao độ lơ lửng <code>+28.5m</code> về đúng cao độ cầu băng tải Silo <code>+7.6..+10.2m</code>; chuẩn hóa 10 tag <code>PRO 82</code> từ <code>T2-1xxx → T2-2xxx</code>; (2) <b>CN7 Liquid (13 điểm):</b> Đồng bộ 100% <code>LP1101–1105</code>, <code>FATS11–14</code>, <code>FATD11–12</code> &amp; <code>T1-LIQ-OTH-001/002</code> về đúng lưới CN7 sau <code>PRO 203</code> (<code>X=-3.35/-1.25/+0.85m</code>); (3) <b>Tháp 1 (38 điểm):</b> Nâng 5 cảm biến tốc độ <code>SP-PD1127–1527</code> lên <code>+38.65m</code> khớp Airlock đáy Cyclone <code>PRO 116</code>; hạ 5 Damper <code>PP1122–1522</code> về <code>+19.60m</code> khớp <code>PRO 206</code>; đồng nhất 10 cảm biến <code>HI/LO.PS1121–1521</code> bám vỏ Holding Bin 6m³; căn lại <code>OM1155/1253</code>, <code>T1-PKG-OTH-203–206</code>, cụm Extruder <code>EH105/205 / EX123/223</code> &amp; 2 bơm <code>LP1115/1116</code>; (4) <b>Pre-Mix &amp; Silo (16 điểm) + 19 Tủ M&amp;E:</b> Khớp <code>HI/LO.PX01</code> vào Carrier Bin 15m³ (<code>-72.55, -5.65</code>), <code>PD1108</code> vào Rotary Feeder dưới <code>PM1107</code>, hạ <code>SP-SC105</code> về <code>+0.65m</code>, căn <code>HI.RC01</code> &amp; 4 cụm đáy Silo Đá vôi, sửa <code>SP-PB1328/1428/1528</code> chuẩn Flowchart, và dựng chân đế thép + bệ móng bê tông xuống sàn cho toàn bộ 19 tủ M&amp;E ngoài sân (<code>PRO88_MSB01_ME_3D</code>).</li>
     <li><b>PRO 208 — Xử lý triệt để 100% lỗi ống đè xuyên Van 2 ngả, va chạm Băng tải–Gầu tải &amp; Chuyển 100% đường ống dưới đáy tất cả các Bin sang ỐNG TRÒN:</b> (1) Tách sạch đường ống vào cổ nạp trên / ra 2 cổ xả xanh dương cho toàn bộ các cụm van bị ống đè: <b>Intake <code>IW1112/1207/1307</code> &amp; <code>IW1117/1212/1312</code></b>, <b>Pelleting <code>PW1134–1530</code></b> (nắn nhánh Đông ra khỏi tâm van), <b>Packing <code>OW1155/1253</code></b> và <b>Batching <code>BW1110</code></b> (nâng lên <code>+45.65 m</code>, dịch ống hút bụi <code>BD1113</code> ra mép Bắc nắp <code>BFC1111</code> 0 đâm giữa 2 chân van); (2) Dịch đuôi <b><code>GC1415</code> &amp; <code>GS1215</code></b> sang <code>X = 7.05 m</code> thoát hẳn thân &amp; lồng thang gầu <code>GB1414 / GB1214</code> (<code>X = 6.09 m</code>), nối ống tròn Co L sạch từ <code>spoutMouth</code>; (3) Chuyển đổi <b>100% đường ống dưới tất cả các Bin</b> (<code>GD01–22</code>, <code>B023–54</code>, <code>MC01–16</code>, <code>SCALE1–7</code>, <code>PL55–74</code>, Holding Bin <code>6 m³</code>, Carrier Bin <code>15 m³</code>, <code>S001–S010</code>, <code>RM01–RM12</code>, Kho <code>CN1.1</code> &amp; <code>F075–F114</code>) từ ống vuông <code>p2Duct</code> sang <b>đường ống tròn <code>p2Pipe</code> có cút cong Co L &amp; mặt bích tròn</b>.</li>
     <li><b>PRO 207 — Tối ưu Hiệu năng &amp; Dung lượng cho Điện thoại / Máy tính bảng:</b> (1) Nén toàn bộ <b>26 ảnh bản vẽ layout nhúng (<code>P2_IMG</code>) sang WebP</b> (<code>1600px</code> sắc nét), giảm <b>~4.0 MB</b> (~34% tổng dung lượng file, tăng tốc tải &amp; giải mã 2–3× trên di động); (2) <b>Gộp hình học Vertex-Colored + Cache (<code>window.p207GetMergedTWV</code>)</b> cho toàn bộ <b>23 Van 2 ngả As-Built Tháp 2</b> (giảm ~370 → <b>23 draw calls</b>, giảm 93.8% draw calls cụm van TW2) &amp; giải phóng rác geometry tạm trong <code>p2Compound()</code>; (3) Nâng cấp lưu trữ Offline lên <b><code>IndexedDB</code> (<code>TFG_DigitalTwin_IDB</code>)</b> tự động nhân bản, chống tràn 5 MB <code>QuotaExceededError</code> cho Nhật ký Downtime, Tồn kho Spare, Audit &amp; AI Memory, kèm công cụ kiểm tra <code>p207StorageReport()</code>.</li>
@@ -8155,7 +8425,7 @@ body.vm-phone #supper1-silo-hud {
 
 <header id="topbar">
   <div class="brand">
-    <div class="brand-badge">TVC Electrical • SUPPER 2.0</div>
+    <div class="brand-badge">TVC Electrical • SUPPER 2.1</div>
     <div>
       <div class="brand-title">Thaiviet Feedmill</div>
       <div class="brand-sub">50,000 TPM • AVT68794 • TAT68-1201 • FLOW APPROVE R1</div>
@@ -8338,6 +8608,7 @@ body.vm-phone #supper1-silo-hud {
           <button class="p84-grp-btn p84-hide-sm" onclick="window.p196FlyBoilerCN7()" title="Bay thẳng vào Nhà Lò hơi Apolytech 20T/h (CN7)" style="border-color:rgba(250,204,21,0.55);color:#facc15;">Lò hơi CN7</button>
           <button class="p84-grp-btn p84-hide-sm" id="p182-btn-pfsim" onclick="window.p182ToggleSimPanel()" title="Mở Mô phỏng Tuyến Nguồn Cấp Antaco 3D/2D (22kV → TR.1–6 → MSB-01–06 → MDB)" style="border-color:rgba(245,158,11,0.55);color:var(--amber);">Nguồn Antaco</button>
           <button class="p84-grp-btn p84-hide-sm" id="p84-q-xray" onclick="p84QuickXray()" title="Bật/Tắt X-Ray vỏ nhà máy (X)">X-Ray</button>
+          <button class="p84-grp-btn" id="p210-ctx-btn" onclick="window.PRO210_OP && window.PRO210_OP.toggle()" title="Bật/Tắt Chế độ Người Vận Hành kiểu GTA (G)">Người 3D (G)</button>
           <span class="p84-fps-badge" id="p84-ctx-fps">60 FPS</span>
         </div>
       </div>
@@ -17382,7 +17653,7 @@ function animate() {
   // PRO 150: Mobile Sắc Nét 120Hz giữ mượt 120Hz liên tục 6s sau thao tác cuối; chế độ thường nghỉ 12 FPS sau 2.4s để mát máy!
   const isMob120 = isPhone && mPerf === 'hd' && window.__p150Mob120Hz !== false;
   const simEnabled = ((typeof proSimOn !== 'undefined') ? !!proSimOn : false) || !!window.__supper1SiloFlowActive;
-  window.__p69Idle = !camAnim && !isDrag && (nowFrame - (window.__p69Act || 0) > (simEnabled ? (isTouch ? 2400 : 3000) : 1400));
+  window.__p69Idle = !camAnim && !isDrag && !window.__p210OpMoving && (nowFrame - (window.__p69Act || 0) > (simEnabled ? (isTouch ? 2400 : 3000) : 1400));
   const idleInterval = simEnabled ? (isPhone ? 90 : 66) : 500;
   if (window.__p69Idle && nowFrame - _p58LastRenderT < idleInterval) return;
   _p58LastRenderT = nowFrame;
@@ -17395,7 +17666,7 @@ function animate() {
     controls.target.lerpVectors(camAnim.fromTgt, camAnim.toTgt, k);
     if (camAnim.t >= 1) camAnim = null;
   }
-  controls.update();
+  if (!window.__p210OpActive) controls.update();
   const skipSim = !simEnabled || (isPhone && (isDrag || mPerf === 'turbo'));
   const runFullRate = !isPhone || isMob120;
   if (!skipSim && (runFullRate || _frame % 2 === 0)) {
@@ -17404,6 +17675,9 @@ function animate() {
   }
   if (window.__supper1SiloFlowActive && typeof window.__supper1SiloFlowTick === 'function') {
     window.__supper1SiloFlowTick(t, dt);
+  }
+  if (window.__p210OpActive && typeof window.__p210OpTick === 'function') {
+    window.__p210OpTick(t, dt);
   }
   const run = !estopActive && (mdbState.mdb1 || mdbState.mdb2 || mdbState.mdb3);
   if (run && !skipSim && (runFullRate || _frame % 2 === 0)) {
@@ -18145,7 +18419,12 @@ function proKey(e) {
   if (tg === 'input' || tg === 'select' || tg === 'textarea') { if (e.key === 'Escape') e.target.blur(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key, tabs = ['3d', '2d', 'cabinets', 'flowchart', 'network', 'audit', 'qa', 'overview'];
+  if (window.__p210OpActive) {
+    if (k === 'Escape' && window.PRO210_OP) { window.PRO210_OP.exit(); return; }
+    if (/^[wasdqevnlgWASDQEVNLG ]$/.test(k) || k.startsWith('Arrow') || k === 'Shift') return;
+  }
   if (window.p183Rbac && window.p183Rbac.isGuest()) {
+    if (k.toLowerCase() === 'g' && currentTab === '3d' && window.PRO210_OP) { window.PRO210_OP.toggle(); return; }
     if (k === 'Escape') { proShowHelp(false); if (proTour.on) proTourStop(); proClearHL(); }
     return;
   }
@@ -18158,7 +18437,7 @@ function proKey(e) {
   else if (/^[1-8]$/.test(k)) switchTab(tabs[+k - 1]);
   else if (currentTab === '3d') {
     const kk = k.toLowerCase();
-    if (kk === 'f') setCameraView('fit'); else if (kk === 'i') setCameraView('iso'); else if (kk === 't') proToggleTour();
+    if (kk === 'g' && window.PRO210_OP) window.PRO210_OP.toggle(); else if (kk === 'f') setCameraView('fit'); else if (kk === 'i') setCameraView('iso'); else if (kk === 't') proToggleTour();
     else if (kk === 'x') { const c = document.getElementById('chk-xray'); c.checked = !c.checked; toggleXRay(c.checked); }
     else if (kk === 'm') toggleMeasure(); else if (kk === 'b') proToggleBloom(); else if (kk === 's') proToggleSim(); else if (kk === 'p') takeScreenshot();
   }
@@ -53916,8 +54195,8 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
   'use strict';
   if (window.__PRO197_BOILER_LOADED) return;
   window.__PRO197_BOILER_LOADED = true;
-  window.TFG_APP_VERSION = 'SUPPER 2.0';
-  window.TFG_APP_BUILD_DATE = '2026-12-23';
+  window.TFG_APP_VERSION = 'SUPPER 2.1';
+  window.TFG_APP_BUILD_DATE = '2026-12-24';
 
   const CN7_DX = -8.5; // PRO 203: Dịch nguyên khu Lò hơi & Liquid Room sang Tây -8.5m (X=-44.2..+3.0m) thoát 100% cầu băng tải Tây (X=6.2..9.6m)
   const CN7 = {
@@ -56749,6 +57028,903 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
 })();
 </script>
 
+<script id="pro210-operator-gta-js">
+/* ============================================================================
+   PRO 210 — OPERATOR GTA MODE (TFG DIGITAL TWIN SUPPER 2.1)
+   Lexical-safe access to scene / camera / controls / camAnim / machineAABBs
+   ============================================================================ */
+(function () {
+  if (window.__PRO210_LOADED) return;
+  window.__PRO210_LOADED = true;
+
+  function gScene()    { return (typeof scene !== 'undefined' && scene) ? scene : (window.scene || null); }
+  function gCamera()   { return (typeof camera !== 'undefined' && camera) ? camera : (window.camera || null); }
+  function gControls() { return (typeof controls !== 'undefined' && controls) ? controls : (window.controls || null); }
+  function gSelDev()   { return (typeof selectedDevice !== 'undefined') ? selectedDevice : null; }
+  function clearAnim() { try { if (typeof camAnim !== 'undefined') camAnim = null; } catch (e) {} }
+
+  const TW1_ELS = [0, 5, 10, 12.9, 15.25, 18.4, 19.2, 21.7, 31.5, 33.2, 34.5, 35.4, 37.4, 41.5, 43.46, 45, 46.6, 49.9];
+  const OP_FLOOR_ZONES = [
+    { id: 'TW1_TOWER',    label: 'Tháp 1 (CN3.1)',     tier: 'A', xMin:  10.0, xMax:  35.5, zMin: -16.0, zMax:  20.0, els: TW1_ELS, off: 0.4 },
+    { id: 'TW1_ELEC',     label: 'Phòng Điện TW1',     tier: 'A', xMin:  15.0, xMax:  35.5, zMin:  20.0, zMax:  26.0, els: [0, 5.0, 10.0], off: 0.4 },
+    { id: 'TW1_EXTRUDER', label: 'Extruder (CN3.1a)',  tier: 'A', xMin:  -5.5, xMax:  10.0, zMin:  -6.0, zMax:   9.0, els: [0, 5.0, 10.0], off: 0.4 },
+    { id: 'TW2_ELEC',     label: 'Phòng Điện TW2',     tier: 'B', xMin:  10.0, xMax:  35.5, zMin:  26.0, zMax:  32.0, els: [0, 5.0, 10.0], off: 0.4 },
+    { id: 'TW2_TOWER',    label: 'Tháp 2 (CN3.2)',     tier: 'B', xMin:  10.0, xMax:  35.5, zMin:  32.0, zMax:  72.0, els: TW1_ELS, off: 0.4 },
+    { id: 'CN7_BOILER',   label: 'Lò hơi CN7',         tier: 'A', xMin: -44.2, xMax:   3.0, zMin:  83.65,zMax:  98.35,els: [0, 5.0], off: 0.4 },
+    { id: 'CN1_PREMIX',   label: 'Pre-Mix (CN1.1)',    tier: 'A', xMin: -78.0, xMax: -66.0, zMin:  -9.0, zMax:  -2.0, els: [0, 3.0, 8.6], off: 0.4 },
+    { id: 'OUTDOOR',      label: 'Sân / Hành lang',    tier: 'B', xMin:-155.0, xMax: 125.0, zMin: -45.0, zMax: 205.0, els: [0], off: 0.4 }
+  ];
+  const WORLD_BOUNDS = { xMin: -148, xMax: 120, zMin: -38, zMax: 200 };
+
+  const S = {
+    active: false,
+    camMode: 'third',      // default: 3rd-person GTA chase cam
+    noClip: false,         // default: collision ON
+    showJoy: false,        // auto ON for touch/mobile/tablet
+    lightOn: false,
+    followOnSearch: true,  // Search -> auto jump to safe floor facing device
+    x: 6.0, y: 0.4, z: 24.0,
+    vy: 0,
+    grounded: true,
+    yaw: -Math.PI * 0.65,
+    pitch: 0.04,
+    camDist: 4.2,
+    eyeH: 1.65,
+    radius: 0.38,
+    walkSpeed: 2.6,
+    sprintSpeed: 6.2,
+    floorEL: 0.0,
+    zoneLabel: 'Sân / Hành lang',
+    lastTargetTag: '',
+    lastTargetVec: null,
+    walkPhase: 0,
+    uiBuilt: false,
+    hooksDone: false,
+    avatar: null,
+    parts: null,
+    lamp: null,
+    lampCone: null
+  };
+
+  const keys = Object.create(null);
+  const joy = { id: null, dx: 0, dy: 0, sprint: false };
+  const dragLook = { id: null, sx: 0, sy: 0, lx: 0, ly: 0, moved: 0, active: false };
+  let _tmpLook = null, _tmpFwd = null, _tmpRgt = null, _tmpCam = null, _tmpSh = null, _tmpTgt = null, _tmpRay = null, _tmpBack = null, _tmpHit = null;
+  let _hudPosTimer = 0;
+
+  function ensureVecs() {
+    if (_tmpLook || typeof THREE === 'undefined') return;
+    _tmpLook = new THREE.Vector3();
+    _tmpFwd  = new THREE.Vector3();
+    _tmpRgt  = new THREE.Vector3();
+    _tmpCam  = new THREE.Vector3();
+    _tmpSh   = new THREE.Vector3();
+    _tmpTgt  = new THREE.Vector3();
+    _tmpBack = new THREE.Vector3();
+    _tmpHit  = new THREE.Vector3();
+    _tmpRay  = new THREE.Ray();
+  }
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  function isTouchEnv() {
+    return document.body.classList.contains('vm-phone') ||
+           document.body.classList.contains('vm-tablet') ||
+           (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+
+  function getZone(x, z) {
+    for (let i = 0; i < OP_FLOOR_ZONES.length; i++) {
+      const zn = OP_FLOOR_ZONES[i];
+      if (x >= zn.xMin && x <= zn.xMax && z >= zn.zMin && z <= zn.zMax) return zn;
+    }
+    return OP_FLOOR_ZONES[OP_FLOOR_ZONES.length - 1];
+  }
+
+  function findNearestFloorBelow(x, z, maxY) {
+    const zn = getZone(x, z);
+    let bestEL = zn.els[0];
+    for (let i = 0; i < zn.els.length; i++) {
+      const fy = zn.els[i] + zn.off;
+      if (fy <= maxY + 0.05) bestEL = zn.els[i];
+    }
+    return { el: bestEL, y: +(bestEL + zn.off).toFixed(3), zone: zn };
+  }
+
+  function ensureAABBs() {
+    if (typeof machineAABBs !== 'undefined' && Array.isArray(machineAABBs) && machineAABBs.length > 0) return machineAABBs;
+    if (typeof computeAABBs === 'function') { try { computeAABBs(); } catch (e) {} }
+    return (typeof machineAABBs !== 'undefined' && Array.isArray(machineAABBs)) ? machineAABBs : [];
+  }
+
+  function isSolidBlocker(entry, footY) {
+    if (!entry || !entry.box) return false;
+    const b = entry.box;
+    const sx = b.max.x - b.min.x;
+    const sy = b.max.y - b.min.y;
+    const sz = b.max.z - b.min.z;
+    if (sx > 30 && sz > 30) return false;
+    if (sy < 0.30 && Math.max(sx, sz) > 3.5) return false;
+    if (sx < 0.05 && sz < 0.05) return false;
+    if (b.max.y <= footY + 0.48 || b.min.y >= footY + 1.65) return false;
+    return true;
+  }
+
+  function isSpotBlocked(cx, footY, cz, rad) {
+    if (S.noClip) return false;
+    const list = ensureAABBs();
+    if (!list.length) return false;
+    const r = rad != null ? rad : S.radius;
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
+      const b = e && e.box;
+      if (!b) continue;
+      if (cx + r <= b.min.x || cx - r >= b.max.x || cz + r <= b.min.z || cz - r >= b.max.z) continue;
+      if (isSolidBlocker(e, footY)) return true;
+    }
+    return false;
+  }
+
+  function clipCamDist(origin, dir, maxDist) {
+    if (S.noClip || !dir) return maxDist;
+    const list = ensureAABBs();
+    if (!list.length) return maxDist;
+    ensureVecs();
+    _tmpRay.set(origin, dir);
+    let best = maxDist;
+    for (let i = 0; i < list.length; i++) {
+      const b = list[i] && list[i].box;
+      if (!b) continue;
+      const sx = b.max.x - b.min.x, sy = b.max.y - b.min.y, sz = b.max.z - b.min.z;
+      if (sx > 30 && sz > 30) continue;
+      if (sy < 0.30 && Math.max(sx, sz) > 3.5) continue;
+      const cX = (b.min.x + b.max.x) * 0.5, cY = (b.min.y + b.max.y) * 0.5, cZ = (b.min.z + b.max.z) * 0.5;
+      const dx = cX - origin.x, dy = cY - origin.y, dz = cZ - origin.z;
+      const maxHalf = Math.max(sx, sy, sz) * 0.8 + maxDist + 1.0;
+      if (dx * dx + dy * dy + dz * dz > maxHalf * maxHalf) continue;
+      const res = _tmpRay.intersectBox(b, _tmpHit);
+      if (res) {
+        const d = res.distanceTo(origin);
+        if (d > 0.25 && d < best) best = d;
+      }
+    }
+    return Math.max(0.9, best < maxDist ? best - 0.38 : maxDist);
+  }
+
+  function buildOperatorAvatar() {
+    const sc = gScene();
+    if (S.avatar || typeof THREE === 'undefined' || !sc) return S.avatar;
+    const root = new THREE.Group();
+    root.name = 'PRO210_OPERATOR_AVATAR';
+    root.userData.noPick = true;
+    root.userData.noTowerRot = true;
+
+    const mBoot  = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78 });
+    const mPants = new THREE.MeshStandardMaterial({ color: 0x1f3a5f, roughness: 0.80 });
+    const mVest  = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.55 });
+    const mStrip = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.45, emissive: 0x94a3b8, emissiveIntensity: 0.18 });
+    const mSkin  = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.65 });
+    const mHat   = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.32, metalness: 0.12 });
+    const mVisor = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.30 });
+    const mLamp  = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const mRing  = new THREE.MeshBasicMaterial({ color: 0x1f4e79, side: THREE.DoubleSide, transparent: true, opacity: 0.68, depthWrite: false });
+
+    const mk = (geo, mat, px, py, pz) => {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(px, py, pz);
+      m.userData.noPick = true;
+      m.castShadow = false;
+      m.receiveShadow = false;
+      return m;
+    };
+
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.48, 28), mRing);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.03;
+    ring.userData.noPick = true;
+    root.add(ring);
+
+    const legL = new THREE.Group(); legL.position.set(-0.12, 0.82, 0);
+    legL.add(mk(new THREE.BoxGeometry(0.16, 0.68, 0.18), mPants, 0, -0.34, 0));
+    legL.add(mk(new THREE.BoxGeometry(0.17, 0.14, 0.26), mBoot, 0, -0.75, -0.04));
+    const legR = new THREE.Group(); legR.position.set(0.12, 0.82, 0);
+    legR.add(mk(new THREE.BoxGeometry(0.16, 0.68, 0.18), mPants, 0, -0.34, 0));
+    legR.add(mk(new THREE.BoxGeometry(0.17, 0.14, 0.26), mBoot, 0, -0.75, -0.04));
+    root.add(legL, legR);
+
+    const torso = new THREE.Group(); torso.position.set(0, 1.12, 0);
+    torso.add(mk(new THREE.BoxGeometry(0.44, 0.58, 0.26), mVest, 0, 0, 0));
+    torso.add(mk(new THREE.BoxGeometry(0.46, 0.055, 0.28), mStrip, 0, -0.10, 0));
+    torso.add(mk(new THREE.BoxGeometry(0.46, 0.055, 0.28), mStrip, 0, 0.08, 0));
+    torso.add(mk(new THREE.BoxGeometry(0.06, 0.58, 0.28), mStrip, -0.13, 0, 0));
+    torso.add(mk(new THREE.BoxGeometry(0.06, 0.58, 0.28), mStrip, 0.13, 0, 0));
+    torso.add(mk(new THREE.BoxGeometry(0.08, 0.14, 0.06), mVisor, 0.25, -0.20, 0.04));
+    root.add(torso);
+
+    const armL = new THREE.Group(); armL.position.set(-0.29, 1.35, 0);
+    armL.add(mk(new THREE.BoxGeometry(0.12, 0.52, 0.13), mVest, 0, -0.22, 0));
+    armL.add(mk(new THREE.BoxGeometry(0.10, 0.11, 0.10), mSkin, 0, -0.51, 0));
+    const armR = new THREE.Group(); armR.position.set(0.29, 1.35, 0);
+    armR.add(mk(new THREE.BoxGeometry(0.12, 0.52, 0.13), mVest, 0, -0.22, 0));
+    armR.add(mk(new THREE.BoxGeometry(0.10, 0.11, 0.10), mSkin, 0, -0.51, 0));
+    root.add(armL, armR);
+
+    const head = new THREE.Group(); head.position.set(0, 1.56, 0);
+    head.add(mk(new THREE.SphereGeometry(0.14, 14, 12), mSkin, 0, 0, 0));
+    head.add(mk(new THREE.BoxGeometry(0.18, 0.045, 0.06), mVisor, 0, 0.015, -0.12));
+    head.add(mk(new THREE.CylinderGeometry(0.145, 0.165, 0.11, 14), mHat, 0, 0.11, 0));
+    head.add(mk(new THREE.BoxGeometry(0.24, 0.025, 0.22), mHat, 0, 0.065, -0.09));
+    head.add(mk(new THREE.BoxGeometry(0.06, 0.045, 0.04), mLamp, 0, 0.12, -0.165));
+    root.add(head);
+
+    const lamp = new THREE.PointLight(0xfffbeb, 0, 18, 1.4);
+    lamp.position.set(0, 1.66, -0.35);
+    root.add(lamp);
+
+    const coneGeo = new THREE.ConeGeometry(1.6, 5.5, 14, 1, true);
+    coneGeo.translate(0, -2.75, 0);
+    coneGeo.rotateX(Math.PI / 2);
+    const lampCone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
+      color: 0xfef9c3, transparent: true, opacity: 0.10, depthWrite: false, side: THREE.DoubleSide
+    }));
+    lampCone.position.set(0, 1.66, -0.22);
+    lampCone.visible = false;
+    lampCone.userData.noPick = true;
+    root.add(lampCone);
+
+    root.visible = false;
+    sc.add(root);
+    S.avatar = root;
+    S.parts = { legL, legR, armL, armR, torso, head, ring };
+    S.lamp = lamp;
+    S.lampCone = lampCone;
+    return root;
+  }
+
+  function buildUI() {
+    if (S.uiBuilt) return;
+    const host = document.getElementById('view-3d');
+    if (!host) return;
+    S.uiBuilt = true;
+
+    const pill = document.createElement('button');
+    pill.id = 'p210-entry-pill';
+    pill.type = 'button';
+    pill.textContent = 'Đi bộ GTA (G)';
+    pill.title = 'Bật Chế độ Người Vận Hành kiểu GTA (WASD / Joystick)';
+    pill.onclick = () => API.toggle();
+    host.appendChild(pill);
+
+    const ch = document.createElement('div');
+    ch.id = 'p210-crosshair';
+    host.appendChild(ch);
+
+    const hud = document.createElement('div');
+    hud.id = 'p210-hud';
+    hud.innerHTML =
+      '<div class="p210-row">' +
+        '<span class="p210-badge" id="p210-zone-lbl">Sân / Hành lang</span>' +
+        '<select id="p210-floor-sel" title="Chọn nhanh tầng sàn đứng"></select>' +
+        '<button type="button" class="p210-btn" onclick="window.PRO210_OP.stepFloor(-1)" title="Xuống 1 tầng (Q)">↓ Tầng</button>' +
+        '<button type="button" class="p210-btn" onclick="window.PRO210_OP.stepFloor(1)" title="Lên 1 tầng (E)">↑ Tầng</button>' +
+        '<span class="p210-badge tgt" id="p210-pos-lbl">X 0 · Z 0 • EL.+0.0m</span>' +
+        '<span class="p210-badge tgt" id="p210-tgt-lbl" style="display:none;"></span>' +
+      '</div>' +
+      '<div class="p210-row">' +
+        '<button type="button" class="p210-btn on" id="p210-cam-btn" onclick="window.PRO210_OP.toggleCam()" title="Đổi góc nhìn GTA thứ 3 / Mắt người 1.65m (V)">Góc nhìn: GTA (V)</button>' +
+        '<button type="button" class="p210-btn on" id="p210-clip-btn" onclick="window.PRO210_OP.toggleNoClip()" title="Bật/Tắt va chạm chặn máy & tường (N)">Va chạm: BẬT (N)</button>' +
+        '<button type="button" class="p210-btn" id="p210-lamp-btn" onclick="window.PRO210_OP.toggleLight()" title="Bật/Tắt đèn pin đội mũ (L)">Đèn (L)</button>' +
+        '<button type="button" class="p210-btn" id="p210-joy-btn" onclick="window.PRO210_OP.toggleJoy()" title="Hiện/Ẩn cần điều khiển ảo">Joystick</button>' +
+        '<button type="button" class="p210-btn" onclick="window.PRO210_OP.jumpToSelected()" title="Nhảy đứng sàn trước thiết bị đang chọn">Tới mã đang chọn</button>' +
+        '<label class="p210-chk" title="Khi tìm mã thiết bị, nhân vật tự nhảy đứng sàn trước mặt máy"><input type="checkbox" id="p210-follow-chk" checked onchange="window.PRO210_OP.setFollowOnSearch(this.checked)"> Tìm → Đứng sàn</label>' +
+        '<button type="button" class="p210-btn exit" onclick="window.PRO210_OP.exit()" title="Thoát về góc nhìn Orbit (Esc)">Thoát (Esc)</button>' +
+      '</div>' +
+      '<div class="p210-hint">PC: <b>WASD</b> / mũi tên đi · <b>Shift</b> chạy · <b>Kéo chuột</b> xoay 360° · <b>Cuộn</b> gần/xa · <b>Space</b> nhảy · <b>Q/E</b> đổi tầng · <b>V</b> GTA/Mắt · <b>N</b> xuyên tường · <b>L</b> đèn</div>';
+    host.appendChild(hud);
+
+    const jw = document.createElement('div');
+    jw.id = 'p210-joy-wrap';
+    jw.innerHTML = '<div id="p210-joy-knob">ĐI</div>';
+    host.appendChild(jw);
+    const knob = jw.querySelector('#p210-joy-knob');
+
+    const updateJoy = (clientX, clientY) => {
+      const r = jw.getBoundingClientRect();
+      const cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.5;
+      const maxR = r.width * 0.40;
+      let ox = clientX - cx, oy = clientY - cy;
+      const d = Math.hypot(ox, oy);
+      if (d > maxR) { ox = ox / d * maxR; oy = oy / d * maxR; }
+      joy.dx = ox / maxR;
+      joy.dy = oy / maxR;
+      joy.sprint = (d / maxR) > 0.80;
+      knob.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, 0)`;
+      knob.textContent = joy.sprint ? 'CHẠY' : 'ĐI';
+      jw.classList.toggle('sprint', joy.sprint);
+      window.__p69Act = performance.now();
+    };
+    const resetJoy = () => {
+      joy.id = null; joy.dx = 0; joy.dy = 0; joy.sprint = false;
+      knob.style.transform = 'translate3d(0,0,0)';
+      knob.textContent = 'ĐI';
+      jw.classList.remove('sprint');
+    };
+    jw.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      joy.id = e.pointerId;
+      try { jw.setPointerCapture(e.pointerId); } catch (_) {}
+      updateJoy(e.clientX, e.clientY);
+    }, { passive: false });
+    jw.addEventListener('pointermove', e => {
+      if (joy.id !== e.pointerId) return;
+      e.preventDefault(); e.stopPropagation();
+      updateJoy(e.clientX, e.clientY);
+    }, { passive: false });
+    jw.addEventListener('pointerup', e => { if (joy.id === e.pointerId) resetJoy(); });
+    jw.addEventListener('pointercancel', e => { if (joy.id === e.pointerId) resetJoy(); });
+
+    const mp = document.createElement('div');
+    mp.id = 'p210-mob-pad';
+    mp.innerHTML =
+      '<button type="button" onclick="window.PRO210_OP.stepFloor(1)">↑ Tầng</button>' +
+      '<button type="button" onclick="window.PRO210_OP.stepFloor(-1)">↓ Tầng</button>' +
+      '<button type="button" id="p210-m-cam" onclick="window.PRO210_OP.toggleCam()">GTA / 1st</button>' +
+      '<button type="button" onclick="window.PRO210_OP.jump()">Nhảy</button>' +
+      '<button type="button" id="p210-m-clip" onclick="window.PRO210_OP.toggleNoClip()">Va chạm</button>';
+    host.appendChild(mp);
+
+    bindLookControls();
+    refreshFloorDropdown();
+    syncHUD();
+  }
+
+  function bindLookControls() {
+    const wrap = document.getElementById('canvas-3d-wrap');
+    if (!wrap || wrap.__p210LookBound) return;
+    wrap.__p210LookBound = true;
+
+    wrap.addEventListener('pointerdown', e => {
+      if (!S.active) return;
+      if (joy.id === e.pointerId) return;
+      if (e.target && e.target.closest && e.target.closest('#p210-hud,#p210-joy-wrap,#p210-mob-pad,#p210-entry-pill')) return;
+      dragLook.active = true;
+      dragLook.id = e.pointerId;
+      dragLook.sx = dragLook.lx = e.clientX;
+      dragLook.sy = dragLook.ly = e.clientY;
+      dragLook.moved = 0;
+      window.__p69Act = performance.now();
+    }, { passive: true });
+
+    window.addEventListener('pointermove', e => {
+      if (!S.active || !dragLook.active || dragLook.id !== e.pointerId) return;
+      const dx = e.clientX - dragLook.lx;
+      const dy = e.clientY - dragLook.ly;
+      dragLook.lx = e.clientX;
+      dragLook.ly = e.clientY;
+      dragLook.moved += Math.abs(dx) + Math.abs(dy);
+      const sens = isTouchEnv() ? 0.0068 : 0.0046;
+      S.yaw -= dx * sens;
+      S.pitch = clamp(S.pitch - dy * sens, -1.15, 1.22);
+      window.__p69Act = performance.now();
+    }, { passive: true });
+
+    const endLook = e => {
+      if (!dragLook.active || (e && dragLook.id !== e.pointerId)) return;
+      dragLook.active = false;
+      dragLook.id = null;
+    };
+    window.addEventListener('pointerup', endLook, { passive: true });
+    window.addEventListener('pointercancel', endLook, { passive: true });
+
+    wrap.addEventListener('wheel', e => {
+      if (!S.active || S.camMode !== 'third') return;
+      e.preventDefault();
+      e.stopPropagation();
+      S.camDist = clamp(S.camDist + (e.deltaY > 0 ? 0.55 : -0.55), 1.8, 10.0);
+      window.__p69Act = performance.now();
+    }, { passive: false, capture: true });
+
+    window.addEventListener('keydown', e => {
+      if (!S.active) return;
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const kl = e.key.toLowerCase();
+      if (kl === 'w' || kl === 'a' || kl === 's' || kl === 'd' || e.key.startsWith('Arrow')) {
+        keys[kl] = true;
+        e.preventDefault();
+        window.__p69Act = performance.now();
+      } else if (e.key === 'Shift') {
+        keys.shift = true;
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        API.jump();
+      } else if (kl === 'v') {
+        API.toggleCam();
+      } else if (kl === 'n') {
+        API.toggleNoClip();
+      } else if (kl === 'l') {
+        API.toggleLight();
+      } else if (kl === 'q') {
+        API.stepFloor(-1);
+      } else if (kl === 'e') {
+        API.stepFloor(1);
+      } else if (kl === 'g') {
+        API.exit();
+      }
+    }, false);
+
+    window.addEventListener('keyup', e => {
+      const kl = e.key.toLowerCase();
+      keys[kl] = false;
+      if (e.key === 'Shift') keys.shift = false;
+    }, false);
+
+    window.addEventListener('blur', () => {
+      Object.keys(keys).forEach(k => keys[k] = false);
+      dragLook.active = false;
+    });
+  }
+
+  function refreshFloorDropdown() {
+    const sel = document.getElementById('p210-floor-sel');
+    if (!sel) return;
+    const zn = getZone(S.x, S.z);
+    const sig = zn.id + ':' + zn.els.join(',');
+    if (sel.dataset.sig !== sig) {
+      sel.dataset.sig = sig;
+      sel.innerHTML = zn.els.map(el =>
+        `<option value="${el}">EL.${el >= 0 ? '+' : ''}${el.toFixed(el % 1 === 0 ? 1 : 2)} m</option>`
+      ).join('');
+      sel.onchange = () => API.setFloor(parseFloat(sel.value));
+    }
+    let best = zn.els[0], bd = Infinity;
+    for (let i = 0; i < zn.els.length; i++) {
+      const d = Math.abs(zn.els[i] - S.floorEL);
+      if (d < bd) { bd = d; best = zn.els[i]; }
+    }
+    sel.value = String(best);
+  }
+
+  function syncHUD() {
+    document.body.classList.toggle('p210-op-on', S.active);
+    document.body.classList.toggle('p210-cam-first', S.active && S.camMode === 'first');
+    document.body.classList.toggle('p210-show-joy', S.active && S.showJoy);
+
+    const ctxB = document.getElementById('p210-ctx-btn');
+    if (ctxB) {
+      ctxB.classList.toggle('on', S.active);
+      ctxB.textContent = S.active ? 'Thoát GTA (G)' : 'Người 3D (G)';
+    }
+    const camB = document.getElementById('p210-cam-btn');
+    if (camB) camB.textContent = S.camMode === 'third' ? 'Góc nhìn: GTA (V)' : 'Góc nhìn: Mắt 1.65m (V)';
+    const mCam = document.getElementById('p210-m-cam');
+    if (mCam) mCam.textContent = S.camMode === 'third' ? 'GTA → 1st' : '1st → GTA';
+
+    const clipB = document.getElementById('p210-clip-btn');
+    if (clipB) {
+      clipB.textContent = S.noClip ? 'Xuyên tường: BẬT (N)' : 'Va chạm: BẬT (N)';
+      clipB.classList.toggle('on', !S.noClip);
+      clipB.classList.toggle('warn', S.noClip);
+    }
+    const mClip = document.getElementById('p210-m-clip');
+    if (mClip) {
+      mClip.textContent = S.noClip ? 'No-Clip' : 'Va chạm';
+      mClip.classList.toggle('on', !S.noClip);
+    }
+    const lampB = document.getElementById('p210-lamp-btn');
+    if (lampB) {
+      lampB.textContent = S.lightOn ? 'Đèn: BẬT (L)' : 'Đèn (L)';
+      lampB.classList.toggle('on', S.lightOn);
+    }
+    const joyB = document.getElementById('p210-joy-btn');
+    if (joyB) joyB.classList.toggle('on', S.showJoy);
+
+    const zLbl = document.getElementById('p210-zone-lbl');
+    if (zLbl) zLbl.textContent = S.zoneLabel;
+    const tLbl = document.getElementById('p210-tgt-lbl');
+    if (tLbl) {
+      if (S.lastTargetTag) { tLbl.style.display = 'inline-flex'; tLbl.textContent = 'Đang xem: ' + S.lastTargetTag; }
+      else tLbl.style.display = 'none';
+    }
+    const pLbl = document.getElementById('p210-pos-lbl');
+    if (pLbl) pLbl.textContent = `X ${S.x.toFixed(1)} · Z ${S.z.toFixed(1)} · EL.+${S.floorEL.toFixed(1)}m`;
+
+    const fChk = document.getElementById('p210-follow-chk');
+    if (fChk) fChk.checked = S.followOnSearch;
+
+    refreshFloorDropdown();
+  }
+
+  function applyCameraAndAvatar(dt, moving, speedRatio) {
+    const cam = gCamera();
+    if (!cam || typeof THREE === 'undefined') return;
+    ensureVecs();
+    const av = S.avatar || buildOperatorAvatar();
+    if (av) {
+      av.visible = S.active && S.camMode === 'third';
+      av.position.set(S.x, S.y, S.z);
+      av.rotation.y = S.yaw;
+      if (S.parts) {
+        if (moving) {
+          S.walkPhase += dt * (4.5 + speedRatio * 7.5);
+          const sw = Math.sin(S.walkPhase) * (0.28 + speedRatio * 0.34);
+          S.parts.legL.rotation.x =  sw;
+          S.parts.legR.rotation.x = -sw;
+          S.parts.armL.rotation.x = -sw * 0.8;
+          S.parts.armR.rotation.x =  sw * 0.8;
+          S.parts.torso.position.y = 1.12 + Math.abs(Math.sin(S.walkPhase * 2)) * 0.025;
+        } else {
+          S.parts.legL.rotation.x *= 0.82;
+          S.parts.legR.rotation.x *= 0.82;
+          S.parts.armL.rotation.x *= 0.82;
+          S.parts.armR.rotation.x *= 0.82;
+          S.parts.torso.position.y = 1.12 + Math.sin(performance.now() * 0.0025) * 0.008;
+        }
+        if (S.parts.ring) {
+          S.parts.ring.material.color.setHex(S.noClip ? 0xb7791f : 0x1f4e79);
+        }
+      }
+      if (S.lamp) S.lamp.intensity = S.lightOn ? 1.8 : 0;
+      if (S.lampCone) S.lampCone.visible = S.active && S.lightOn && S.camMode === 'third';
+    }
+
+    const cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+    const sy = Math.sin(S.yaw),   cy = Math.cos(S.yaw);
+    _tmpFwd.set(-sy, 0, -cy);
+    _tmpRgt.set(cy, 0, -sy);
+    _tmpLook.set(-sy * cp, sp, -cy * cp).normalize();
+
+    if (S.camMode === 'first') {
+      _tmpCam.set(S.x, S.y + S.eyeH, S.z);
+      _tmpTgt.copy(_tmpCam).addScaledVector(_tmpLook, 12.0);
+      cam.position.copy(_tmpCam);
+      cam.lookAt(_tmpTgt);
+    } else {
+      _tmpSh.set(S.x, S.y + 1.54, S.z).addScaledVector(_tmpRgt, 0.42);
+      _tmpBack.copy(_tmpLook).negate();
+      _tmpBack.y += 0.16;
+      _tmpBack.normalize();
+      const safeDist = clipCamDist(_tmpSh, _tmpBack, S.camDist);
+      _tmpCam.copy(_tmpSh).addScaledVector(_tmpBack, safeDist);
+      if (_tmpCam.y < S.y + 0.35) _tmpCam.y = S.y + 0.35;
+      _tmpTgt.copy(_tmpSh).addScaledVector(_tmpLook, 12.0);
+      cam.position.copy(_tmpCam);
+      cam.lookAt(_tmpTgt);
+    }
+  }
+
+  window.__p210OpTick = function (t, dt) {
+    if (!S.active) return;
+    ensureVecs();
+    const dTime = Math.min(dt || 0.016, 0.06);
+
+    let moveF = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0);
+    let moveR = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
+    if (joy.id !== null) {
+      moveF -= joy.dy;
+      moveR += joy.dx;
+    }
+    const mag = Math.hypot(moveF, moveR);
+    const moving = mag > 0.06;
+    const sprinting = !!(keys.shift || joy.sprint);
+    const speed = sprinting ? S.sprintSpeed : S.walkSpeed;
+
+    window.__p210OpMoving = moving || !S.grounded || dragLook.active;
+    if (moving) window.__p69Act = performance.now();
+
+    if (moving) {
+      const nf = moveF / Math.max(1, mag);
+      const nr = moveR / Math.max(1, mag);
+      const sy = Math.sin(S.yaw), cy = Math.cos(S.yaw);
+      const vx = (-sy * nf + cy * nr) * speed * dTime;
+      const vz = (-cy * nf - sy * nr) * speed * dTime;
+
+      const nx = clamp(S.x + vx, WORLD_BOUNDS.xMin, WORLD_BOUNDS.xMax);
+      const nz = clamp(S.z + vz, WORLD_BOUNDS.zMin, WORLD_BOUNDS.zMax);
+
+      if (!isSpotBlocked(nx, S.y, S.z, S.radius)) S.x = nx;
+      if (!isSpotBlocked(S.x, S.y, nz, S.radius)) S.z = nz;
+    }
+
+    const zn = getZone(S.x, S.z);
+    if (zn.label !== S.zoneLabel) {
+      S.zoneLabel = zn.label;
+      refreshFloorDropdown();
+    }
+    const targetFloorY = S.floorEL + zn.off;
+    if (!S.grounded || Math.abs(S.y - targetFloorY) > 0.02) {
+      S.vy -= 18.0 * dTime;
+      S.y += S.vy * dTime;
+      if (S.y <= targetFloorY) {
+        S.y = targetFloorY;
+        S.vy = 0;
+        S.grounded = true;
+      }
+      window.__p69Act = performance.now();
+    } else {
+      S.y = targetFloorY;
+    }
+
+    if (S.grounded && !zn.els.some(e => Math.abs(e - S.floorEL) < 0.15) && S.floorEL > 0) {
+      const nf = findNearestFloorBelow(S.x, S.z, S.y + 0.5);
+      S.floorEL = nf.el;
+      S.grounded = false;
+    }
+
+    applyCameraAndAvatar(dTime, moving, sprinting ? 1.0 : Math.min(1, mag));
+
+    const now = performance.now();
+    if (now - _hudPosTimer > 125) {
+      _hudPosTimer = now;
+      const pLbl = document.getElementById('p210-pos-lbl');
+      if (pLbl) pLbl.textContent = `X ${S.x.toFixed(1)} · Z ${S.z.toFixed(1)} · EL.+${S.floorEL.toFixed(1)}m`;
+      const zLbl = document.getElementById('p210-zone-lbl');
+      if (zLbl) zLbl.textContent = S.zoneLabel;
+    }
+  };
+
+  function findSafeStandPos(targetVec) {
+    const fl = findNearestFloorBelow(targetVec.x, targetVec.z, targetVec.y + 0.85);
+    const dyElev = Math.abs(targetVec.y - (fl.y + S.eyeH));
+    const radii = dyElev > 2.5 ? [4.8, 6.8, 9.0, 3.0] : [2.8, 3.8, 5.2, 2.0];
+    const baseDirs = [
+      [0, 1], [1, 0], [0, -1], [-1, 0],
+      [0.707, 0.707], [-0.707, 0.707], [0.707, -0.707], [-0.707, -0.707]
+    ];
+    let best = null;
+    for (let ri = 0; ri < radii.length; ri++) {
+      const r = radii[ri];
+      for (let di = 0; di < baseDirs.length; di++) {
+        const cx = clamp(targetVec.x + baseDirs[di][0] * r, WORLD_BOUNDS.xMin + 2, WORLD_BOUNDS.xMax - 2);
+        const cz = clamp(targetVec.z + baseDirs[di][1] * r, WORLD_BOUNDS.zMin + 2, WORLD_BOUNDS.zMax - 2);
+        const cf = findNearestFloorBelow(cx, cz, targetVec.y + 0.85);
+        if (!isSpotBlocked(cx, cf.y, cz, S.radius + 0.08)) {
+          best = { x: cx, y: cf.y, z: cz, el: cf.el, zone: cf.zone };
+          break;
+        }
+      }
+      if (best) break;
+    }
+    if (!best) {
+      best = { x: clamp(targetVec.x + 3.5, WORLD_BOUNDS.xMin, WORLD_BOUNDS.xMax), y: fl.y, z: clamp(targetVec.z + 3.5, WORLD_BOUNDS.zMin, WORLD_BOUNDS.zMax), el: fl.el, zone: fl.zone };
+    }
+    return best;
+  }
+
+  function teleportOperatorTo(targetVec, label, enterIfOff) {
+    if (!targetVec || typeof THREE === 'undefined') return;
+    if (enterIfOff && !S.active) API.enter(true);
+    if (!S.active) return;
+
+    const spot = findSafeStandPos(targetVec);
+    S.x = spot.x; S.y = spot.y; S.z = spot.z;
+    S.vy = 0; S.grounded = true;
+    S.floorEL = spot.el;
+    S.zoneLabel = spot.zone.label;
+    S.lastTargetTag = label || '';
+    S.lastTargetVec = targetVec.clone();
+
+    const dx = targetVec.x - S.x;
+    const dz = targetVec.z - S.z;
+    S.yaw = Math.atan2(-dx, -dz);
+    const hDist = Math.max(0.6, Math.hypot(dx, dz));
+    S.pitch = clamp(Math.atan2(targetVec.y - (S.y + S.eyeH), hDist), -1.05, 1.22);
+
+    clearAnim();
+    applyCameraAndAvatar(0.016, false, 0);
+    syncHUD();
+    window.__p69Act = performance.now();
+    if (typeof showToast === 'function' && label) {
+      showToast(`Đã đứng trên sàn EL.+${S.floorEL.toFixed(1)}m (${S.zoneLabel}) nhìn tới ${label}`);
+    }
+  }
+
+  const API = {
+    enter(silent) {
+      buildUI();
+      ensureVecs();
+      buildOperatorAvatar();
+      if (S.active) return;
+      if (typeof currentTab !== 'undefined' && currentTab !== '3d' && typeof switchTab === 'function') switchTab('3d');
+      const ctr = gControls();
+      if (ctr) ctr.enabled = false;
+      clearAnim();
+      if (typeof proTour !== 'undefined' && proTour.on && typeof proTourStop === 'function') proTourStop();
+
+      S.active = true;
+      window.__p210OpActive = true;
+      S.showJoy = isTouchEnv();
+      ensureAABBs();
+
+      const sel = gSelDev();
+      if (sel && typeof devPos3 === 'function') {
+        teleportOperatorTo(devPos3(sel), sel.tag, false);
+      } else {
+        S.x = 6.0; S.y = 0.4; S.z = 24.0;
+        S.floorEL = 0.0; S.vy = 0; S.grounded = true;
+        S.zoneLabel = getZone(S.x, S.z).label;
+        S.yaw = Math.atan2(-(20 - S.x), -(8 - S.z));
+        S.pitch = 0.04;
+      }
+      applyCameraAndAvatar(0.016, false, 0);
+      syncHUD();
+      window.__p69Act = performance.now();
+      if (!silent && typeof showToast === 'function') {
+        showToast('Chế độ Người GTA: BẬT · WASD/Joystick đi, Kéo xoay 360°, V đổi góc nhìn, Esc thoát');
+      }
+    },
+
+    exit(keepCam) {
+      if (!S.active) return;
+      S.active = false;
+      window.__p210OpActive = false;
+      window.__p210OpMoving = false;
+      Object.keys(keys).forEach(k => keys[k] = false);
+      joy.id = null; joy.dx = 0; joy.dy = 0; joy.sprint = false;
+      dragLook.active = false;
+      if (S.avatar) S.avatar.visible = false;
+      if (S.lampCone) S.lampCone.visible = false;
+      const ctr = gControls();
+      if (ctr) {
+        if (!keepCam && gCamera() && typeof THREE !== 'undefined' && ctr.target) {
+          ctr.target.set(S.x - Math.sin(S.yaw) * 8, S.y + 1.5, S.z - Math.cos(S.yaw) * 8);
+        }
+        ctr.enabled = true;
+        if (typeof ctr.update === 'function') ctr.update();
+      }
+      syncHUD();
+      window.__p69Act = performance.now();
+      if (typeof showToast === 'function') showToast('Đã thoát Chế độ Người GTA — trở về OrbitControls');
+    },
+
+    toggle() { S.active ? API.exit() : API.enter(); },
+
+    toggleCam() {
+      S.camMode = (S.camMode === 'third') ? 'first' : 'third';
+      applyCameraAndAvatar(0.016, false, 0);
+      syncHUD();
+      window.__p69Act = performance.now();
+    },
+
+    toggleNoClip() {
+      S.noClip = !S.noClip;
+      syncHUD();
+      if (typeof showToast === 'function') {
+        showToast(S.noClip ? 'Xuyên tường (No-Clip): BẬT — có thể đi xuyên vách/máy' : 'Va chạm: BẬT — chặn đi xuyên máy & tường');
+      }
+    },
+
+    toggleLight() {
+      S.lightOn = !S.lightOn;
+      applyCameraAndAvatar(0.016, false, 0);
+      syncHUD();
+      window.__p69Act = performance.now();
+    },
+
+    toggleJoy() {
+      S.showJoy = !S.showJoy;
+      syncHUD();
+    },
+
+    setFollowOnSearch(val) {
+      S.followOnSearch = !!val;
+      syncHUD();
+    },
+
+    jump() {
+      if (!S.active || !S.grounded) return;
+      S.vy = 6.2;
+      S.grounded = false;
+      window.__p69Act = performance.now();
+    },
+
+    setFloor(el) {
+      const zn = getZone(S.x, S.z);
+      S.floorEL = isFinite(el) ? el : 0;
+      S.y = S.floorEL + zn.off;
+      S.vy = 0; S.grounded = true;
+      applyCameraAndAvatar(0.016, false, 0);
+      syncHUD();
+      window.__p69Act = performance.now();
+    },
+
+    stepFloor(dir) {
+      const zn = getZone(S.x, S.z);
+      let idx = 0, bestD = Infinity;
+      for (let i = 0; i < zn.els.length; i++) {
+        const d = Math.abs(zn.els[i] - S.floorEL);
+        if (d < bestD) { bestD = d; idx = i; }
+      }
+      const nextIdx = clamp(idx + dir, 0, zn.els.length - 1);
+      if (nextIdx !== idx) API.setFloor(zn.els[nextIdx]);
+    },
+
+    jumpToSelected() {
+      const sel = gSelDev();
+      if (sel && typeof devPos3 === 'function') {
+        teleportOperatorTo(devPos3(sel), sel.tag, true);
+      } else if (S.lastTargetVec) {
+        teleportOperatorTo(S.lastTargetVec, S.lastTargetTag || 'Vị trí trước', true);
+      } else if (typeof showToast === 'function') {
+        showToast('Hãy tìm hoặc chọn 1 thiết bị trước.');
+      }
+    },
+
+    teleportTo: teleportOperatorTo,
+    getState() { return Object.assign({}, S, { avatar: undefined, parts: undefined, lamp: undefined, lampCone: undefined }); }
+  };
+
+  window.PRO210_OP = API;
+
+  function installHooks() {
+    if (S.hooksDone) return;
+    S.hooksDone = true;
+
+    if (typeof window.selectDevice === 'function' && !window.selectDevice.__p210Wrapped) {
+      const origSD = window.selectDevice;
+      const wrappedSD = function (d, fly) {
+        const opTakeOver = S.active && S.followOnSearch && fly !== false;
+        const res = origSD.call(this, d, opTakeOver ? false : fly);
+        if (opTakeOver && d && typeof devPos3 === 'function') {
+          teleportOperatorTo(devPos3(d), d.tag, false);
+        }
+        return res;
+      };
+      wrappedSD.__p210Wrapped = true;
+      window.selectDevice = wrappedSD;
+    }
+
+    if (typeof window.flyTo === 'function' && !window.flyTo.__p210Wrapped) {
+      const origFly = window.flyTo;
+      const wrappedFly = function (targetVec, dist) {
+        if (S.active && S.followOnSearch && !window.__p210BypassFly && targetVec && isFinite(targetVec.x)) {
+          teleportOperatorTo(targetVec, '', false);
+          return;
+        }
+        return origFly.apply(this, arguments);
+      };
+      wrappedFly.__p210Wrapped = true;
+      window.flyTo = wrappedFly;
+    }
+
+    if (typeof window.setCameraView === 'function' && !window.setCameraView.__p210Wrapped) {
+      const origView = window.setCameraView;
+      const wrappedView = function (mode) {
+        if (mode === 'walk') { API.enter(); return; }
+        if (S.active && (mode === 'iso' || mode === 'top' || mode === 'front' || mode === 'fit')) {
+          API.exit(true);
+        }
+        return origView.apply(this, arguments);
+      };
+      wrappedView.__p210Wrapped = true;
+      window.setCameraView = wrappedView;
+    }
+
+    if (typeof window.p18SetMode === 'function' && !window.p18SetMode.__p210Wrapped) {
+      const origMode = window.p18SetMode;
+      const wrappedMode = function (m, save) {
+        const r = origMode.apply(this, arguments);
+        if (S.active) { S.showJoy = isTouchEnv(); syncHUD(); }
+        return r;
+      };
+      wrappedMode.__p210Wrapped = true;
+      window.p18SetMode = wrappedMode;
+    }
+  }
+
+  function boot() {
+    buildUI();
+    installHooks();
+    setTimeout(installHooks, 700);
+    setTimeout(installHooks, 2000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 350));
+  else setTimeout(boot, 350);
+})();
+</script>
+
 
 <!-- ===== THAI VIET ELECTRICAL AI COPILOT v2 + BILINGUAL VI/EN SWITCHER ===== -->
 <style>
@@ -57105,7 +58281,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'SUPPER 2.0 (PRO 209) • 17-Zone 3D • Rev19 • OT 10.11.10 • Vision 📷',
+      sub: 'SUPPER 2.1 (PRO 210) • GTA 3D • 17-Zone • OT 10.11.10 • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -57141,7 +58317,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
       title: '🤖 Thai Viet Electrical AI Copilot v3',
-      sub: 'SUPPER 2.0 (PRO 209) • 17-Zone 3D • 31 Handbooks • Vision 📷 & Voice 🎙️',
+      sub: 'SUPPER 2.1 (PRO 210) • GTA 3D • 31 Handbooks • Vision 📷 & Voice 🎙️',
       mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
@@ -57438,6 +58614,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('SUPPER 2.1 (PRO 210) Highlights: Operator GTA 3D Mode (key G / mobile pill "Đi bộ GTA (G)") — 3rd-person 1.75m engineer avatar (hard hat + headlamp L, reflective vest, anti-clipping camera) + 1st-person 1.65m eye view (V), default collision ON against machineAABBs + No-Clip toggle (N) + OP_FLOOR_ZONES floor snapping across TW1/TW2/Boiler/Pre-Mix/Yard (Q/E floor step, Space jump), Mobile/Tablet Multi-Touch Virtual Joystick + 360° touch look + floating pad, Search-to-Teleport facing selected machine, accessible to Admin/User/Guest.');
       out.push('SUPPER 2.0 (PRO 209) Highlights: Fixed 103/110 floating/misaligned 3D equipment points across WP1-WP6 (TW2 CN3.2 36 pts, CN7 Liquid 13 pts, TW1 CN3.1 38 pts, CN1.1 Pre-Mix & Silos 16 pts, concrete plinths EL.+1.10m for outdoor M&E panels), Unified 17-Zone 3D Spotlight + 9-Zone / 45-Route 3D Material Flow, Boiler CN7 Direct 3D, Antaco Power Flow Simulator (PRO 182), Blackscreen Mobile Fix (PRO 181), WebP 26 drawings (~8 MB fast mobile load).');
       out.push('TW2 PRO 179 Finalized (1:1 TW1 ↔ TW2): 2,291 total devices, 1,223 I/O, 1,925 wires, 5 ACBs (MDB1-3 + MDB2/3-TW2), 10 Pellet lines (FM1+FM2 L1-L5), 342 TW2 feeders (5,126.27 kW), 178 slide valves + 43 new 3D field units (T2-BD2945, T2-LP2101..2116, T2-PD2101..2504, T2-LIFT2A/2B, T2-OS2157/OC2256/OB2156, 2x bulk trucks), 0 legacy 1xxx codes.');
       out.push('OT Network Plan (PRO 178 — 10.11.10.0/24, 110 nodes, 0 conflicts): PCCB1 10.11.10.11, PLC-SILO 10.11.10.12, PCCB2 10.11.10.21, 7 Managed Switches 10.11.10.241-.247 (replaces legacy 192.168.10.x).');
@@ -60012,6 +61189,33 @@ body.vm-phone #tvc-ai-fab {
   bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   left: 12px !important;
   right: auto !important;
+}
+/* PRO 210 GTA 3D Operator Mode — prevent FAB overlap with Virtual Joystick & harmonize Light BI palette */
+body.p210-op-on #tvc-ai-fab {
+  display: none !important;
+}
+body.light-mode #p210-entry-pill {
+  background: linear-gradient(135deg, #1B3A6B 0%, #2F66B0 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(27, 58, 107, 0.28) !important;
+}
+body.light-mode #p210-hud {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #1F2937 !important;
+  border: 1.5px solid #2F66B0 !important;
+  box-shadow: 0 8px 24px rgba(27, 58, 107, 0.18) !important;
+}
+body.light-mode #p210-mob-pad button {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #1B3A6B !important;
+  border: 1px solid #B7D4F2 !important;
+  box-shadow: 0 4px 12px rgba(27, 58, 107, 0.14) !important;
+}
+body.light-mode #p210-mob-pad button.on {
+  background: #1B3A6B !important;
+  color: #FFFFFF !important;
+  border-color: #1B3A6B !important;
 }
 body.light-mode #tvc-ai-drawer,
 body.light-mode #p143-ai-drawer {
