@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 28,
-  "apkVersionName": "1.79.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.79.0/ThaiVietEquipment-v1.79.0.apk",
-  "apkNotes": "Thai Viet Equipment v1.79.0 (Đồng bộ PRO 179 — TW1↔TW2 1:1 Hoàn chỉnh • +43 Thiết bị 3D • 165 mã ITEM Rev19 • Mạng OT 10.11.10.0/24 • Nút Đồng bộ toàn bộ 1 chạm) — Nâng cấp toàn bộ 2.291 thiết bị / 1.223 I/O / 1.925 dây / 5 ACB (MDB1–3 + MDB2/3-TW2) / 10 chuyền ép viên FM1+FM2; thêm 43 cụm thiết bị 3D Tháp 2; chuẩn hóa IP OT 10.11.10.0/24 (110 node); bổ sung nút Đồng bộ toàn bộ 1 chạm + tự đồng bộ lại khi có mạng; sửa 68 lỗi xuống dòng & khối PRO 165 bản gốc; bảo toàn Server RBAC v14 & AI Copilot v3.",
-  "htmlVersion": 179,
-  "htmlLabel": "PRO 179 (3D Equipment Complete TW1↔TW2 1:1 • Rev19 ITEM • OT 10.11.10.0/24 • Unified Sync)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v1.79.0/TFG_TW1_TW2_PRO179_UNIFIED_SYNC.html",
-  "htmlNotes": "Đồng bộ trọn gói PRO 173–179 từ NotebookLM/Gemini: TW1↔TW2 1:1 (2.291 thiết bị, 5 ACB, 10 chuyền ép viên, +43 thiết bị 3D Tháp 2, 178 van đáy bin thẳng hàng), 165 mã ITEM Rev19, mạng OT 10.11.10.0/24 (110 node), nút Đồng bộ toàn bộ 1 chạm & tự đồng bộ lại khi có mạng, Server RBAC v14 & AI Copilot v3."
+  "apkVersionCode": 29,
+  "apkVersionName": "2.0.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.0.0/ThaiVietEquipment-v2.0.0-SUPPER-2.0.apk",
+  "apkNotes": "Thai Viet Equipment v2.0.0 — SUPPER 2.0 (PRO 209) — Nhẹ hơn 33% (~8.6 MB nhờ tối ưu 26 bản vẽ WebP, mượt vượt trội trên điện thoại Android & iOS) + Sửa lỗi màn hình đen Mobile (PRO 181) + Mô phỏng nguồn Antaco 6 MBA/MSB (PRO 182) + Spotlight 17 phân khu & Dòng liệu 9 khu/45 tuyến (SUPPER 1.2) + Nhà Lò hơi CN7 3D trực tiếp (PRO 197) + Hiệu chỉnh 103/110 điểm thiết bị 3D lơ lửng trên TW2/CN7/TW1/CN1.1 & bệ bê tông tủ M&E (PRO 209) + Hợp nhất hoàn hảo Server RBAC v14 (vô hiệu hóa xung đột PRO 183 cục bộ), AI Copilot v3 & Downtime 17 cột.",
+  "htmlVersion": 209,
+  "htmlLabel": "SUPPER 2.0 (PRO 209 — 103/110 3D Fixes • 17-Zone Spotlight • 45-Route Flow • WebP Light • Server RBAC v14)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.0.0/TFG_TW1_TW2_SUPPER_2.0_TVC_APP.html",
+  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.0 (PRO 209) lên Android & iOS: tối ưu 26 bản vẽ WebP giảm 33% dung lượng (~8.6 MB), PRO 181 sửa màn hình đen điện thoại, PRO 182 mô phỏng nguồn Antaco, PRO 195–197 Spotlight toàn chuyền & Lò hơi CN7 3D, SUPPER 1.2 Spotlight 17 phân khu + Dòng liệu 45 tuyến, PRO 209 khớp 103/110 điểm 3D lơ lửng + hợp nhất trọn vẹn Server RBAC v14 & AI Copilot v3."
 }

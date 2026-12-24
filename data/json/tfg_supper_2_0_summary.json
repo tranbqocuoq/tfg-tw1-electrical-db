@@ -1,0 +1,27 @@
+{
+  "appVersion": "2.0.0",
+  "sourceVersion": "SUPPER 2.0 (PRO 209)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.0.html",
+  "syncedAt": "2026-12-24T07:15:00Z",
+  "highlights": {
+    "mobileOptimization": "Converted 26 embedded CAD drawings to WebP (app HTML reduced from 12.5 MB to ~8.5 MB) + PRO 181 Blackscreen Mobile Fix + PRO 184/186 PC-to-Mobile Sync",
+    "new3DEngines": [
+      "PRO 180 TW2 Twin Inspector & Wire Trace",
+      "PRO 182 Antaco 6-Transformer / MSB Power Flow Simulator",
+      "PRO 185 High-Detail OEM 3D Equipment Shapes",
+      "PRO 195 Full-Line 3D Spotlight & Boiler CN7 Integration",
+      "PRO 197 Direct 3D Boiler House CN7",
+      "SUPPER 1.2 Unified 17-Zone 3D Spotlight + 9-Zone / 45-Route 3D Material Flow",
+      "SUPPER 2.0 (PRO 209) 103/110 Floating & Misaligned 3D Points Fixed (WP1-WP6)"
+    ],
+    "workPackages": {
+      "WP1_Tower2_CN32": "36 pts (T2-SV-LOAD1/2, 14 T2-SV-S2P01..21, 8 SC137, 10 SC260, 10 legacy 1xxx->2xxx)",
+      "WP2_CN7_Liquid": "13 pts (FATS11-14, FATD11-12, LP1101-1105 aligned to X=-3.35..+0.85m)",
+      "WP3_Tower1_CN31": "38 pts (SP-PD1127-1527, PP1122-1522, HI/LO.PS1121-1521, Extruder, LP1115/1116)",
+      "WP4_CN11_PreMix_Silos": "16 pts (HI/LO.PX01, PD1108, LIME01-04, PB1332->PB1328)",
+      "WP5_Outdoor_ME_Plinths": "5 outdoor M&E panels grounded with concrete plinths at EL.+1.10m",
+      "WP6_Version_Audit": "SUPPER 2.0 (PRO 209) metadata & 5-step validation"
+    },
+    "enterpriseSecurity": "Server-side RBAC v14 (PRO 183 local PIN neutralized and unified into TVC Enterprise Token Auth + p183Rbac shim)"
+  }
+}

@@ -388,7 +388,7 @@ const copilotBlock = `
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'PRO 179 • TW1↔TW2 1:1 • Rev19 ITEM • OT 10.11.10 • Vision 📷',
+      sub: 'SUPPER 2.0 (PRO 209) • 17-Zone 3D • Rev19 • OT 10.11.10 • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -424,7 +424,7 @@ const copilotBlock = `
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
       title: '🤖 Thai Viet Electrical AI Copilot v3',
-      sub: 'PRO 170 • 9-Source RAG • 31 Handbooks • Vision 📷 & Voice 🎙️',
+      sub: 'SUPPER 2.0 (PRO 209) • 17-Zone 3D • 31 Handbooks • Vision 📷 & Voice 🎙️',
       mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
@@ -721,6 +721,7 @@ const copilotBlock = `
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('SUPPER 2.0 (PRO 209) Highlights: Fixed 103/110 floating/misaligned 3D equipment points across WP1-WP6 (TW2 CN3.2 36 pts, CN7 Liquid 13 pts, TW1 CN3.1 38 pts, CN1.1 Pre-Mix & Silos 16 pts, concrete plinths EL.+1.10m for outdoor M&E panels), Unified 17-Zone 3D Spotlight + 9-Zone / 45-Route 3D Material Flow, Boiler CN7 Direct 3D, Antaco Power Flow Simulator (PRO 182), Blackscreen Mobile Fix (PRO 181), WebP 26 drawings (~8 MB fast mobile load).');
       out.push('TW2 PRO 179 Finalized (1:1 TW1 ↔ TW2): 2,291 total devices, 1,223 I/O, 1,925 wires, 5 ACBs (MDB1-3 + MDB2/3-TW2), 10 Pellet lines (FM1+FM2 L1-L5), 342 TW2 feeders (5,126.27 kW), 178 slide valves + 43 new 3D field units (T2-BD2945, T2-LP2101..2116, T2-PD2101..2504, T2-LIFT2A/2B, T2-OS2157/OC2256/OB2156, 2x bulk trucks), 0 legacy 1xxx codes.');
       out.push('OT Network Plan (PRO 178 — 10.11.10.0/24, 110 nodes, 0 conflicts): PCCB1 10.11.10.11, PLC-SILO 10.11.10.12, PCCB2 10.11.10.21, 7 Managed Switches 10.11.10.241-.247 (replaces legacy 192.168.10.x).');
       if (window.TFG_MASTER_MAP && window.TFG_MASTER_MAP.totals) {

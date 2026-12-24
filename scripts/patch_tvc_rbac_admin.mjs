@@ -58,6 +58,7 @@ body.tvc-no-ops #pro-btn-sim,
 body.tvc-no-ops .pro-lines,
 body.tvc-no-ops #p84-grp-ops,
 body.tvc-no-ops #p84-m-ops,
+body.tvc-no-ops #p184-dock-antaco,
 body.tvc-no-ops #p84-ctx-pop button[onclick*="'ops'"],
 body.tvc-no-ops button[onclick*="p148Toggle"],
 body.tvc-no-ops button[onclick*="p148Trigger"],
@@ -265,6 +266,10 @@ const p143Replacements = [
     "function tickIdleWatchdog() { if (window.tvcRbac) return;"
   ],
   [
+    "if (window.__PRO183_RBAC_LOADED) return;",
+    "if (window.__PRO183_RBAC_LOADED) return; return; /* Disabled: TVC Enterprise Server Token RBAC v14 owns auth & p183Rbac shim */"
+  ],
+  [
     "  var P153_GROUPS = [\n    { id: 'A', short: 'A. Camera',    title: 'A. Góc nhìn & Camera' },",
     "  var P153_GROUPS = [\n    { id: 'ACC', short: '👤 Tài khoản', title: 'Tài khoản, Thiết bị & Phân quyền' },\n    { id: 'A', short: 'A. Camera',    title: 'A. Góc nhìn & Camera' },"
   ],
@@ -273,8 +278,8 @@ const p143Replacements = [
     "    built: false,\n    open: false,\n    group: 'ACC',"
   ],
   [
-    "    if (st.cloudsAvail) {\n      items.push({\n        g: 'B', id: 'dsp-cloud', name: 'Mây & Bầu trời', kw: 'may bau troi sky clouds pro155',\n        badge: st.cloudsOn ? 'BẬT' : 'TẮT', state: st.cloudsOn ? 'on' : 'off',\n        run: function () { p153Call('p155ToggleClouds'); }\n      });\n    }\n    return items;",
-    "    if (st.cloudsAvail) {\n      items.push({\n        g: 'B', id: 'dsp-cloud', name: 'Mây & Bầu trời', kw: 'may bau troi sky clouds pro155',\n        badge: st.cloudsOn ? 'BẬT' : 'TẮT', state: st.cloudsOn ? 'on' : 'off',\n        run: function () { p153Call('p155ToggleClouds'); }\n      });\n    }\n    if (window.tvcRbac && typeof window.tvcRbac.filterP153Items === 'function') {\n      items = window.tvcRbac.filterP153Items(items, p153Close);\n    }\n    return items;"
+    "    return items;\n  }\n\n  function p153EnsureSheetDOM() {",
+    "    if (window.tvcRbac && typeof window.tvcRbac.filterP153Items === 'function') {\n      items = window.tvcRbac.filterP153Items(items, p153Close);\n    }\n    return items;\n  }\n\n  function p153EnsureSheetDOM() {"
   ],
   [
     "      var showClip = (gr.id === 'A') && (!q || p153Norm('cat mat phang clip truc x cao do y').indexOf(q) !== -1);\n      if (!matched.length && !showClip) return;",
@@ -513,6 +518,7 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
 
   const FN_TO_PERM = {
     toggleMDB: 'perm_ops', toggleEstop: 'perm_ops', proToggleSim: 'perm_ops', proToggleLine: 'perm_ops', p173ToggleLineTW2: 'perm_ops', p84SafetyExecute: 'perm_ops',
+    p182Act: 'perm_ops', p182ToggleMsb: 'perm_ops', p182Set: 'perm_ops', p182ToggleSimPanel: 'perm_ops',
     p146SetValveMode: 'perm_ops', p148ToggleRun: 'perm_ops', p148ToggleAuto: 'perm_ops', p148SetMode: 'perm_ops',
     p148SetSlider: 'perm_ops', p148ToggleValve: 'perm_ops', p148ToggleFault: 'perm_ops', p148TriggerBlowdown: 'perm_ops',
     p148ResetNormal: 'perm_ops', p149AckOne: 'perm_ops', p149AckAll: 'perm_ops', p149ClearAlarms: 'perm_ops',
@@ -1830,6 +1836,21 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
     logout: logout, validateSession: validateSessionRemote,
     loadSessions: loadSessions, syncAll: syncAllFeatures, filterP153Items: filterP153Items,
     renderSettingsAccountSection: renderSettingsAccountSection
+  };
+
+  // Unified PRO 183/184 RBAC Shim backed 100% by TVC Enterprise Token Auth v14
+  window.p183Rbac = {
+    isAdmin: isAdmin,
+    isGuest: isGuest,
+    isUser: function () { return !isGuest() && !isAdmin(); },
+    getRole: function () { return isGuest() ? 'guest' : (isAdmin() ? 'admin' : 'user'); },
+    isTabAllowed: function (tab) { return canPage(tabToPageKey(tab)); },
+    canSearch: function () { return !isGuest() && (isAdmin() || canPage('elookup') || canPage('elec_eng') || canPage('register')); },
+    apply: applyUi,
+    setRole: function () {},
+    open: function () { openModal(isAdmin() ? 'admin' : 'account'); },
+    logout: function () { logout(false); },
+    filterP153Item: null
   };
 
   window.addEventListener('online', function () {
