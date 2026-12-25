@@ -1,0 +1,28 @@
+{
+  "appVersion": "2.7.3",
+  "sourceVersion": "SUPPER 2.7.3 (PRO 217)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.7.3.html",
+  "syncedAt": "2026-12-25T09:32:00Z",
+  "highlights": {
+    "pro217IecMobileHmi": {
+      "ergonomics": "IEC 60447 / ISA-101 Mobile Industrial HMI — 52px topbar, 50px 4-button primary bar, 44px+ touch targets, zero 300ms tap delay, and 10ms/22ms haptic tactile vibration on mobile controls & E-STOP/ACB",
+      "zeroCollision": "MutationObserver guard preventing simultaneous Focus Bar + Zone Spotlight Bar overlap, cleanly placed top corner pills (Viewer 3D left / Anti-Dim right), orientation/resize instant 3D resync, and extended closeAllOverlays cleanup"
+    },
+    "smartSiloWalkableCatwalks": {
+      "newFloorZones": [
+        "SILO_TW_1500T (Tháp Gầu 1.500T CN5 — 12 levels up to EL.+35.4m)",
+        "SILO_TW_300T (Tháp Gầu 300T & Bridge — 11 levels up to EL.+25.0m)",
+        "SILO_CN5_CORN (10 Corn Silos CN5 — Top Catwalk +31.25m)",
+        "SILO_CN4_RM (12 Raw Material Silos CN4 — Top Catwalk +20.85m)",
+        "SILO_YARD (Smart Silo Yard CN9-11)"
+      ],
+      "waypointsCount": 13,
+      "newWaypoints": [
+        "6b. Catwalk Đỉnh 10 Silo Bắp CN5 (+31.25m)",
+        "6c. Catwalk Đỉnh 12 Silo RM CN4 (+20.85m)",
+        "6d. Cầu nối 2 Tháp Gầu Silo (+15.2m)"
+      ]
+    },
+    "preservedCore": "PRO 216 Operator Inspection Suite (Proximity Radar, Cruise, 3-speed, Compass, Field PNG Snapshot bridged to Android Downloads), PRO 215 GTA Shoulder Cam & Offline .GLB SkinnedMesh Engine (Android native file chooser), PRO 214 Mobile Unified Nav & Back Stack, PRO 213 Sculpted PBR TVC Avatar, Server RBAC v14, AI Copilot v3 & Downtime 17-col"
+  }
+}

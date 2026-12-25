@@ -388,7 +388,7 @@ const copilotBlock = `
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'SUPPER 2.7 (PRO 216) • Tuần kiểm Radar 3D • 10 Điểm dừng • Vision 📷',
+      sub: 'SUPPER 2.7.3 (PRO 217) • IEC Mobile HMI • Catwalk Silo • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -424,7 +424,7 @@ const copilotBlock = `
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
       title: '🤖 Thai Viet Electrical AI Copilot v3',
-      sub: 'SUPPER 2.7 (PRO 216) • Inspection Radar • 10 Waypoints • Vision 📷',
+      sub: 'SUPPER 2.7.3 (PRO 217) • IEC Mobile HMI • Silo Catwalks • Vision 📷',
       mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
@@ -721,6 +721,7 @@ const copilotBlock = `
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('SUPPER 2.7.3 (PRO 217) Highlights: IEC 60447 / ISA-101 Mobile Industrial HMI Ergonomics & Zero-Collision (44px+ touch targets, tactile haptic vibration 10ms/22ms on primary & E-STOP/ACB controls, zero 300ms tap delay, automatic Focus Bar vs Zone Spotlight collision guard, orientation layout resync) + Smart Silo Multi-Level Walkable Floors & Catwalks (5 new zones: Elevator Tower 1,500T up to +35.4m, Tower 300T up to +25.0m, 10x CN5 Corn Silos catwalk +31.25m, 12x CN4 RM Silos catwalk +20.85m, Silo Bridge +15.2m) + 13 Verified Inspection Waypoints.');
       out.push('SUPPER 2.7 (PRO 216) Highlights: Operator Inspection Suite — Live Proximity Equipment Radar Card (auto-detects closest machine within 10 m ahead with 1-tap Open Profile & 1-tap Log 17-col Downtime), 10 Verified Factory Inspection Waypoints across TW1/TW2/Boiler/Pre-Mix, Cruise Auto-Walk & 3-Speed Mode (Slow 1.5 / Walk 2.6 / Run 6.2 m/s), Live 8-Direction Compass readout, Field Inspection PNG Snapshot stamped with timestamp/coordinates/compass/tag, and compact 2-tier collapsible Mobile Viewer HUD.');
       out.push('SUPPER 2.6 (PRO 213/214/215) Highlights: PRO 213 Angular Hard-Surface Sculpted PBR Thai Viet Engineer Avatar (superellipse torso/shoulders, back yoke pleats, local shoulder rim light) + PRO 214 Unified Mobile UX (clean 3-slot topbar, ergonomic 4-button bottom bar, 4-group swipeable Action Sheet with search & isolated E-STOP/ACB safety zone, hardware/swipe Back Stack, Anti-Dim 3D recovery pill) + PRO 215 Default GTA Over-the-Shoulder Cam (gta/third/first) & 100% Offline GLTF 2.0 (.GLB) SkinnedMesh Avatar Engine with AnimationMixer (idle/walk/run) & IndexedDB persistence.');
       out.push('SUPPER 2.3 (PRO 212) Highlights: Upgraded 3D Operator Avatar to photorealistic Thai Viet Corporation M&E Engineer PPE — 3 offline Base64 WebP logos (white V-Gard helmet, left-chest navy shirt, high-contrast back badge), long-sleeve navy twill workwear with seamless 360° silver reflective band (<1 mm alignment), 512x512 face with 3D nose/ears, knit gloves + chrome wrench, CH-04 radio, tool pouch, cargo pants & steel-toe boots; 6 WebGL1/Three.js r128 mobile GPU fixes (POT 512x512 canvas logo textures, removed invalid SRGBColorSpace, curved helmet badge fit); preserves full PRO 210 GTA 3D Viewer/1.62m Eye View, collision, floor snapping & mobile Virtual Joystick.');
