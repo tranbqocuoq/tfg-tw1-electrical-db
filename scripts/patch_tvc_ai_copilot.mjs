@@ -388,7 +388,7 @@ const copilotBlock = `
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'SUPPER 2.7.4 • Nút ☰ Menu di động • IEC HMI • Catwalk Silo • Vision 📷',
+      sub: 'SUPPER 2.7.6 • FATD11/12 EL.+10m • Ống 90° • ☰ Menu • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -424,7 +424,7 @@ const copilotBlock = `
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
       title: '🤖 Thai Viet Electrical AI Copilot v3',
-      sub: 'SUPPER 2.7.4 • Mobile ☰ Menu • IEC HMI • Silo Catwalks • Vision 📷',
+      sub: 'SUPPER 2.7.6 • FATD11/12 +10m • 90° Piping • ☰ Menu • Vision 📷',
       mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
@@ -721,6 +721,7 @@ const copilotBlock = `
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('SUPPER 2.7.6 (incl. 2.7.5) Highlights: Elevated FATD11/12 (3,000L Fat Day Tanks) & LP1103/1104 dosing pumps in TW1 up to EL.+10.000m (Y=10.40m) with Oil Bund Tray (4.60x3.40xH0.18m) & 4x H200x200x5.0m steel support columns from EL.+5.0m + 100% 90° L-elbow 3D piping routes for LP1115 oil dosing, LP1116 water dosing (SCALE11 -> Surged Tank -> BM1106) and SUS304 conveyor BC1617 -> BM1106 mixer top inlet + updated SW168.1/FATD11/12/LP1101-1104 coordinates.');
       out.push('SUPPER 2.7.4 Highlights: Fixed always-accessible ☰ Menu button (#p214-top-menu-btn, 44x40px, auto-compacts to ☰ icon on <390px screens when Back is active) on Mobile Topbar opening the 4-group Action Sheet in 1 tap + 3-layer Admin/User Login Sync (PRO 162 <-> PRO 183 <-> PRO 214 <-> TVC Server RBAC v14) eliminating startup race conditions + Android WebView polish (dim-reset pill shifted to top:52px below 40Hz/ECO badge).');
       out.push('SUPPER 2.7.3 (PRO 217) Highlights: IEC 60447 / ISA-101 Mobile Industrial HMI Ergonomics & Zero-Collision (44px+ touch targets, tactile haptic vibration 10ms/22ms on primary & E-STOP/ACB controls, zero 300ms tap delay, automatic Focus Bar vs Zone Spotlight collision guard, orientation layout resync) + Smart Silo Multi-Level Walkable Floors & Catwalks (5 new zones: Elevator Tower 1,500T up to +35.4m, Tower 300T up to +25.0m, 10x CN5 Corn Silos catwalk +31.25m, 12x CN4 RM Silos catwalk +20.85m, Silo Bridge +15.2m) + 13 Verified Inspection Waypoints.');
       out.push('SUPPER 2.7 (PRO 216) Highlights: Operator Inspection Suite — Live Proximity Equipment Radar Card (auto-detects closest machine within 10 m ahead with 1-tap Open Profile & 1-tap Log 17-col Downtime), 10 Verified Factory Inspection Waypoints across TW1/TW2/Boiler/Pre-Mix, Cruise Auto-Walk & 3-Speed Mode (Slow 1.5 / Walk 2.6 / Run 6.2 m/s), Live 8-Direction Compass readout, Field Inspection PNG Snapshot stamped with timestamp/coordinates/compass/tag, and compact 2-tier collapsible Mobile Viewer HUD.');

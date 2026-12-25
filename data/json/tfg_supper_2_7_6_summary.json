@@ -1,0 +1,14 @@
+{
+  "appVersion": "2.7.6",
+  "sourceVersion": "SUPPER 2.7.6 (incl. 2.7.5)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.7.6.html",
+  "syncedAt": "2026-12-25T12:28:00Z",
+  "highlights": {
+    "tw1LiquidAndMixer3DGeometry": {
+      "fatDayTanksEl10": "Elevated FATD11 & FATD12 (3,000L SUS304 Fat Day Tanks) and LP1103 & LP1104 dosing pumps in Tower 1 up to EL.+10.000m (Y=10.40m) with Oil Bund Tray (4.60x3.40xH0.18m) and 4x H200x200x5.0m steel support columns down to EL.+5.0m",
+      "ninetyDegPiping": "Re-routed 3D piping with 100% 90° L-elbows for LP1115 oil dosing, LP1116 water dosing (SCALE11 -> Surged Tank -> BM1106), and BC1617 SUS304 discharge into BM1106 top mixer inlet",
+      "syncedCoordinates": "Updated P2_REG and device table coordinates for FATD11, FATD12, LP1101-1104, and SW168.1"
+    },
+    "preservedCore": "SUPPER 2.7.4 Fixed ☰ Menu button & 3-layer Login Sync, PRO 217 IEC Mobile HMI & 5 Smart Silo Catwalk Zones (13 Waypoints), PRO 216 Inspection Radar & PNG Snapshot (Android Downloads bridge), PRO 215 GTA Shoulder Cam & Offline .GLB Engine (Android native file chooser), Server RBAC v14, AI Copilot v3 & Downtime 17-col"
+  }
+}

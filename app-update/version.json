@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 35,
-  "apkVersionName": "2.7.4",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.4/ThaiVietEquipment-v2.7.4-SUPPER-2.7.4.apk",
-  "apkNotes": "Thai Viet Equipment v2.7.4 — SUPPER 2.7.4 (Bổ sung nút ☰ Menu cố định & Đồng bộ đăng nhập 3 lớp) — (1) Bổ sung nút ☰ Menu (#p214-top-menu-btn, 44×40px) ngay cạnh nhãn S2.7.4 trên thanh đầu trang điện thoại mở bảng lệnh 4 nhóm chỉ với 1 chạm (tự co gọn thành biểu tượng ☰ khi màn hình <390px có nút Quay lại, hài hòa giao diện Power BI sáng); (2) Đồng bộ tức thì đăng nhập PRO 162 ↔ PRO 183 ↔ PRO 214 ↔ Server RBAC v14 để thanh tìm kiếm & 4 nút đáy luôn hiện ngay sau đăng nhập; (3) Đẩy nút × Bỏ mờ 3D xuống top:52px tránh chồng nhãn 40Hz/ECO trên Android WebView + giữ trọn gói PRO 214–217 (IEC HMI, 13 Điểm dừng & Catwalk Smart Silo, Radar 10m, .GLB Offline, AI Copilot v3 & Downtime 17 cột).",
-  "htmlVersion": 218,
-  "htmlLabel": "SUPPER 2.7.4 (Nút ☰ Menu di động • Đồng bộ đăng nhập 3 lớp • Tối ưu Android WebView)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.4/TFG_TW1_TW2_SUPPER_2.7.4_TVC_APP.html",
-  "htmlNotes": "Đồng bộ bản cập nhật SUPPER 2.7.4: Nút ☰ Menu cố định trên thanh đầu trang di động (mở bảng lệnh 4 nhóm 1 chạm, hài hòa Power BI Light), đồng bộ đăng nhập 3 lớp với Server RBAC v14 & đẩy nút × Bỏ mờ 3D tránh đè nhãn 40Hz/ECO trên Android WebView."
+  "apkVersionCode": 36,
+  "apkVersionName": "2.7.6",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.6/ThaiVietEquipment-v2.7.6-SUPPER-2.7.6.apk",
+  "apkNotes": "Thai Viet Equipment v2.7.6 — SUPPER 2.7.6 (Hiệu chỉnh 3D Cụm Bồn Dầu EL.+10m & Tuyến Ống Co L 90° Tháp 1) — (1) Nâng cụm 2 Bồn ngày dầu 3,000L FATD11/12 & 2 Bơm định lượng LP1103/1104 lên sàn EL.+10.000m kèm khay chống tràn dầu Oil Bund Tray (4.60×3.40×H0.18m) & 4 cột thép H200×200×5.0m xuống EL.+5.0m; (2) Dựng chuẩn tuyến ống 100% Co L 90° cho định lượng dầu LP1115, định lượng nước LP1116 (SCALE11 → Surged Tank → BM1106) và ống xả băng kéo SUS304 BC1617 vào cổ nạp Mixer BM1106, đồng bộ tọa độ SW168.1 / FATD11-12 / LP1101-1104; (3) Giữ trọn gói SUPPER 2.7.4 (nút ☰ Menu cố định + đồng bộ đăng nhập 3 lớp), PRO 214–217 (IEC HMI, 13 Điểm dừng & Catwalk Smart Silo, Radar 10m, .GLB Offline), Server RBAC v14 & AI Copilot v3.",
+  "htmlVersion": 219,
+  "htmlLabel": "SUPPER 2.7.6 (Cụm Bồn Dầu FATD11/12 EL.+10m • Tuyến Ống 90° BM1106 • Nút ☰ Menu)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.6/TFG_TW1_TW2_SUPPER_2.7.6_TVC_APP.html",
+  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.7.6 (gồm 2.7.5): Nâng FATD11/12 & LP1103/1104 lên sàn EL.+10.0m kèm khay chống tràn & 4 cột H200, chuẩn hóa 100% tuyến ống Co L 90° (LP1115/LP1116/BC1617 → BM1106) + giữ nguyên nút ☰ Menu, PRO 214–217, Server RBAC v14 & AI Copilot v3."
 }
