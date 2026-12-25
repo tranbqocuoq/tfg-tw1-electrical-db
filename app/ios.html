@@ -81,11 +81,11 @@
   <div class="hero">
     <img src="apple-touch-icon.png" alt="Thai Viet Equipment">
     <h1>Thai Viet Equipment — iOS</h1>
-    <p>Phiên bản <b>v2.7.3 — SUPPER 2.7.3 (PRO 217 • IEC Mobile HMI &amp; Silo Catwalk)</b> tối ưu cho iPhone &amp; iPad<br>Chuẩn HMI IEC 60447 • 13 Điểm dừng &amp; Catwalk Smart Silo • Radar 10 m • .GLB 3D • RBAC v14</p>
+    <p>Phiên bản <b>v2.7.4 — SUPPER 2.7.4 (Nút ☰ Menu Di Động &amp; IEC HMI)</b> tối ưu cho iPhone &amp; iPad<br>Nút ☰ Menu 1 chạm • Đồng bộ Đăng nhập 3 lớp • Catwalk Silo CN4/CN5 • Radar 10 m • RBAC v14</p>
     <div class="pill-row">
+      <span class="pill">☰ Menu Di Động 1 Chạm</span>
       <span class="pill">⚙️ IEC 60447 HMI</span>
       <span class="pill">🏗️ Catwalk Silo CN4/CN5</span>
-      <span class="pill">📡 13 Điểm dừng Radar</span>
       <span class="pill">🔒 Token v14</span>
     </div>
     <a id="open-app-btn" class="btn-main" href="./index.html">🚀 Mở Ứng dụng Thai Viet (iOS)</a>
@@ -111,7 +111,7 @@
     ⚠️ Bạn đang mở trang này trong trình duyệt nhúng (Zalo / Facebook / Chrome). Hãy bấm nút <b>⋮ / ⋯</b> chọn <b>Mở bằng Safari</b> để cài app lên Màn hình chính iPhone mượt nhất.
   </div>
 
-  <div class="foot">Thai Viet Corporation • TFG Vietnam Feedmill TW1 &amp; TW2 • v2.7.3 (SUPPER 2.7.3 / PRO 217)</div>
+  <div class="foot">Thai Viet Corporation • TFG Vietnam Feedmill TW1 &amp; TW2 • v2.7.4 (SUPPER 2.7.4 / PRO 217.4)</div>
 </div>
 
 <script>
@@ -150,28 +150,28 @@
         '      <key>IgnoreManifestScope</key><false/>\n' +
         '      <key>IsRemovable</key><true/>\n' +
         '      <key>Label</key><string>Thai Viet Equipment</string>\n' +
-        '      <key>PayloadDescription</key><string>Thai Viet Equipment SCADA 3D &amp; Downtime (SUPPER 2.7.3)</string>\n' +
+        '      <key>PayloadDescription</key><string>Thai Viet Equipment SCADA 3D &amp; Downtime (SUPPER 2.7.4)</string>\n' +
         '      <key>PayloadDisplayName</key><string>Thai Viet Equipment</string>\n' +
         '      <key>PayloadIdentifier</key><string>com.tfg.tw1.electrical.webclip</string>\n' +
         '      <key>PayloadType</key><string>com.apple.webClip.managed</string>\n' +
-        '      <key>PayloadUUID</key><string>8D9E2C41-7A4F-4E91-9B12-217020260001</string>\n' +
+        '      <key>PayloadUUID</key><string>8D9E2C41-7A4F-4E91-9B12-218020260001</string>\n' +
         '      <key>PayloadVersion</key><integer>1</integer>\n' +
         '      <key>Precomposed</key><true/>\n' +
         '      <key>URL</key><string>' + xmlEsc(appUrl) + '</string>\n' +
         '    </dict>\n  </array>\n' +
-        '  <key>PayloadDescription</key><string>Cài đặt ứng dụng Thai Viet Equipment (SUPPER 2.7.3 — IEC Mobile HMI) toàn màn hình lên iPhone/iPad</string>\n' +
+        '  <key>PayloadDescription</key><string>Cài đặt ứng dụng Thai Viet Equipment (SUPPER 2.7.4 — Nút Menu &amp; IEC HMI) toàn màn hình lên iPhone/iPad</string>\n' +
         '  <key>PayloadDisplayName</key><string>Thai Viet Equipment (iOS)</string>\n' +
         '  <key>PayloadIdentifier</key><string>com.tfg.tw1.electrical.ios.profile</string>\n' +
         '  <key>PayloadOrganization</key><string>Thai Viet Corporation</string>\n' +
         '  <key>PayloadRemovalDisallowed</key><false/>\n' +
         '  <key>PayloadType</key><string>Configuration</string>\n' +
-        '  <key>PayloadUUID</key><string>8D9E2C41-7A4F-4E91-9B12-217020260000</string>\n' +
+        '  <key>PayloadUUID</key><string>8D9E2C41-7A4F-4E91-9B12-218020260000</string>\n' +
         '  <key>PayloadVersion</key><integer>1</integer>\n' +
         '</dict>\n</plist>';
       var blob = new Blob([plist], { type: 'application/x-apple-aspen-config' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'ThaiVietEquipment-iOS-v2.7.3.mobileconfig';
+      a.download = 'ThaiVietEquipment-iOS-v2.7.4.mobileconfig';
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);

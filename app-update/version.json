@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 34,
-  "apkVersionName": "2.7.3",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.3/ThaiVietEquipment-v2.7.3-SUPPER-2.7.3.apk",
-  "apkNotes": "Thai Viet Equipment v2.7.3 — SUPPER 2.7.3 (PRO 217 — IEC 60447 / ISA-101 Mobile HMI & Catwalk Smart Silo) — (1) Chuẩn công thái học HMI di động IEC 60447 / ISA-101: phím chạm tối thiểu 44px, rung phản hồi xúc giác (10ms nút thường / 22ms nút E-STOP & ACB), triệt tiêu chồng thanh Focus/Zone trên điện thoại & tự đồng bộ xoay màn hình; (2) Mở khóa đi bộ trên cao toàn bộ khu Smart Silo với 5 vùng sàn mới (Tháp gầu 1.500T tới +35.4m, Tháp gầu 300T tới +25.0m, Catwalk đỉnh 10 Silo Bắp CN5 +31.25m, Catwalk đỉnh 12 Silo RM CN4 +20.85m, Cầu nối +15.2m) & nâng lên 13 Điểm dừng Tuần kiểm; (3) Giữ trọn gói PRO 216 (Radar 10m + Chụp ảnh PNG lưu Downloads), PRO 215 (.GLB offline + GTA Cận vai), PRO 214 Mobile UX, Server RBAC v14 & AI Copilot v3.",
-  "htmlVersion": 217,
-  "htmlLabel": "SUPPER 2.7.3 (PRO 217 — IEC Mobile HMI • Rung xúc giác • 13 Điểm dừng & Catwalk Smart Silo)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.3/TFG_TW1_TW2_SUPPER_2.7.3_TVC_APP.html",
-  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.7.3 (PRO 217): Công thái học HMI di động chuẩn IEC 60447/ISA-101 (chạm 44px+, rung phản hồi xúc giác, chống chồng thanh Focus/Zone), đi bộ trên cao 5 phân khu sàn & Catwalk Smart Silo CN4/CN5 (13 điểm dừng tuần kiểm) + giữ nguyên PRO 214–216, Server RBAC v14 & AI Copilot v3."
+  "apkVersionCode": 35,
+  "apkVersionName": "2.7.4",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.4/ThaiVietEquipment-v2.7.4-SUPPER-2.7.4.apk",
+  "apkNotes": "Thai Viet Equipment v2.7.4 — SUPPER 2.7.4 (Bổ sung nút ☰ Menu cố định & Đồng bộ đăng nhập 3 lớp) — (1) Bổ sung nút ☰ Menu (#p214-top-menu-btn, 44×40px) ngay cạnh nhãn S2.7.4 trên thanh đầu trang điện thoại mở bảng lệnh 4 nhóm chỉ với 1 chạm (tự co gọn thành biểu tượng ☰ khi màn hình <390px có nút Quay lại, hài hòa giao diện Power BI sáng); (2) Đồng bộ tức thì đăng nhập PRO 162 ↔ PRO 183 ↔ PRO 214 ↔ Server RBAC v14 để thanh tìm kiếm & 4 nút đáy luôn hiện ngay sau đăng nhập; (3) Đẩy nút × Bỏ mờ 3D xuống top:52px tránh chồng nhãn 40Hz/ECO trên Android WebView + giữ trọn gói PRO 214–217 (IEC HMI, 13 Điểm dừng & Catwalk Smart Silo, Radar 10m, .GLB Offline, AI Copilot v3 & Downtime 17 cột).",
+  "htmlVersion": 218,
+  "htmlLabel": "SUPPER 2.7.4 (Nút ☰ Menu di động • Đồng bộ đăng nhập 3 lớp • Tối ưu Android WebView)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.4/TFG_TW1_TW2_SUPPER_2.7.4_TVC_APP.html",
+  "htmlNotes": "Đồng bộ bản cập nhật SUPPER 2.7.4: Nút ☰ Menu cố định trên thanh đầu trang di động (mở bảng lệnh 4 nhóm 1 chạm, hài hòa Power BI Light), đồng bộ đăng nhập 3 lớp với Server RBAC v14 & đẩy nút × Bỏ mờ 3D tránh đè nhãn 40Hz/ECO trên Android WebView."
 }

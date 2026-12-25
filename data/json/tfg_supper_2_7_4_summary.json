@@ -1,0 +1,15 @@
+{
+  "appVersion": "2.7.4",
+  "sourceVersion": "SUPPER 2.7.4 (PRO 217.4)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.7.4.html",
+  "syncedAt": "2026-12-25T11:28:00Z",
+  "highlights": {
+    "mobileTopMenuButton": {
+      "elementId": "#p214-top-menu-btn",
+      "specs": "44x40px IEC touch button next to S2.7.4 badge on Mobile Topbar, 1-tap opens 4-group Action Sheet (3D / Trang / Vận hành / Hệ thống), auto-compacts to ☰ icon on <390px screens when Back is active, harmonized with TVC Power BI Light Theme"
+    },
+    "threeLayerLoginSync": "Synchronizes PRO 162 <-> PRO 183 <-> PRO 214 <-> TVC Enterprise Server RBAC v14 (toggling p183-guest-only3d, p183-no-search & PRO214_MOB.sync() inside applyUi()) so Search & 4-button bar appear immediately upon login",
+    "androidWebViewPolish": "Shifts top-right '× Bỏ mờ 3D' dim-reset pill down to top:52px below 40Hz/ECO badge",
+    "preservedCore": "PRO 217 IEC Mobile HMI + 5 Smart Silo Catwalk Zones (13 Waypoints), PRO 216 Inspection Radar & PNG Snapshot (Android Downloads bridge), PRO 215 GTA Shoulder Cam & Offline .GLB Engine (Android native file chooser), Server RBAC v14, AI Copilot v3 & Downtime 17-col"
+  }
+}

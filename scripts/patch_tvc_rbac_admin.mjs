@@ -1026,6 +1026,8 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
     const guest = !!u.isGuest;
     document.body.classList.toggle('tvc-must-login', guest);
     document.body.classList.toggle('tvc-guest', guest);
+    document.body.classList.toggle('p183-guest-only3d', guest);
+    document.body.classList.toggle('p183-no-search', guest || !(adm || canPage('elookup') || canPage('elec_eng') || canPage('register')));
     document.body.classList.toggle('p143-role-admin', adm);
     document.body.classList.toggle('p143-role-user', !adm);
 
@@ -1064,6 +1066,9 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
       }
       if (window.p153Settings && typeof window.p153Settings.refresh === 'function') {
         try { window.p153Settings.refresh(); } catch (e) {}
+      }
+      if (window.PRO214_MOB && typeof window.PRO214_MOB.sync === 'function') {
+        try { window.PRO214_MOB.sync(); } catch (e) {}
       }
     } catch (e) {}
 

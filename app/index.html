@@ -41,7 +41,7 @@
 </script>
 <!-- TVC_GFX_EARLY_END -->
 
-<title>Electrical Engineer Hub SUPPER 2.7.3 — TFG Vietnam Digital Twin (PRO 216 Operator Inspection Suite • PRO 215 GTA Cam &amp; .GLB • PRO 214 Mobile UX)</title>
+<title>Electrical Engineer Hub SUPPER 2.7.4 — TFG Vietnam Digital Twin (PRO 216 Operator Inspection Suite • PRO 215 GTA Cam &amp; .GLB • PRO 214 Mobile UX)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1685,7 +1685,7 @@ body.vm-phone .brand-badge {
   line-height: 1 !important;
 }
 body.vm-phone .brand-badge::after {
-  content: "SUPPER 2.7.3";
+  content: "SUPPER 2.7.4";
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.3px;
@@ -8427,7 +8427,7 @@ body.vm-phone.p214-mob-on .brand-badge {
   border-radius: 6px !important;
 }
 body.vm-phone.p214-mob-on .brand-badge::after {
-  content: "S2.7.3" !important;
+  content: "S2.7.4" !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.2px !important;
@@ -9604,6 +9604,58 @@ body.vm-phone.p214-mob-on #p214-sheet .p214-acb-btn {
     min-width: 60px !important;
   }
 }
+
+/* --- PRO 217.4: ALWAYS-ACCESSIBLE IEC `☰ Menu` BUTTON ON MOBILE TOPBAR --- */
+#p214-top-menu-btn { display: none !important; }
+body.vm-phone.p214-mob-on #p214-top-menu-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-width: 44px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 11px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid var(--eu-accent, var(--cyan)) !important;
+  background: var(--eu-accent-soft, rgba(31,78,121,0.12)) !important;
+  color: var(--eu-accent, var(--cyan)) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  cursor: pointer;
+}
+body.vm-phone.p214-mob-on #p214-top-menu-btn.active {
+  background: var(--eu-accent, var(--cyan)) !important;
+  color: var(--eu-on-accent, #ffffff) !important;
+}
+body.vm-phone.p214-mob-on #p214-top-menu-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Ensure #p214-top-menu-btn stays visible even if guest-only3d class is active */
+body.vm-phone.p214-mob-on.p183-guest-only3d #p214-top-menu-btn {
+  display: inline-flex !important;
+}
+/* On narrow phones (<390px) when Back button is also open, show compact icon-only Menu so Search stays wide */
+@media (max-width: 390px) {
+  body.vm-phone.p214-mob-on.p214-can-back #p214-top-menu-btn span { display: none !important; }
+  body.vm-phone.p214-mob-on.p214-can-back #p214-top-menu-btn { padding: 0 10px !important; }
+}
+/* Shift top-right dim-reset pill down below Android WebView's 40Hz/ECO status badge */
+body.vm-phone.p214-mob-on.p214-3d-dimmed #p214-dim-pill {
+  top: 52px !important;
+  right: 10px !important;
+  left: auto !important;
+}
+
 </style>
 
 </head>
@@ -9611,7 +9663,7 @@ body.vm-phone.p214-mob-on #p214-sheet .p214-acb-btn {
 
 <div id="toast" class=""></div>
 <div id="pro-help" onclick="if(event.target===this)proShowHelp(false)" style="display: none;"><div class="ph-box">
-  <div style="display:flex;justify-content:space-between;align-items:center;"><h3>Electrical Engineer Hub — Phiên bản SUPPER 2.7.3 (TFG Vietnam Industrial Digital Twin • PRO 217 IEC Mobile HMI Ergonomics • 25/12/2026)</h3><button class="act-btn" onclick="proShowHelp(false)">× Đóng (Esc)</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;"><h3>Electrical Engineer Hub — Phiên bản SUPPER 2.7.4 (TFG Vietnam Industrial Digital Twin • Mobile Topbar ☰ Menu + Admin RBAC Sync Hotfix • 25/12/2026)</h3><button class="act-btn" onclick="proShowHelp(false)">× Đóng (Esc)</button></div>
   <h4>Phím tắt</h4>
   <div class="ph-keys">
     <div><kbd>/</kbd> Tìm thiết bị</div><div><kbd>1</kbd>–<kbd>8</kbd> Chuyển tab</div><div><kbd>T</kbd> Tham quan tự động</div><div><kbd>F</kbd> / <kbd>I</kbd> Toàn cảnh / Iso</div>
@@ -9622,8 +9674,9 @@ body.vm-phone.p214-mob-on #p214-sheet .p214-acb-btn {
   <div class="ph-tier"><i style="background:#00e676"></i><p><b>Cấp 1 – từ bản vẽ:</b> kích thước, vị trí đọc được từ bản vẽ. Đáng tin để đối chiếu.</p></div>
   <div class="ph-tier"><i style="background:#ffab00"></i><p><b>Cấp 3 – ước lượng:</b> khối đại diện đúng vị trí tổng thể, kích thước chưa có bản vẽ GA — cần xác nhận.</p></div>
   <div class="ph-tier"><i style="background:#ffcc80"></i><p><b>Cấp 2 – minh họa:</b> chi tiết thêm cho giống máy thật (cửa, motor, thang, bánh xe…). <b>Không lấy từ bản vẽ</b>; ẩn bằng nút "Chỉ cấp 1".</p></div>
-  <h4>Ghi chú phát hành — Phiên bản SUPPER 2.7.3 (25/12/2026)</h4>
+  <h4>Ghi chú phát hành — Phiên bản SUPPER 2.7.4 (25/12/2026)</h4>
   <ul style="padding-left:18px;">
+    <li><b>SUPPER 2.7.4 — Nút <code>☰ Menu</code> Cố Định Trên Thanh Đỉnh Điện Thoại &amp; Vá Lỗi Xung Đột Quyền Admin (<code>PRO 162 ↔ PRO 183</code>):</b> (1) <b>Khắc phục triệt để lỗi "đăng nhập Admin nhưng mất ô tìm kiếm &amp; mất thanh chức năng":</b> Sửa xung đột thời điểm khởi chạy giữa <code>PRO 162</code> (<code>120 ms</code>) và <code>PRO 183</code> (<code>0 ms</code>) khiến class <code>p183-guest-only3d</code> bị kẹt trên <code>&lt;body&gt;</code> dù đã đăng nhập Admin; bổ sung cơ chế tự đồng bộ 2 chiều trong <code>PRO 162</code>, <code>PRO 183</code> và <code>PRO 214</code> để mở ngay ô tìm kiếm và hàng 4 nút ngay khi xác nhận Admin; (2) <b>Thêm nút <code>☰ Menu</code> (<code>44×40 px</code>) cố định ngay trên thanh đỉnh Mobile (<code>#p214-top-menu-btn</code>):</b> Luôn hiển thị cạnh <code>S2.7.4</code> ở mọi chế độ (Admin / User / Khách xem) — chạm 1 cái mở ngay bảng trượt chức năng chuẩn IEC (Khách xem thấy điều khiển 3D cơ bản + Đăng nhập Admin; Admin/User thấy đầy đủ 4 nhóm chức năng); (3) <b>Né nhãn <code>40Hz • ECO</code> góc trên phải WebView Android:</b> Hạ nhẹ vị trí nút <code>× Bỏ mờ 3D</code> xuống <code>top: 52px</code>.</li>
     <li><b>PRO 217 — Tối ưu Toàn Diện Thao Tác Điện Thoại Chuẩn Công Nghiệp IEC 60447 / ISA-101 (Zero-Collision Touch HMI):</b> (1) <b>Kiến trúc 4 vùng chạm không chồng lấn:</b> Tách sạch vùng đỉnh (Thanh đỉnh <code>52px</code> + 4 nút chính <code>50px</code>), dải trạng thái trên (<code>Viewer 3D</code> góc trái ↔ <code>× Bỏ mờ 3D</code> góc phải không đè <code>Focus/Zone Bar</code>), giữa màn hình 100% thoáng cho xoay 3D, và vùng ngón cái đáy; (2) <b>Gỡ triệt để va chạm Radar &amp; Cụm nút Viewer 3D:</b> Dời thẻ <b>Radar Hiện Trường</b> lên ngay dưới HUD đỉnh (tự ẩn khi mở <code>Thêm ▾</code>, có nút ẩn nhanh <code>×</code>), rút gọn cụm nút ngón cái phải còn đúng <b>3 nút chuẩn 48×48 px</b> (<code>↑ Tầng</code> • <code>↓ Tầng</code> • <code>+2m</code>, giãn cách <code>10px</code>), chuyển ngăn <code>Thêm ▾</code> sang <b>lưới 2 cột nút 44px</b> và tách riêng nút đỏ <code>Thoát</code> chống bấm nhầm; (3) <b>Joystick mượt chuẩn IEC &amp; Khóa chạm nhầm 2 ngón:</b> Thêm <b>vùng chết 14% (deadzone)</b> + đường cong tăng tốc mượt cho Joystick <code>124×124 px</code>, khóa xoay camera khi chạm 2 ngón trên vùng nhìn và chặn chọn nhầm máy trong <code>380 ms</code> sau thao tác phóng/thu 2 ngón (pinch-zoom); (4) <b>Đồng bộ Single-Overlay &amp; Xoay ngang Landscape:</b> Gộp <code>#p164-cutaway-panel</code>, <code>#p148-3d-hud</code>, <code>#supper1-silo-hud</code> và ngăn <code>Thêm ▾</code> vào hệ thống nút <code>← Quay lại</code>, bổ sung bố cục màn hình ngang giữ khung 3D thoáng &gt;72%, loại bỏ độ trễ 300 ms (<code>touch-action: manipulation</code>) và thêm rung phản hồi xúc giác nhẹ (<code>10/22 ms</code>).</li>
     <li><b>SUPPER 2.7.2 — Vá trọn bộ 7 lỗi Debug Viewer 3D + Dời cụm Bồn ngày dầu <code>FATD11/12 (3,000L)</code> &amp; <code>LP1103/1104</code> vào Tháp 1 (<code>EL.+5.000 m</code>):</b> (1) <b>Sửa vị trí CSS <code>PRO 216</code>:</b> Chuyển <code>#pro216-inspection-suite-css</code> từ chuỗi mẫu in thẻ về đúng trước <code>&lt;/head&gt;</code> thật, khôi phục 100% bố cục thẻ Radar nổi &amp; HUD 2 tầng Mobile; (2) <b>Sửa va chạm &amp; cắt camera AABB:</b> Tự cập nhật <code>machineAABBs</code> sau khi <code>PRO 180/182/197</code> dựng xong, loại trừ hộp bao hành lang/catwalk/mái dài &gt;<code>24 m</code> (<code>PRO10_SILO_CHUTES</code>, <code>BRIDGE_TW</code>, <code>CN7</code>, <code>FATD_BUND</code>); (3) <b>Chống chọn nhầm &amp; chống kẹt 2 FPS:</b> Khóa <code>pro39OnCanvasClick</code> &amp; <code>tuneControls()</code> khi bật Viewer 3D, giữ 60 FPS khi leo <code>R/F</code> hoặc <code>Cruise C</code>, sửa <code>installHooks()</code> bọc lại an toàn sau <code>700/2000 ms</code>, đồng bộ <code>snapMode</code> trong Radar, reset <code>S.customEL</code> khi teleport và thêm <code>PRO210_OP.diag()</code>; (4) <b>Cập nhật vị trí thực tế <code>FATD11/12</code> &amp; <code>LP1103/1104</code>:</b> Dời 2 bồn ngày dầu 3.000 L + 2 bơm định lượng từ sân CN7 vào sàn <b><code>EL.+5.000 m</code> Tháp 1</b> cạnh cụm motor <code>BM1106</code> (<code>WORLD X=32.15/33.65, Z=7.90/5.50</code>) kèm <b>khay chống tràn dầu 4.6×3.4 m</b>, giữ <code>LP1101/1102/1105</code> tại CN7, nắn toàn bộ tuyến ống <code>Co L 90°</code> và cập nhật đồng bộ <code>P2_REG</code> &amp; <code>DATA.devices</code>.</li>
     <li><b>PRO 216 — Bộ Công Cụ Kiểm Tra Hiện Trường Viewer 3D (Operator Inspection Suite) &amp; Bản Vá Ổn Định Mobile/GTA:</b> (1) <b>Khắc phục triệt để lỗi Viewer 3D &amp; Góc máy GTA:</b> Vá lỗi gọi <code>getScene()</code> → <code>gScene()</code> trong <code>buildOperatorAvatar()</code>, mở khóa cuộn chuột phóng gần/xa (<code>1.35 – 4.50 m</code>) và hiển thị chùm đèn kiểm tra <code>L</code> cho cả chế độ <b>GTA Cận vai</b>; (2) <b>Radar Quét Thiết Bị Hiện Trường (10 m, chu kỳ 250 ms, 0% tải ngoài Viewer):</b> Tự nhận diện thiết bị gần nhất phía trước kỹ sư kèm khoảng cách (<code>m</code>), Tủ MDB/RTU, địa chỉ PLC và 2 nút 1 chạm <b>Mở hồ sơ</b> / <b>Ghi Downtime</b> (tôn trọng phân quyền <code>PRO 183</code>); (3) <b>Menu 10 Điểm Kiểm Tra Trọng Yếu:</b> Định vị trực tiếp từ tọa độ thực tế <code>DATA.devices</code> &amp; <code>OP_FLOOR_ZONES</code> (Sảnh TW1, Phòng Điện TW1/TW2, Ép viên, Mixer 8T, Đóng bao, Smart Silo, Lò hơi CN7, Tháp 2, Extruder/Pre-Mix) tự tìm sàn an toàn né máy/tường; (4) <b>Đi Tự Động (Cruise <code>C</code>) + 3 Nấc Tốc Độ</b> (<code>Chậm 1.5</code> • <code>Đi bộ 2.6</code> • <code>Chạy 6.2 m/s</code>), <b>La Bàn Hướng</b> (<code>N/E/S/W • °</code>) và <b>Chụp Ảnh Hiện Trường PNG</b> có đóng dấu tọa độ/Tag/Cao độ; (5) <b>Tối ưu Thanh Nút Mobile &amp; HUD Viewer 2 Tầng:</b> Đưa thanh 4 nút (<code>3D • Tra Điện • Downtime • Chức năng</code>) đặt ngay dưới thanh đỉnh (không bị thanh đáy <code>VI / AI Điện</code> che khuất), ẩn sạch nút <code>Đăng xuất</code> thừa trên thanh đỉnh Mobile và gom các nút phụ Viewer vào ngăn <b><code>Thêm ▾</code></b>.</li>
@@ -9662,7 +9715,7 @@ body.vm-phone.p214-mob-on #p214-sheet .p214-acb-btn {
 
 <header id="topbar">
   <div class="brand">
-    <div class="brand-badge">TVC Electrical • SUPPER 2.7.3</div>
+    <div class="brand-badge">TVC Electrical • SUPPER 2.7.4</div>
     <div>
       <div class="brand-title">Thaiviet Feedmill</div>
       <div class="brand-sub">50,000 TPM • AVT68794 • TAT68-1201 • FLOW APPROVE R1</div>
@@ -18833,9 +18886,9 @@ function downloadSelfHTML() {
   ['canvas-3d-wrap', 'labels-3d', 'tree-wrap', 'inspector-content', 'search-dropdown', 'cabinets-container', 'audit-body', 'qa-body', 'svg-2d', 'svg-flowchart', 'svg-network'].forEach(id => { const e = clone.querySelector('#' + id); if (e) e.innerHTML = ''; });
   const im = clone.querySelector('#img-2d-overlay'); if (im) { im.removeAttribute('src'); im.style.display = 'none'; }
   const tb = clone.querySelector('#toast'); if (tb) tb.classList.remove('show');
-  ['p153-sheet','p153-backdrop','p153-dock-btn','p153-hdr-btn','p214-back-btn','p214-bottom-bar','p214-backdrop','p214-sheet','p214-dim-pill','p215-file-inp','p216-radar-card'].forEach(id => { const el = clone.querySelector('#' + id); if (el && el.parentNode) el.parentNode.removeChild(el); });
+  ['p153-sheet','p153-backdrop','p153-dock-btn','p153-hdr-btn','p214-back-btn','p214-top-menu-btn','p214-bottom-bar','p214-backdrop','p214-sheet','p214-dim-pill','p215-file-inp','p216-radar-card'].forEach(id => { const el = clone.querySelector('#' + id); if (el && el.parentNode) el.parentNode.removeChild(el); });
   if (clone.querySelector('body')) clone.querySelector('body').classList.remove('p153-open','p214-sheet-open','p214-can-back','p214-3d-dimmed','p214-mob-on');
-  downloadBlob('TFG_TW1_TW2_SUPPER_2.7.3.html', '<!DOCTYPE html>\n' + clone.outerHTML, 'text/html;charset=utf-8');
+  downloadBlob('TFG_TW1_TW2_SUPPER_2.7.4.html', '<!DOCTYPE html>\n' + clone.outerHTML, 'text/html;charset=utf-8');
 }
 let _p137ViewW = 0, _p137ViewH = 0;
 let _p186LastW = 0, _p186LastH = 0, _p186LastDpr = -1;
@@ -49455,6 +49508,12 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
         if (window.p143Auth && typeof window.p143Auth._setRole === 'function') {
           window.p143Auth._setRole('admin');
         }
+        if (window.p183Rbac && typeof window.p183Rbac.setRole === 'function') {
+          window.p183Rbac.setRole('admin', false);
+        } else {
+          document.body.classList.remove('p183-guest-only3d', 'p183-no-search', 'p143-role-user');
+          document.body.classList.add('p143-role-admin');
+        }
         if (window.p146Rbac && typeof window.p146Rbac.apply === 'function') {
           window.p146Rbac.apply();
         }
@@ -49555,6 +49614,15 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
           if (isAdminNow()) {
             if (wantRem) lsSet(LS_REMEMBER_ADMIN, '1');
             else lsDel(LS_REMEMBER_ADMIN);
+            if (window.p183Rbac && typeof window.p183Rbac.setRole === 'function') {
+              window.p183Rbac.setRole('admin', false);
+            } else {
+              document.body.classList.remove('p183-guest-only3d', 'p183-no-search', 'p143-role-user');
+              document.body.classList.add('p143-role-admin');
+            }
+            if (window.PRO214_MOB && typeof window.PRO214_MOB.sync === 'function') {
+              setTimeout(() => window.PRO214_MOB.sync(), 30);
+            }
             // Tự đóng hộp thoại gọn gàng ngay sau khi đăng nhập thành công
             m.classList.remove('on');
             renderAuthBar();
@@ -49647,6 +49715,13 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       window.p18SetMode = wMode;
     }
 
+    if (window.p183Rbac) {
+      // PRO 183 is already active — do NOT overwrite p183Rbac modal/handlers!
+      if (lsGet(LS_REMEMBER_ADMIN) === '1' && !window.p183Rbac.isAdmin()) {
+        window.p183Rbac.setRole('admin', false);
+      }
+      return;
+    }
     if (window.p143Auth) {
       window.p143Auth.open = openUpgradedAuthModal;
       window.p143Auth.logout = logoutAdmin;
@@ -54034,6 +54109,15 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
   }
 
   function applyUI() {
+    if (role !== 'admin') {
+      const remAdm = lsGet(LS_REMEMBER_ADMIN, '0') === '1';
+      const ssAdm  = ssGet(SS_ROLE_143, '') === 'admin' || ssGet(SS_ROLE_183, '') === 'admin';
+      const domAdm = !!document.getElementById('p162-btn-admin');
+      if (remAdm || ssAdm || (domAdm && document.body.classList.contains('p143-role-admin'))) {
+        role = 'admin';
+        ssSet(SS_ROLE_183, 'admin');
+      }
+    }
     const b = document.body;
     const adm = role === 'admin';
     const gst = role === 'guest';
@@ -54123,6 +54207,9 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
     syncAuthBar();
     if (window.p145I18n && typeof window.p145I18n.refresh === 'function') {
       try { window.p145I18n.refresh(); } catch (e) {}
+    }
+    if (window.PRO214_MOB && typeof window.PRO214_MOB.sync === 'function') {
+      try { window.PRO214_MOB.sync(); } catch (e) {}
     }
     requestAnimationFrame(syncHeaderMetrics);
     setTimeout(syncHeaderMetrics, 160);
@@ -55469,7 +55556,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
   'use strict';
   if (window.__PRO197_BOILER_LOADED) return;
   window.__PRO197_BOILER_LOADED = true;
-  window.TFG_APP_VERSION = 'SUPPER 2.7.3';
+  window.TFG_APP_VERSION = 'SUPPER 2.7.4';
   window.TFG_APP_BUILD_DATE = '2026-12-25';
 
   const CN7_DX = -8.5; // PRO 203: Dịch nguyên khu Lò hơi & Liquid Room sang Tây -8.5m (X=-44.2..+3.0m) thoát 100% cầu băng tải Tây (X=6.2..9.6m)
@@ -60686,8 +60773,16 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function isPhone() { return document.body.classList.contains('vm-phone'); }
   function isActive() { return state.enabled && isPhone(); }
-  function isAdmin() { return !!(window.p183Rbac ? window.p183Rbac.isAdmin() : (window.p143Auth && window.p143Auth.isAdmin())); }
-  function isGuest() { return !!(window.p183Rbac && window.p183Rbac.isGuest()); }
+  function isAdmin() {
+    if (window.p183Rbac && window.p183Rbac.isAdmin()) return true;
+    if (window.p143Auth && typeof window.p143Auth.isAdmin === 'function' && window.p143Auth.isAdmin()) return true;
+    if (document.getElementById('p162-btn-admin')) return true;
+    return false;
+  }
+  function isGuest() {
+    if (isAdmin()) return false;
+    return !!(window.p183Rbac && window.p183Rbac.isGuest());
+  }
   function isTabAllowed(t) {
     if (isAdmin()) return true;
     if (isGuest()) return t === '3d';
@@ -61223,6 +61318,20 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       bk.addEventListener('click', () => goBack(false));
       topbar.insertBefore(bk, topbar.firstChild);
     }
+    if (topbar && !document.getElementById('p214-top-menu-btn')) {
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.id = 'p214-top-menu-btn';
+      mb.setAttribute('aria-label', 'Mở Menu chức năng');
+      mb.innerHTML = ICONS.menu + '<span>Menu</span>';
+      mb.addEventListener('click', () => {
+        if (state.sheetOpen) closeSheet();
+        else openSheet();
+      });
+      const brand = topbar.querySelector('.brand');
+      if (brand && brand.nextSibling) topbar.insertBefore(mb, brand.nextSibling);
+      else topbar.insertBefore(mb, topbar.firstChild);
+    }
 
     if (!document.getElementById('p214-bottom-bar')) {
       const bar = document.createElement('nav');
@@ -61343,7 +61452,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
   }
 
   function openSheet(grp) {
-    if (!isActive() || isGuest()) return;
+    if (!isActive()) return;
     closeAllOverlays('p214');
     if (grp) { state.group = grp; lsSet(LS_GROUP, grp); }
     state.sheetOpen = true;
@@ -61366,10 +61475,9 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
     const wrap = document.getElementById('p214-sh-tabs');
     if (!wrap) return;
     const adm = isAdmin();
-    const tabs = [
-      { id: '3d',    lbl: '3D' },
-      { id: 'pages', lbl: 'Trang' }
-    ];
+    const gst = isGuest();
+    const tabs = [{ id: '3d', lbl: '3D' }];
+    if (!gst) tabs.push({ id: 'pages', lbl: 'Trang' });
     if (adm) tabs.push({ id: 'ops', lbl: 'Vận hành' });
     tabs.push({ id: 'sys', lbl: 'Hệ thống' });
 
@@ -61788,6 +61896,14 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
   // =========================================================================
   function syncLayoutVars() {
     const b = document.body;
+    // Self-heal PRO 162 / PRO 183 Admin desync so Admin NEVER gets stuck in Guest-only3d!
+    if (isAdmin() && b.classList.contains('p183-guest-only3d')) {
+      b.classList.remove('p183-guest-only3d', 'p183-no-search', 'p143-role-user');
+      b.classList.add('p143-role-admin');
+      if (window.p183Rbac && typeof window.p183Rbac.setRole === 'function' && !window.p183Rbac.isAdmin()) {
+        try { window.p183Rbac.setRole('admin', false); } catch (e) {}
+      }
+    }
     const active = isActive();
     b.classList.toggle('p214-mob-on', active);
 
@@ -61839,6 +61955,8 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
     document.body.classList.toggle('p214-3d-dimmed', st.isDimmed3D);
 
     // Sync 4-tab bottom bar visibility (RBAC) & active highlight
+    const tmb = document.getElementById('p214-top-menu-btn');
+    if (tmb) tmb.classList.toggle('active', !!state.sheetOpen);
     const bar = document.getElementById('p214-bottom-bar');
     if (bar) {
       const curTab = (typeof window.currentTab !== 'undefined' && window.currentTab) ? window.currentTab : '3d';
@@ -62789,7 +62907,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       ctx.fillRect(0, out.height - barH, out.width, 2);
 
       const ts = new Date().toISOString().slice(0, 19).replace('T', ' ');
-      const parts = ['TFG VIETNAM DIGITAL TWIN • SUPPER 2.7.3'];
+      const parts = ['TFG VIETNAM DIGITAL TWIN • SUPPER 2.7.4'];
       if (S) {
         parts.push(S.zoneLabel + ' • EL.+' + S.floorEL.toFixed(1) + 'm');
         parts.push('X ' + S.x.toFixed(1) + ' / Z ' + S.z.toFixed(1) + ' • ' + yawToCompass(S.yaw));
@@ -62895,7 +63013,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
   else setTimeout(bootObs, 650);
 
   window.PRO217_IEC_MOB = { haptic, resyncMobileLayout };
-  console.log('[PRO 217] IEC 60447 / ISA-101 Mobile HMI Ergonomics ready (SUPPER 2.7.3)');
+  console.log('[PRO 217] IEC 60447 / ISA-101 Mobile HMI Ergonomics ready (SUPPER 2.7.4)');
 })();
 </script>
 
@@ -63255,7 +63373,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'SUPPER 2.7.3 (PRO 217) • IEC Mobile HMI • Catwalk Silo • Vision 📷',
+      sub: 'SUPPER 2.7.4 • Nút ☰ Menu di động • IEC HMI • Catwalk Silo • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -63291,7 +63409,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
       title: '🤖 Thai Viet Electrical AI Copilot v3',
-      sub: 'SUPPER 2.7.3 (PRO 217) • IEC Mobile HMI • Silo Catwalks • Vision 📷',
+      sub: 'SUPPER 2.7.4 • Mobile ☰ Menu • IEC HMI • Silo Catwalks • Vision 📷',
       mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
@@ -63588,6 +63706,7 @@ const PRO66_TW2_THDS   = [["T2-IT2115", "IT2115", "T2-INT-THD-005", 8, 400, "INT
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
+      out.push('SUPPER 2.7.4 Highlights: Fixed always-accessible ☰ Menu button (#p214-top-menu-btn, 44x40px, auto-compacts to ☰ icon on <390px screens when Back is active) on Mobile Topbar opening the 4-group Action Sheet in 1 tap + 3-layer Admin/User Login Sync (PRO 162 <-> PRO 183 <-> PRO 214 <-> TVC Server RBAC v14) eliminating startup race conditions + Android WebView polish (dim-reset pill shifted to top:52px below 40Hz/ECO badge).');
       out.push('SUPPER 2.7.3 (PRO 217) Highlights: IEC 60447 / ISA-101 Mobile Industrial HMI Ergonomics & Zero-Collision (44px+ touch targets, tactile haptic vibration 10ms/22ms on primary & E-STOP/ACB controls, zero 300ms tap delay, automatic Focus Bar vs Zone Spotlight collision guard, orientation layout resync) + Smart Silo Multi-Level Walkable Floors & Catwalks (5 new zones: Elevator Tower 1,500T up to +35.4m, Tower 300T up to +25.0m, 10x CN5 Corn Silos catwalk +31.25m, 12x CN4 RM Silos catwalk +20.85m, Silo Bridge +15.2m) + 13 Verified Inspection Waypoints.');
       out.push('SUPPER 2.7 (PRO 216) Highlights: Operator Inspection Suite — Live Proximity Equipment Radar Card (auto-detects closest machine within 10 m ahead with 1-tap Open Profile & 1-tap Log 17-col Downtime), 10 Verified Factory Inspection Waypoints across TW1/TW2/Boiler/Pre-Mix, Cruise Auto-Walk & 3-Speed Mode (Slow 1.5 / Walk 2.6 / Run 6.2 m/s), Live 8-Direction Compass readout, Field Inspection PNG Snapshot stamped with timestamp/coordinates/compass/tag, and compact 2-tier collapsible Mobile Viewer HUD.');
       out.push('SUPPER 2.6 (PRO 213/214/215) Highlights: PRO 213 Angular Hard-Surface Sculpted PBR Thai Viet Engineer Avatar (superellipse torso/shoulders, back yoke pleats, local shoulder rim light) + PRO 214 Unified Mobile UX (clean 3-slot topbar, ergonomic 4-button bottom bar, 4-group swipeable Action Sheet with search & isolated E-STOP/ACB safety zone, hardware/swipe Back Stack, Anti-Dim 3D recovery pill) + PRO 215 Default GTA Over-the-Shoulder Cam (gta/third/first) & 100% Offline GLTF 2.0 (.GLB) SkinnedMesh Avatar Engine with AnimationMixer (idle/walk/run) & IndexedDB persistence.');
@@ -64758,6 +64877,8 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
     const guest = !!u.isGuest;
     document.body.classList.toggle('tvc-must-login', guest);
     document.body.classList.toggle('tvc-guest', guest);
+    document.body.classList.toggle('p183-guest-only3d', guest);
+    document.body.classList.toggle('p183-no-search', guest || !(adm || canPage('elookup') || canPage('elec_eng') || canPage('register')));
     document.body.classList.toggle('p143-role-admin', adm);
     document.body.classList.toggle('p143-role-user', !adm);
 
@@ -64796,6 +64917,9 @@ body.light-mode .tvc-p153-card .tvc-perm-chip.no { background: #F1F5F9 !importan
       }
       if (window.p153Settings && typeof window.p153Settings.refresh === 'function') {
         try { window.p153Settings.refresh(); } catch (e) {}
+      }
+      if (window.PRO214_MOB && typeof window.PRO214_MOB.sync === 'function') {
+        try { window.PRO214_MOB.sync(); } catch (e) {}
       }
     } catch (e) {}
 
@@ -66206,10 +66330,16 @@ body.light-mode.vm-phone.p214-mob-on .p214-seg button.on {
   border-color: #1B3A6B !important;
   color: #FFFFFF !important;
 }
-body.light-mode.vm-phone.p214-mob-on #p214-back-btn {
+body.light-mode.vm-phone.p214-mob-on #p214-back-btn,
+body.light-mode.vm-phone.p214-mob-on #p214-top-menu-btn {
   background: #EAF3FC !important;
   border-color: #2F66B0 !important;
   color: #1B3A6B !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-top-menu-btn.active {
+  background: #1B3A6B !important;
+  border-color: #1B3A6B !important;
+  color: #FFFFFF !important;
 }
 body.light-mode.vm-phone.p214-mob-on #p214-dim-pill {
   background: #FFFBEB !important;

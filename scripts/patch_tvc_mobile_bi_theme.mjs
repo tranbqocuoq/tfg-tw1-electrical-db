@@ -564,10 +564,16 @@ body.light-mode.vm-phone.p214-mob-on .p214-seg button.on {
   border-color: #1B3A6B !important;
   color: #FFFFFF !important;
 }
-body.light-mode.vm-phone.p214-mob-on #p214-back-btn {
+body.light-mode.vm-phone.p214-mob-on #p214-back-btn,
+body.light-mode.vm-phone.p214-mob-on #p214-top-menu-btn {
   background: #EAF3FC !important;
   border-color: #2F66B0 !important;
   color: #1B3A6B !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-top-menu-btn.active {
+  background: #1B3A6B !important;
+  border-color: #1B3A6B !important;
+  color: #FFFFFF !important;
 }
 body.light-mode.vm-phone.p214-mob-on #p214-dim-pill {
   background: #FFFBEB !important;
