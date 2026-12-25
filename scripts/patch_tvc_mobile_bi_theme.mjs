@@ -27,6 +27,20 @@ let html = fs.readFileSync(targetPath, 'utf8');
 // Idempotent cleanup
 html = html.replace(/<!-- TVC_MOBILE_BI_THEME_V1_START -->[\s\S]*?<!-- TVC_MOBILE_BI_THEME_V1_END -->\s*/g, '');
 
+// Repair misplaced PRO 216 <style id="pro216-inspection-suite-css"> trapped inside proPrintCard() template string
+{
+  const headCloseIdx = html.indexOf('</head>');
+  const p216StyleRe = /\r?\n?<style id="pro216-inspection-suite-css">[\s\S]*?<\/style>/;
+  const m216 = html.match(p216StyleRe);
+  if (m216 && headCloseIdx > 0 && m216.index > headCloseIdx) {
+    const extracted = m216[0].trim();
+    html = html.slice(0, m216.index) + html.slice(m216.index + m216[0].length);
+    const hc = html.indexOf('</head>');
+    html = html.slice(0, hc) + '\n' + extracted + '\n' + html.slice(hc);
+    console.log('[Mobile BI Theme] Relocated misplaced <style id="pro216-inspection-suite-css"> from proPrintCard() into <head>!');
+  }
+}
+
 const themeBlock = `<!-- TVC_MOBILE_BI_THEME_V1_START -->
 <style id="tvc-mobile-bi-theme">
 /* ============================================================================
@@ -560,6 +574,21 @@ body.light-mode.vm-phone.p214-mob-on #p214-dim-pill {
   border-color: #D99B00 !important;
   color: #92400E !important;
   box-shadow: 0 4px 12px rgba(27, 58, 107, 0.14) !important;
+}
+body.light-mode #p216-radar-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #1F2937 !important;
+  border: 1px solid #B7D4F2 !important;
+  border-left: 3.5px solid #1B3A6B !important;
+  box-shadow: 0 8px 24px rgba(27, 58, 107, 0.16) !important;
+}
+body.light-mode #p216-radar-card .p216-r-tag {
+  color: #1B3A6B !important;
+}
+body.light-mode #p216-radar-card .p216-r-acts button.primary {
+  background: #1B3A6B !important;
+  border-color: #1B3A6B !important;
+  color: #FFFFFF !important;
 }
 body.light-mode #p210-entry-pill {
   background: linear-gradient(135deg, #1B3A6B 0%, #2F66B0 100%) !important;

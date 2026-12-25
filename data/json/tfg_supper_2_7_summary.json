@@ -1,0 +1,16 @@
+{
+  "appVersion": "2.7.0",
+  "sourceVersion": "SUPPER 2.7 (PRO 216)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.7.html",
+  "syncedAt": "2026-12-25T04:58:00Z",
+  "highlights": {
+    "pro216OperatorInspectionSuite": {
+      "proximityRadar": "Live Proximity Equipment Radar Card (#p216-radar-card, 250ms scan within 10 m ahead) showing tag, distance, cabinet & PLC address with 1-tap Open Profile and RBAC-gated 1-tap Log 17-col Downtime",
+      "waypoints": "10 verified factory inspection waypoints resolving live DATA.devices coordinates across TW1, TW2, Boiler CN7 & Pre-Mix",
+      "cruiseAndSpeed": "Hands-free Cruise auto-walk + 3 speed tiers (Slow 1.5 m/s for panel inspection, Walk 2.6 m/s, Run 6.2 m/s between buildings) + live 8-direction compass",
+      "fieldSnapshot": "PNG Field Inspection Snapshot stamped with engineering footer strip (timestamp, coordinates, compass & nearby tag), bridged natively to Android Downloads via MainActivity.kt saveBase64File",
+      "mobileHudFix": "Relocated misplaced <style id=\"pro216-inspection-suite-css\"> from proPrintCard() template literal into <head> so the compact 2-tier Mobile Viewer HUD and Radar Card render properly on Android & iOS"
+    },
+    "preservedCore": "PRO 215 GTA Shoulder Cam + Offline .GLB SkinnedMesh Engine (Android native file chooser), PRO 214 Mobile Unified Nav + Back Stack + Anti-Dim, PRO 213 Sculpted PBR TVC Engineer Avatar, PRO 209–212, Server RBAC v14, AI Copilot v3 & Downtime 17-col"
+  }
+}
