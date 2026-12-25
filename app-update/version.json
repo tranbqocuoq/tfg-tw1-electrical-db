@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 31,
-  "apkVersionName": "2.3.0",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.3.0/ThaiVietEquipment-v2.3.0-SUPPER-2.3.apk",
-  "apkNotes": "Thai Viet Equipment v2.3.0 — SUPPER 2.3 (PRO 212 — Đồng phục Kỹ sư Cơ Điện Thai Viet Corporation & 6 bản vá WebGL di động) — Nâng cấp nhân vật kỹ sư 3D sang đồng phục bảo hộ xanh navy dài tay + dải phản quang 360° liền mạch + 3 logo gốc Thai Viet Corporation WebP offline (mũ bảo hộ V-Gard trắng, ngực trái, sau lưng sắc nét) + khuôn mặt 3D, găng tay, cờ lê, bộ đàm CH-04 & túi đồ nghề + 6 bản vá WebGL1/Three.js r128 cho điện thoại Android & iOS (texture POT 512×512 mượt tuyệt đối) + Giữ nguyên toàn bộ Chế độ Người Vận Hành GTA 3D (PRO 210), PRO 209, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
-  "htmlVersion": 212,
-  "htmlLabel": "SUPPER 2.3 (PRO 212 — Đồng phục Kỹ sư Cơ Điện TVC • 3 Logo WebP 3D • 6 Vá WebGL Mobile)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.3.0/TFG_TW1_TW2_SUPPER_2.3_TVC_APP.html",
-  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.3 (PRO 212) lên Android & iOS: Nhân vật kỹ sư 3D đồng phục Cơ Điện Thai Viet Corporation xanh navy + dải phản quang 360° + 3 logo gốc WebP offline + mũ V-Gard + bộ đàm/cờ lê/túi dụng cụ + 6 bản vá tương thích WebGL1 di động + giữ trọn vẹn GTA 3D (PRO 210), PRO 209, Server RBAC v14 & AI Copilot v3."
+  "apkVersionCode": 32,
+  "apkVersionName": "2.6.0",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.6.0/ThaiVietEquipment-v2.6.0-SUPPER-2.6.apk",
+  "apkNotes": "Thai Viet Equipment v2.6.0 — SUPPER 2.6 (PRO 213/214/215) — Nâng cấp lớn toàn diện cho di động & 3D: (1) PRO 215 Góc nhìn GTA Cận vai mặc định + Bộ nạp nhân vật 3D .GLB SkinnedMesh 100% offline lưu IndexedDB (đã mở khóa trình chọn file Android gốc cho cả .GLB & chụp ảnh AI Vision 📷); (2) PRO 214 Giao diện di động thế hệ mới (Thanh đáy 4 nút chuẩn tầm ngón cái, Bảng lệnh 4 nhóm vuốt mở, Nút Quay lại hệ thống Back Stack, Nút Khôi phục 3D sáng rõ Anti-Dim, đồng bộ nền sáng Power BI & chống chồng nút AI FAB); (3) PRO 213 Nhân vật Kỹ sư Cơ Điện TVC điêu khắc PBR sắc nét với đèn viền vai + giữ nguyên toàn bộ PRO 209–212, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
+  "htmlVersion": 215,
+  "htmlLabel": "SUPPER 2.6 (PRO 215 — GTA Cận vai & .GLB Offline • PRO 214 Mobile Back Stack & Anti-Dim)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.6.0/TFG_TW1_TW2_SUPPER_2.6_TVC_APP.html",
+  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.6 (PRO 213/214/215): Giao diện di động PRO 214 (thanh đáy 4 nút, bảng lệnh 4 nhóm, Back Stack, Anti-Dim 3D) + GTA Cận vai & bộ nạp nhân vật .GLB SkinnedMesh 100% offline (PRO 215) + Kỹ sư TVC điêu khắc PBR (PRO 213) + giữ trọn Server RBAC v14, AI Copilot v3 & Downtime 17 cột."
 }

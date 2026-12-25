@@ -1,0 +1,20 @@
+{
+  "appVersion": "2.6.0",
+  "sourceVersion": "SUPPER 2.6 (PRO 215)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.6.html",
+  "syncedAt": "2026-12-25T02:28:00Z",
+  "highlights": {
+    "pro213AngularPbrAvatar": "Sculpted hard-surface PBR Thai Viet M&E Engineer avatar (superellipse torso/squared shoulders, back shoulder yoke seam & bi-swing pleats, chiseled jawline, wrinkled sleeves, local shoulder rim light with zero global shadow cost)",
+    "pro214MobileUnifiedUX": {
+      "navigation": "Clean 3-slot mobile topbar ([Back/S2.6] [Wide Unified Search] [Account]) + ergonomic 4-button fixed bottom bar (58px + safe-area)",
+      "actionSheet": "4-group swipeable Mobile Action Sheet (#p214-sheet) with live search, toggle switches, isolated E-STOP/ACB danger zone, and collapsible advanced drawer — harmonized with TVC Power BI Light Theme & zero AI FAB overlap",
+      "backStackAndAntiDim": "Hardware/swipe system Back stack (history.pushState + popstate) + floating Anti-Dim recovery pill ('Khôi phục 3D sáng rõ') whenever X-Ray/Focus/Zone/Clip dims 3D",
+      "rbacSync": "Unified with TVC Enterprise Server Token RBAC v14 via window.p183Rbac shim"
+    },
+    "pro215GtaShoulderCamAndOfflineGlb": {
+      "shoulderCam": "Default GTA Over-the-Shoulder close-up camera ('Góc: GTA Cận vai' -> 'Viewer Rộng' -> 'Mắt 1.62m')",
+      "glbEngine": "100% offline GLTF 2.0 Binary (.GLB) SkinnedMesh parser for Three.js r128 (Skeleton, Bone, PBR textures, auto-scale 1.76m, 180° flip, AnimationMixer idle/walk/run blending, IndexedDB persistence)",
+      "androidNativePicker": "Upgraded MainActivity.kt WebChromeClient with native onShowFileChooser + onActivityResult so Android users can directly pick local .GLB avatars and Vision AI photos"
+    }
+  }
+}

@@ -512,9 +512,54 @@ body.vm-phone #tvc-ai-fab {
   left: 12px !important;
   right: auto !important;
 }
-/* PRO 210 GTA 3D Operator Mode — prevent FAB overlap with Virtual Joystick & harmonize Light BI palette */
-body.p210-op-on #tvc-ai-fab {
+/* PRO 210/214/215 GTA 3D & Mobile Unified Nav — prevent FAB overlap & harmonize Light BI palette */
+body.p210-op-on #tvc-ai-fab,
+body.p214-sheet-open #tvc-ai-fab {
   display: none !important;
+}
+body.vm-phone.p214-mob-on #tvc-ai-fab {
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-bottom-bar {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid #DCE3EC !important;
+  box-shadow: 0 -4px 16px rgba(27, 58, 107, 0.08) !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-bottom-bar button {
+  color: #64748B !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-bottom-bar button.active {
+  background: #EAF3FC !important;
+  border-color: #2F66B0 !important;
+  color: #1B3A6B !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-sheet {
+  background: #F4F6F9 !important;
+  color: #1F2937 !important;
+  border-top: 2px solid #1B3A6B !important;
+}
+body.light-mode.vm-phone.p214-mob-on .p214-row-card,
+body.light-mode.vm-phone.p214-mob-on .p214-sel-card {
+  background: #FFFFFF !important;
+  border-color: #DCE3EC !important;
+  color: #1F2937 !important;
+}
+body.light-mode.vm-phone.p214-mob-on .p214-sh-tabs button.on,
+body.light-mode.vm-phone.p214-mob-on .p214-seg button.on {
+  background: #1B3A6B !important;
+  border-color: #1B3A6B !important;
+  color: #FFFFFF !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-back-btn {
+  background: #EAF3FC !important;
+  border-color: #2F66B0 !important;
+  color: #1B3A6B !important;
+}
+body.light-mode.vm-phone.p214-mob-on #p214-dim-pill {
+  background: #FFFBEB !important;
+  border-color: #D99B00 !important;
+  color: #92400E !important;
+  box-shadow: 0 4px 12px rgba(27, 58, 107, 0.14) !important;
 }
 body.light-mode #p210-entry-pill {
   background: linear-gradient(135deg, #1B3A6B 0%, #2F66B0 100%) !important;
