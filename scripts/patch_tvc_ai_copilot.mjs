@@ -388,7 +388,7 @@ const copilotBlock = `
       langBtn: '🇻🇳 VI',
       fab: '🤖 AI Điện',
       title: '🤖 Trợ lý AI Kỹ thuật Điện Thái Việt v3',
-      sub: 'SUPPER 2.7.9 • Crumbler L1–2 • Hơi CN7 • TR2/4 3000kVA • Vision 📷',
+      sub: 'SUPPER 2.8.2 (PRO 219) • Phòng Điều Khiển 3D • 22 Hố Âm • Vision 📷',
       mAsk: '💬 Tra cứu sâu & Vision',
       mDt: '✨ Điền Downtime',
       send: 'Gửi',
@@ -424,7 +424,7 @@ const copilotBlock = `
       langBtn: '🇬🇧 EN',
       fab: '🤖 AI Copilot',
       title: '🤖 Thai Viet Electrical AI Copilot v3',
-      sub: 'SUPPER 2.7.9 • Crumbler L1-2 • CN7 Steam • TR2/4 3000kVA • Vision 📷',
+      sub: 'SUPPER 2.8.2 (PRO 219) • 3D Control Room • 22 Underground Pits • Vision 📷',
       mAsk: '💬 Deep Lookup & Vision',
       mDt: '✨ Fill Downtime',
       send: 'Send',
@@ -721,7 +721,8 @@ const copilotBlock = `
       const mdbStr = Object.entries(byMdb).map(([m,v]) => m + ': ' + v.count + ' feeders (~' + Math.round(v.kw) + ' kW)').join(' | ');
       out.push('=== PLANT SUMMARY (TFG VIETNAM TW1 & TW2 — PRO 170) ===');
       out.push('TW1 Panels: ' + mdbStr + ' | P2_REG: ' + (typeof P2_REG !== 'undefined' ? P2_REG.length : 0) + ' | Spare SKUs: ' + (typeof PRO48_SKUS !== 'undefined' ? PRO48_SKUS.length : 0));
-      out.push('SUPPER 2.7.9 (incl. 2.7.7 & 2.7.8) Highlights: (1) Exact FLOW APPROVE 2x Pellet Crumbler XCS40-180 on Line 1 & Line 2 ONLY (TW1: FB-PW1128->PR1129->PC1130 30kW F14->PC1131 F132->PB1132 & FB-PW1228->PC1230->PR1229 30kW F15->PC1231 F133->PB1232; TW2: T2-PC2130 & T2-PR2229; Lines 3-5 direct to PB1328-1528 / PB2328-2528) + optimized BS1023.. screw coordinates; (2) LayoutTRMSB power sync: TR.2/MSB-02 (3,000 kVA, 5000A ACB, 5000/5A CT) & TR.4/MSB-04 (3,000 kVA, 5000A ACB, 4000/5A CT) + removed duplicate boxes on T2-PW2121-2521 Y-diverters; (3) Boiler CN7 main DN150 steam pipe & T-branch sealed 0.00m into T2-STEAM-HDR + 90-deg L-elbow sieve/dust & PW1x18 piping.');
+      out.push('SUPPER 2.8.2 (PRO 218 & PRO 219 + SUPPER 2.8.0) Highlights: (1) PRO 219 Central Control & Operation Room 3D at EL.+10.000m bridging TW1 (Z=20..26m) & TW2 (Z=26..32m) — raised ESD floor, 3x 42U Server Racks (.1 DB, .243/.246 Core Switch, 3kVA UPS), 2x Console Desks (5 PC stations / 11x 27" live SMARTFEEDMILL.NET SCADA screens), 2x overhead Video Walls (FM1/FM2), Shift Supervisor desk & 5 animated 3D TVC operators (OP-TW1-01..03, OP-TW2-01..02); (2) PRO 218 Real 3D Underground Pits & Concrete Trenches Engine (22 real pits EL.-0.40m to -3.80m: 4x MBA oil pits, 4x LIFT pits, 2x Intake bag-dump pits TW1/TW2, 4x Silo CN10/CN9 pits, 4x Silo CN5/CN4 tunnels, BK1-BK5 trench + PIT-SB168 -3.80m, 2x Boiler CN7 pits + ground X-Ray mode); (3) SUPPER 2.8.0 As-Built Pellet Crumbler XCS40-180 exclusively on Line 4 (PC1423/FB-PW1423/PR1423.A-C) & Line 5 (PC1523/FB-PW1523/PR1523.A-C) matching SCADA MODBUS PL4/PL5 (Lines 1-3 direct).');
+      out.push('SUPPER 2.7.9 (incl. 2.7.7 & 2.7.8) Highlights: LayoutTRMSB power sync: TR.2/MSB-02 (3,000 kVA, 5000A ACB, 5000/5A CT) & TR.4/MSB-04 (3,000 kVA, 5000A ACB, 4000/5A CT), Boiler CN7 main DN150 steam pipe & T-branch sealed 0.00m into T2-STEAM-HDR, 90-deg L-elbow piping & optimized BS1023.. screw coordinates.');
       out.push('SUPPER 2.7.6 (incl. 2.7.5) Highlights: Elevated FATD11/12 (3,000L Fat Day Tanks) & LP1103/1104 dosing pumps in TW1 up to EL.+10.000m (Y=10.40m) with Oil Bund Tray (4.60x3.40xH0.18m) & 4x H200x200x5.0m steel support columns from EL.+5.0m + 100% 90° L-elbow 3D piping routes for LP1115 oil dosing, LP1116 water dosing (SCALE11 -> Surged Tank -> BM1106) and SUS304 conveyor BC1617 -> BM1106 mixer top inlet + updated SW168.1/FATD11/12/LP1101-1104 coordinates.');
       out.push('SUPPER 2.7.4 Highlights: Fixed always-accessible ☰ Menu button (#p214-top-menu-btn, 44x40px, auto-compacts to ☰ icon on <390px screens when Back is active) on Mobile Topbar opening the 4-group Action Sheet in 1 tap + 3-layer Admin/User Login Sync (PRO 162 <-> PRO 183 <-> PRO 214 <-> TVC Server RBAC v14) eliminating startup race conditions + Android WebView polish (dim-reset pill shifted to top:52px below 40Hz/ECO badge).');
       out.push('SUPPER 2.7.3 (PRO 217) Highlights: IEC 60447 / ISA-101 Mobile Industrial HMI Ergonomics & Zero-Collision (44px+ touch targets, tactile haptic vibration 10ms/22ms on primary & E-STOP/ACB controls, zero 300ms tap delay, automatic Focus Bar vs Zone Spotlight collision guard, orientation layout resync) + Smart Silo Multi-Level Walkable Floors & Catwalks (5 new zones: Elevator Tower 1,500T up to +35.4m, Tower 300T up to +25.0m, 10x CN5 Corn Silos catwalk +31.25m, 12x CN4 RM Silos catwalk +20.85m, Silo Bridge +15.2m) + 13 Verified Inspection Waypoints.');

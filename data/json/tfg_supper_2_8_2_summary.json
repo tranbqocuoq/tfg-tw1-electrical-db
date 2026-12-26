@@ -1,0 +1,28 @@
+{
+  "appVersion": "2.8.2",
+  "sourceVersion": "SUPPER 2.8.2 (PRO 218 & PRO 219 + SUPPER 2.8.0)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.8.2.html",
+  "syncedAt": "2026-12-26T08:12:00Z",
+  "highlights": {
+    "pro219CentralControlRoom": {
+      "location": "EL.+10.000m bridging Tower 1 (Z=20..26m) & Tower 2 (Z=26..32m)",
+      "interior": "Raised 600x600mm ESD floor, LED ceiling panels, 2x standing AC units, 3x glass-door 42U Server Racks (Database .1, Core Switch .243/.246, UPS 3kVA with animated LEDs), 2x industrial console desks (5 PC stations / 11x 27-inch live SMARTFEEDMILL.NET SCADA monitors), 2x ceiling Video Walls (FM1 & FM2), Shift Supervisor desk with laptop/drawings/whiteboard",
+      "operators": "5 animated 3D Thai Viet Corporation operators (OP-TW1-01/02/03 & OP-TW2-01/02) typing, using mice, and inspecting SCADA tablets"
+    },
+    "pro218UndergroundPits": {
+      "count": 22,
+      "depthRange": "EL.-0.40m to -3.80m with Ground X-Ray mode",
+      "groups": [
+        "4x MBA-01..04 oil catch pits (EL.-0.40m)",
+        "4x LIFT 1-4 elevator shaft pits (EL.-1.50m)",
+        "2x Tower bag-dump intake pits PIT-INT-TW1 & PIT-INT-TW2 (EL.-2.20m)",
+        "4x Silo intake pits CN10 (SC105 -2.20m / SB106 -2.80m) & CN9 (SC205 -2.00m / SB206 -2.60m)",
+        "4x Silo under-bin extraction tunnels (3x CN5 -2.00m, 1x CN4 -1.00m)",
+        "BK1-BK5 warehouse conveyor trench (SC162..158 -0.63..-2.55m) & PIT-SB168 (-3.80m)",
+        "2x Boiler CN7 pits (BL-BC01 -1.50m & Blowdown Pit -1.20m)"
+      ]
+    },
+    "supper280AsBuiltCrumblers": "As-Built Pellet Crumbler XCS40-180 exclusively on Line 4 (PC1423 / FB-PW1423 / PR1423.A-C) & Line 5 (PC1523 / FB-PW1523 / PR1523.A-C) matching SCADA MODBUS PL4/PL5 (Lines 1-3 direct)",
+    "preservedCore": "SUPPER 2.7.4-2.7.9 (Fixed ☰ Menu & 3-layer Login Sync, FATD11/12 EL.+10m, CN7 Steam DN150, TR.2/TR.4 3,000 kVA), PRO 214-217 (IEC Mobile HMI, 13 Waypoints & Smart Silo Catwalks, Proximity Radar & PNG Snapshot, GTA Shoulder Cam & Offline .GLB Engine), Server RBAC v14, AI Copilot v3 & Downtime 17-col"
+  }
+}

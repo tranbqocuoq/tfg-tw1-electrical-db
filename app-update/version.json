@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 37,
-  "apkVersionName": "2.7.9",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.9/ThaiVietEquipment-v2.7.9-SUPPER-2.7.9.apk",
-  "apkNotes": "Thai Viet Equipment v2.7.9 — SUPPER 2.7.9 (Chuẩn hóa 2 Crumbler Line 1–2, Hơi chính CN7 DN150 & MBA TR.2/TR.4 3,000 kVA) — (1) Chuẩn hóa 100% Flowchart FLOW APPROVE cho cụm 2 Pellet Crumbler XCS40-180 chỉ gắn trên Line 1 & Line 2 cả Tháp 1 và Tháp 2 (PC1130/PR1229 • F14–F15 / F132–F133; Line 3–5 đi thẳng), tối ưu tọa độ vít định lượng BS1023..; (2) Khớp công suất MBA TR.2 / MSB-02 & TR.4 / MSB-04 (3,000 kVA • ACB 4P 5000A) theo LayoutTRMSB & bỏ vẽ đúp hộp trên van 2 ngả chữ Y T2-PW2121–2521; (3) Nối kín 0.00m đường hơi chính DN150 từ Lò hơi CN7 + Co T sang T2-STEAM-HDR Tháp 2 và tuyến ống Co L 90° sàng/Two-Way Box PW1x18; (4) Giữ trọn gói SUPPER 2.7.4–2.7.6, PRO 214–217, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
-  "htmlVersion": 220,
-  "htmlLabel": "SUPPER 2.7.9 (2x Crumbler L1–2 • Hơi CN7 DN150 • MBA TR.2/TR.4 3,000 kVA • Ống 90°)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.9/TFG_TW1_TW2_SUPPER_2.7.9_TVC_APP.html",
-  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.7.9 (gồm 2.7.7 & 2.7.8): Chuẩn hóa 2 Crumbler XCS40-180 trên Line 1–2 cả TW1/TW2, tối ưu vít BS1023.., khớp MBA TR.2/TR.4 3,000 kVA theo LayoutTRMSB, nối kín hơi chính DN150 CN7 sang Tháp 2 & giữ nguyên nút ☰ Menu, PRO 214–217, Server RBAC v14 & AI Copilot v3."
+  "apkVersionCode": 38,
+  "apkVersionName": "2.8.2",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.8.2/ThaiVietEquipment-v2.8.2-SUPPER-2.8.2.apk",
+  "apkNotes": "Thai Viet Equipment v2.8.2 — SUPPER 2.8.2 (PRO 219 Phòng Vận Hành Trung Tâm 3D • PRO 218 22 Hố Âm & Hầm Bê Tông • Crumbler Thực Tế Line 4–5) — (1) PRO 219 Xây mới toàn bộ Phòng Vận Hành Trung Tâm 3D tại EL.+10.0m liên thông Tháp 1 & Tháp 2: sàn nâng chống tĩnh điện, 3 tủ Server Rack 42U chạy đèn LED, 5 trạm PC / 11 màn hình SCADA SMARTFEEDMILL.NET, 2 Video Wall treo trần (FM1/FM2), bàn Trưởng ca & 5 nhân viên vận hành 3D đồng phục Thai Viet Corporation cử động thực tế; (2) PRO 218 Dựng đủ 22 Hố âm & Hầm bê tông có thật dưới cốt mặt đất (EL.-0.40m → -3.80m: 4 hố dầu MBA, 4 hố thang máy, 2 hố đổ bao TW1/TW2, cụm hố nạp & hầm rút đáy Silo CN4/CN5/CN9/CN10, rãnh kho BK1–5, hố PIT-SB168 -3.80m & 2 hố Lò hơi CN7) kèm chế độ X-Ray nền đất; (3) Chuẩn hóa thực tế 2 cụm Crumbler XCS40-180 chỉ gắn trên Line 4 & Line 5 (PC1423/PC1523 • SCADA MODBUS PL4/PL5, Line 1–3 đi thẳng) + giữ trọn gói nút ☰ Menu, PRO 214–217, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
+  "htmlVersion": 222,
+  "htmlLabel": "SUPPER 2.8.2 (PRO 219 Phòng Điều Khiển 3D • PRO 218 22 Hố Âm • Crumbler Line 4–5)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.8.2/TFG_TW1_TW2_SUPPER_2.8.2_TVC_APP.html",
+  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.8.2 (gồm 2.8.0 & 2.8.1): Phòng Vận Hành Trung Tâm 3D EL.+10m với 5 nhân viên TVC, 11 màn hình SCADA & 3 Server Rack 42U (PRO 219) + 22 Hố âm & Hầm bê tông thật dưới mặt đất kèm X-Ray nền (PRO 218) + chuẩn hóa Crumbler duy nhất Line 4–5 + giữ nguyên nút ☰ Menu, PRO 214–217, Server RBAC v14 & AI Copilot v3."
 }
