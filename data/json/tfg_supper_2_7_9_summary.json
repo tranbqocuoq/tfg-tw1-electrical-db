@@ -1,0 +1,12 @@
+{
+  "appVersion": "2.7.9",
+  "sourceVersion": "SUPPER 2.7.9 (incl. 2.7.7 & 2.7.8)",
+  "sourceFile": "TFG_TW1_TW2_SUPPER_2.7.9.html",
+  "syncedAt": "2026-12-26T06:32:00Z",
+  "highlights": {
+    "supper279CrumblerAndScrews": "Exact FLOW APPROVE 2x Pellet Crumbler XCS40-180 on Line 1 & Line 2 only (TW1: PC1130 F14 / PC1131 F132 & PR1229 F15 / PC1231 F133; TW2: T2-PC2130 & T2-PR2229; Lines 3-5 direct to PB1328-1528 / PB2328-2528), updated 2D/3D Flowcharts & Spotlight + optimized BS1023.. dosing screw coordinates",
+    "supper278TransformersAndDiverters": "Synced LayoutTRMSB ratings for TR.2/MSB-02 (3,000 kVA, 4P 5000A ACB, 5000/5A CT) and TR.4/MSB-04 (3,000 kVA, 4P 5000A ACB, 4000/5A CT) + removed duplicate boxes on As-Built T2-PW2121-2521 Y-diverters",
+    "supper277SteamAndPiping": "Sealed Boiler CN7 main DN150 steam pipe & T-branch into T2-STEAM-HDR (0.00m gap) + 90-deg L-elbow piping for sieve reject/dust and PW1x18 Two-Way Box discharge",
+    "preservedCore": "SUPPER 2.7.6 FATD11/12 EL.+10m & 90° BM1106 piping, SUPPER 2.7.4 Fixed ☰ Menu & 3-layer Login Sync, PRO 217 IEC Mobile HMI & Smart Silo Catwalks, PRO 216 Radar & PNG Snapshot (Android Downloads bridge), PRO 215 GTA Cam & Offline .GLB (Android native file chooser), Server RBAC v14, AI Copilot v3 & Downtime 17-col"
+  }
+}

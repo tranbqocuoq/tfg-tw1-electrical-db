@@ -1,10 +1,10 @@
 {
-  "apkVersionCode": 36,
-  "apkVersionName": "2.7.6",
-  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.6/ThaiVietEquipment-v2.7.6-SUPPER-2.7.6.apk",
-  "apkNotes": "Thai Viet Equipment v2.7.6 — SUPPER 2.7.6 (Hiệu chỉnh 3D Cụm Bồn Dầu EL.+10m & Tuyến Ống Co L 90° Tháp 1) — (1) Nâng cụm 2 Bồn ngày dầu 3,000L FATD11/12 & 2 Bơm định lượng LP1103/1104 lên sàn EL.+10.000m kèm khay chống tràn dầu Oil Bund Tray (4.60×3.40×H0.18m) & 4 cột thép H200×200×5.0m xuống EL.+5.0m; (2) Dựng chuẩn tuyến ống 100% Co L 90° cho định lượng dầu LP1115, định lượng nước LP1116 (SCALE11 → Surged Tank → BM1106) và ống xả băng kéo SUS304 BC1617 vào cổ nạp Mixer BM1106, đồng bộ tọa độ SW168.1 / FATD11-12 / LP1101-1104; (3) Giữ trọn gói SUPPER 2.7.4 (nút ☰ Menu cố định + đồng bộ đăng nhập 3 lớp), PRO 214–217 (IEC HMI, 13 Điểm dừng & Catwalk Smart Silo, Radar 10m, .GLB Offline), Server RBAC v14 & AI Copilot v3.",
-  "htmlVersion": 219,
-  "htmlLabel": "SUPPER 2.7.6 (Cụm Bồn Dầu FATD11/12 EL.+10m • Tuyến Ống 90° BM1106 • Nút ☰ Menu)",
-  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.6/TFG_TW1_TW2_SUPPER_2.7.6_TVC_APP.html",
-  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.7.6 (gồm 2.7.5): Nâng FATD11/12 & LP1103/1104 lên sàn EL.+10.0m kèm khay chống tràn & 4 cột H200, chuẩn hóa 100% tuyến ống Co L 90° (LP1115/LP1116/BC1617 → BM1106) + giữ nguyên nút ☰ Menu, PRO 214–217, Server RBAC v14 & AI Copilot v3."
+  "apkVersionCode": 37,
+  "apkVersionName": "2.7.9",
+  "apkUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.9/ThaiVietEquipment-v2.7.9-SUPPER-2.7.9.apk",
+  "apkNotes": "Thai Viet Equipment v2.7.9 — SUPPER 2.7.9 (Chuẩn hóa 2 Crumbler Line 1–2, Hơi chính CN7 DN150 & MBA TR.2/TR.4 3,000 kVA) — (1) Chuẩn hóa 100% Flowchart FLOW APPROVE cho cụm 2 Pellet Crumbler XCS40-180 chỉ gắn trên Line 1 & Line 2 cả Tháp 1 và Tháp 2 (PC1130/PR1229 • F14–F15 / F132–F133; Line 3–5 đi thẳng), tối ưu tọa độ vít định lượng BS1023..; (2) Khớp công suất MBA TR.2 / MSB-02 & TR.4 / MSB-04 (3,000 kVA • ACB 4P 5000A) theo LayoutTRMSB & bỏ vẽ đúp hộp trên van 2 ngả chữ Y T2-PW2121–2521; (3) Nối kín 0.00m đường hơi chính DN150 từ Lò hơi CN7 + Co T sang T2-STEAM-HDR Tháp 2 và tuyến ống Co L 90° sàng/Two-Way Box PW1x18; (4) Giữ trọn gói SUPPER 2.7.4–2.7.6, PRO 214–217, Server RBAC v14, AI Copilot v3 & Downtime 17 cột.",
+  "htmlVersion": 220,
+  "htmlLabel": "SUPPER 2.7.9 (2x Crumbler L1–2 • Hơi CN7 DN150 • MBA TR.2/TR.4 3,000 kVA • Ống 90°)",
+  "htmlUrl": "https://github.com/tranbqocuoq/tfg-tw1-electrical-db/releases/download/v2.7.9/TFG_TW1_TW2_SUPPER_2.7.9_TVC_APP.html",
+  "htmlNotes": "Đồng bộ trọn gói SUPPER 2.7.9 (gồm 2.7.7 & 2.7.8): Chuẩn hóa 2 Crumbler XCS40-180 trên Line 1–2 cả TW1/TW2, tối ưu vít BS1023.., khớp MBA TR.2/TR.4 3,000 kVA theo LayoutTRMSB, nối kín hơi chính DN150 CN7 sang Tháp 2 & giữ nguyên nút ☰ Menu, PRO 214–217, Server RBAC v14 & AI Copilot v3."
 }
